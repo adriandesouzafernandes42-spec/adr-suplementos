@@ -318,6 +318,13 @@ html:not([data-tint=creatina]):not([data-tint=b12]) .wv{opacity:.7}
 .jar .ianHi{left:6%;bottom:4%;width:clamp(64px,8vw,96px);animation-delay:1.2s}
 .jar .ianSay{z-index:3}
 @media(max-width:820px){.jar .ianHi{left:4%;bottom:3%;width:62px}}
+
+/* aura escura atrás do pote na transição entre produtos */
+#transition:before{content:"";position:absolute;width:calc(var(--ph,300px)*1.5);max-width:140vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#000000b8 0%,#00000075 45%,#0000002e 72%,transparent 100%);transform:scale(.7);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+#transition:after{content:"";position:absolute;top:calc(50% + var(--ph,300px)/2 - 10px);width:min(200px,46vw);height:28px;border-radius:50%;background:radial-gradient(closest-side,#000000b3,transparent);filter:blur(4px);opacity:0;transition:opacity .5s ease .1s}
+#transition.show:before{transform:scale(1);opacity:1}
+#transition.show:after{opacity:1}
+#transition img{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -463,7 +470,7 @@ $("#catalog").addEventListener("click",e=>{const b=e.target.closest("[data-sale]
 $("#sale").addEventListener("click",e=>{if(e.target.id==="sale"||e.target.closest("[data-close]"))closeSale()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeSale()});
 addEventListener("hashchange",e=>{const m=new URL(e.newURL).hash.match(/^#\/p\/(.+)/),p=m&&PRODUCTS.find(x=>x.id===m[1]);
- if(p&&!reduceMotion){theme(p);const ov=$("#transition");ov.querySelector("img").src=p.img;ov.classList.add("show");
+ if(p&&!reduceMotion){theme(p);const ov=$("#transition"),oi=ov.querySelector("img");oi.onload=()=>ov.style.setProperty("--ph",oi.offsetHeight+"px");oi.src=p.img;ov.classList.add("show");
   setTimeout(()=>{route();requestAnimationFrame(()=>ov.classList.remove("show"))},600)}
  else route()});
 route();
