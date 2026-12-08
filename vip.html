@@ -110,9 +110,9 @@ Suplementos alimentares não são medicamentos.
 </main>
 <script>
 /* VIP_URL = link do App da Web da planilha "Lista VIP ADR" (termina em /exec).
-   Vazio: cada inscrição chega como mensagem no WhatsApp da ADR. */
+   Vazio: a pessoa é levada ao Direct do Instagram da ADR com a mensagem copiada. */
 const VIP_URL="https://script.google.com/macros/s/AKfycby_ORkIqoiFejUzaBuVJwLzR9U1DCk5Sj9WYQ37iL3-yCsDmTQvxb4758GcintzL825Cg/exec";
-const WA="5548991671592";
+const DM="https://ig.me/m/adr_nutra";
 const q=id=>document.getElementById(id),f=q("vip"),tel=q("tel"),cid=q("cid");
 tel.addEventListener("input",()=>{let d=tel.value.replace(/\D/g,"").slice(0,11),o=d;if(d.length>2)o="("+d.slice(0,2)+") "+d.slice(2);if(d.length>7)o="("+d.slice(0,2)+") "+d.slice(2,d.length-4)+"-"+d.slice(-4);tel.value=o});
 cid.addEventListener("change",()=>q("outraBox").classList.toggle("hidden",cid.value!=="Outra"));
@@ -127,10 +127,10 @@ f.addEventListener("submit",e=>{e.preventDefault();
  q("chkL").classList.toggle("err",!ok);if(!ok)bad=true;
  if(bad){const x=f.querySelector(".err input,.err select");if(x)x.focus();return}
  const btn=q("btn");btn.disabled=true;btn.textContent="Enviando...";
- const fim=viaWa=>{f.innerHTML=`<div class="ok"><div class="c">✓</div><h2>Você está na Lista VIP, ${nome.split(" ")[0].replace(/[<>&"]/g,"")}!</h2><p>${viaWa?"Só falta tocar em <b>enviar</b> na conversa do WhatsApp que abriu.":"Vamos te avisar no WhatsApp assim que o B12 chegar."}</p><p>Enquanto isso, siga o <a href="https://www.instagram.com/adr_nutra/" target="_blank" rel="noopener">@adr_nutra</a> pra ver os bastidores 💛</p></div>`};
+ const fim=viaWa=>{f.innerHTML=`<div class="ok"><div class="c">✓</div><h2>Você está na Lista VIP, ${nome.split(" ")[0].replace(/[<>&"]/g,"")}!</h2><p>${viaWa?"Sua mensagem foi copiada: cole no Direct do @adr_nutra que abriu e toque em <b>enviar</b>.":"Vamos te avisar no WhatsApp assim que o B12 chegar."}</p><p>Enquanto isso, siga o <a href="https://www.instagram.com/adr_nutra/" target="_blank" rel="noopener">@adr_nutra</a> pra ver os bastidores 💛</p></div>`};
  if(VIP_URL){fetch(VIP_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nome,whatsapp:tel.value,cidade,potes,autorizou:"Sim",indicou})}).then(()=>fim(false)).catch(()=>{btn.disabled=false;btn.textContent="Entrar na Lista VIP";alert("Não foi possível enviar agora. Confira sua internet e tente de novo.")})}
  else{const msg="Olá! Quero entrar na Lista VIP da ADR Nutra 💛\n\nNome: "+nome+"\nWhatsApp: "+tel.value+"\nCidade: "+cidade+"\nPotes: "+potes+(indicou?"\nIndicado por: "+indicou:"")+"\n\nAutorizo o contato pelo WhatsApp sobre o lançamento.";
-  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");fim(true)}});
+  try{navigator.clipboard.writeText(msg)}catch(e){}window.open(DM,"_blank","noopener");fim(true)}});
 </script>
 </body>
 </html>
