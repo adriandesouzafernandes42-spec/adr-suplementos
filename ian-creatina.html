@@ -577,7 +577,7 @@ function state(t){const s={p:1,rack:1,eyes:'open',brow:'calm',mouth:'smile',shak
   s.p=1;s.reps=4;const w=u-2.85;
   if(w<.25){s.mouth='puff';return s}
   if(w<.85){s.rack=eio((w-.25)/.6);s.mouth='puff';return s}
-  s.eyes='happy';s.brow='up';s.mouth='grin';s.party=1;s.bub='Série fechada! 😎';return s}
+  s.eyes='happy';s.brow='up';s.mouth='grin';s.party=1;s.bub='Série fechada!';return s}
 /* ---------- desenho ---------- */
 const L=$('gymL'),bub=$('gbub'),bubT=$('gbubT'),repEl=$('grep');let lastReps=0,lastBub='',drops=[],paused=false,t0=performance.now(),tPause=0;
 function frame(now){if(!running)return;
@@ -989,7 +989,7 @@ let fromGym=false;
 const SCENES=[
   {d:[22,3,1.3],m:[30,1,.68],run:async tk=>{
     expr('happy','grin','up');bounce();sparkle();setArm('R',{wave:true});
-    if(fromGym){fromGym=false;await say('Ufa, série fechada! 😅',tk,{talk:'happy',after:'grin'});await sleep(300,tk);}
+    if(fromGym){fromGym=false;await say('Ufa, série fechada!',tk,{talk:'happy',after:'grin'});await sleep(300,tk);}
     await say('Oi! Eu sou o <b>Ian</b>, da ADR Nutra.',tk,{talk:'happy',after:'grin'});
     await sleep(500,tk);expr('open','smile','soft');setArm('R',null);setArm('L',{present:true});
     await say('Agora eu vou te mostrar como a <b>creatina</b> trabalha no seu corpo.',tk);
@@ -1045,7 +1045,7 @@ async function eatShow(tk){
   for(let i=0;i<3;i++){await sleep(170,tk);showMouth('smile');await sleep(170,tk);showMouth('closed');}
   $('bodyGlow').classList.add('on');await sleep(600,tk);$('bodyGlow').classList.remove('on');
   expr('happy','grin','up');sparkle();bounce();
-  await say('Hmm! Gostinho de <b>caramelo</b>. 😋',tk,{talk:'happy',after:'grin'});
+  await say('Hmm! Gostinho de <b>caramelo</b>.',tk,{talk:'happy',after:'grin'});
   await sleep(500,tk);expr('wink','smirk','curious');point($('prodFacts'));
   await say('Creatina Caramelo, da <b>ADR Nutra</b>. Até a próxima!',tk,{after:'grin',smile:true});
   await sleep(500,tk);unpoint();setArm('R',{wave:true});sparkle();
