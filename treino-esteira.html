@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ian na esteira</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE: vitrine de aprovação do Ian, igual às outras páginas de animação.
+   IDEA: um palco de academia visto de quina, como câmera de transmissão de treino.
+   PICTURE: o Ian no banco inclinado, com projeção 3D falsa (pratos ovais, banco em perspectiva, rosto deslocado).
+   COLOUR and TYPE: preto ADR, dourado e creme; Space Grotesk + Inter.
+   LAYOUT: palco grande no topo, controles e nota de correção embaixo. */
+:root{color-scheme:dark;--ink:#0E0D0B;--card:#18150F;--line:#2F2A20;--cream:#F3EFE6;--muted:#A89F8D;--gold:#C99A4E;--gold-hi:#E6BE78;--gold-dk:#8A6424}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="embed">html,body{height:100%;margin:0;background:#12100D!important;overflow:hidden}
+.wrap{max-width:none!important;padding:0!important;margin:0!important}
+.wrap>h1,.lead,.ctrl,.nota,.tag{display:none!important}
+.stage{position:fixed!important;inset:0!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important}</style>
+<script>window.EMBED=window.parent!==window</script>
+</head>
+<body>
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px;max-width:66ch}
+.stage{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 90% at 20% 100%,#1E1a13 0%,#12100D 55%);container-type:inline-size}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bubble{position:absolute;z-index:3;background:var(--cream);color:var(--ink);border-radius:16px;padding:1.1cqw 1.5cqw;font-size:clamp(12px,1.9cqw,17px);line-height:1.35;font-weight:600;max-width:42%;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;transition:opacity .2s;pointer-events:none;transform:translate(-50%,-100%)}
+.bubble.on{opacity:1}
+.bubble small{display:block;font-size:.62em;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk)}
+.rep{position:absolute;z-index:3;right:5%;top:8%;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:13cqw;line-height:1;color:var(--gold-hi);text-shadow:0 0 2cqw rgba(230,190,120,.7),0 .5cqw 0 #5a3f15;opacity:0;pointer-events:none}
+.rep.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(1.7)}25%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(.85)}}
+.tag{position:absolute;z-index:3;left:12px;bottom:12px;background:rgba(14,13,11,.78);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--gold-hi)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}
+button{font:inherit;cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--cream);border-radius:999px;padding:8px 18px;font-weight:600;font-size:15px}
+button.pri{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+label{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);flex:1 1 260px}
+input[type=range]{flex:1;accent-color:var(--gold);min-height:44px}
+.nota{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;color:var(--muted);font-size:14.5px}
+.nota b{color:var(--cream)}
+</style>
+<div class="wrap">
+  <h1>Ian na esteira</h1>
+  <p class="lead">O Ian é o mesmo desenho 2D do sistema, com as mesmas medidas. A câmera é fixa, na mesma diagonal do supino; a perspectiva fica só na esteira e no chão.</p>
+  <div class="stage" id="stage">
+    <svg id="cena" viewBox="0 0 800 500" aria-label="Ian correndo na esteira">
+      <defs>
+        <radialGradient id="ygHead" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#EBC781"/><stop offset=".5" stop-color="#C99A4E"/><stop offset="1" stop-color="#7E5C28"/></radialGradient>
+        <radialGradient id="ygGold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E6BE78"/><stop offset=".6" stop-color="#C99A4E"/><stop offset="1" stop-color="#86632C"/></radialGradient>
+        <linearGradient id="ygBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E271D"/><stop offset=".45" stop-color="#1A1610"/><stop offset="1" stop-color="#090807"/></linearGradient>
+        <linearGradient id="ygCollar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6BE78"/><stop offset="1" stop-color="#9A7435"/></linearGradient>
+        <linearGradient id="ygWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1712"/><stop offset="1" stop-color="#12100D"/></linearGradient>
+        <radialGradient id="ygSpot" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#E6BE78" stop-opacity=".08"/><stop offset="1" stop-color="#E6BE78" stop-opacity="0"/></radialGradient>
+        <path id="ystar" d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z"/>
+      </defs>
+      <rect width="800" height="500" fill="url(#ygWall)"/>
+      <g opacity=".9"><rect x="590" y="40" width="74" height="74" fill="#0e0d0b" stroke="#C99A4E" stroke-width="3"/><text x="627" y="85" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#F3EFE6">ADR</text></g>
+      <rect width="800" height="500" fill="url(#ygSpot)" pointer-events="none"/>
+      <g id="L"></g>
+    </svg>
+    <span class="tag">Esteira · aquecimento, corrida, tiro e desaquecimento</span>
+    <div class="rep" id="rep"></div>
+    <div class="bubble" id="bub"><small>Ian</small><span id="bubT"></span></div>
+  </div>
+  <div class="ctrl">
+    <button class="pri" id="bRep" type="button">Repetir</button>
+    <button id="bPause" type="button" aria-pressed="false">Pausar</button>
+  </div>
+  <p class="nota">Pra corrigir, me fala o momento e o que mudar. Exemplo: “na travada ele treme mais e os halteres balançam”. </p>
+</div>
+<script>
+{
+const D=Math.PI/180,$=id=>document.getElementById(id);
+const add=(...v)=>v.reduce((a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]]),mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],lerp=(a,b,t)=>add(a,mul(add(b,mul(a,-1)),t));
+const cam={yaw:34*D,pitch:26*D,Dist:1600,k:.9,cx:400,cy:400};
+let V=[0,0,1];
+function setView(){const s=Math.sin(cam.yaw),c=Math.cos(cam.yaw),sp=Math.sin(cam.pitch),cp=Math.cos(cam.pitch);V=[-s*cp,sp,c*cp]}
+function P(p){const s=Math.sin(cam.yaw),c=Math.cos(cam.yaw),sp=Math.sin(cam.pitch),cp=Math.cos(cam.pitch);
+  const x1=p[0]*c+p[2]*s,z1=-p[0]*s+p[2]*c,y2=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp,f=cam.Dist/(cam.Dist-z2);
+  return [cam.cx+x1*f*cam.k,cam.cy-y2*f*cam.k,z2,f*cam.k]}
+const r1=n=>Math.round(n*10)/10,pts=a=>a.map(p=>{const q=P(p);return r1(q[0])+','+r1(q[1])}).join(' ');
+const poly=(a,fill,st='#0E0D0B',sw=2,ex='')=>`<polygon points="${pts(a)}" fill="${fill}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round" ${ex}/>`;
+const X=[1,0,0],Y=[0,1,0],Z=[0,0,1],inc=28*D,U=[Math.cos(inc),Math.sin(inc),0],N=[-Math.sin(inc),Math.cos(inc),0];
+const O=[0,40,0];
+function box(c,ax,h,col){let o='';for(let i=0;i<3;i++)for(const sg of[1,-1]){const nr=mul(ax[i],sg);if(dot(nr,V)<=0)continue;const j=(i+1)%3,k=(i+2)%3,fc=add(c,mul(ax[i],sg*h[i]));
+  o+=poly([[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>add(fc,mul(ax[j],a*h[j]),mul(ax[k],b*h[k]))),col[i])}return o}
+function circ(c,r,n=28){const a=[];for(let i=0;i<n;i++){const t=i/n*2*Math.PI;a.push(add(c,[r*Math.cos(t),r*Math.sin(t),0]))}return a}
+function floorCirc(c,rx,rz,n=28){const a=[];for(let i=0;i<n;i++){const t=i/n*2*Math.PI;a.push(add(c,[rx*Math.cos(t),0,rz*Math.sin(t)]))}return a}
+/* ---------- esteira (perspectiva só no cenário) ---------- */
+const BELT=26,MET=['#4a453e','#38342e','#2a2723'],DK=['#2a2622','#1d1a17','#141210'],RUB=['#1a1816','#121110','#0b0a09'];
+function floor(){let o=poly([[-1100,0,-340],[460,0,-340],[460,0,900],[-1100,0,900]],'#100E0B','none',0);
+  o+='<g stroke="#201B15" stroke-width="1.2">';for(let x=-1080;x<=440;x+=80){const a=P([x,0,-340]),b=P([x,0,900]);o+=`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}"/>`}
+  for(let z=-320;z<=880;z+=80){const a=P([-1100,0,z]),b=P([460,0,z]);o+=`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}"/>`}o+='</g>';
+  o+=poly(floorCirc([-10,0,0],290,110,32),'#000','none',0,'opacity=".4"');return o}
+function post(sg){return box([-236,(BELT+236)/2,sg*80],[X,Y,Z],[7,(236-BELT)/2,7],MET)}
+function handle(sg){return box([-190,176,sg*80],[X,Y,Z],[46,5,5],MET)}
+function deck(){let o='';
+  o+=box([-10,8,0],[X,Y,Z],[250,8,84],DK);           /* base */
+  o+=box([-10,BELT-6,-76],[X,Y,Z],[244,6,8],MET);   /* lateral do fundo */
+  o+=box([-10,BELT-3,0],[X,Y,Z],[240,3,68],RUB);    /* lona */
+  o+=box([-10,BELT-6,76],[X,Y,Z],[244,6,8],MET);    /* lateral da frente */
+  return o}
+function consoleBox(){let o=box([-244,248,0],[X,Y,Z],[15,20,94],DK);
+  const c=P([-259.5,250,0]),a=P([-259.5,250,-50]),b=P([-259.5,250,50]),t=P([-259.5,260,0]);
+  o+=`<g transform="matrix(${[(b[0]-a[0])/100,(b[1]-a[1])/100,(t[0]-c[0])/-10,(t[1]-c[1])/-10,c[0],c[1]].map(n=>Math.round(n*1000)/1000).join(' ')})"><rect x="-36" y="-11" width="72" height="22" rx="3" fill="#0b0a08" stroke="#C99A4E" stroke-width="1.2"/><text id="kmh" x="0" y="4.5" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="12" fill="#E6BE78">0,0 km/h</text></g>`;
+  return o}
+function stripes(off){let o='<g stroke="#2b2926" stroke-width="2.2">';for(let x=-240;x<=220;x+=28){let xx=((x-off+240)%460+460)%460-250;const a=P([xx,BELT,-64]),b=P([xx,BELT,64]);o+=`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}"/>`}return o+'</g>'}
+let STATIC='',BACK='',FRONT='';
+function rebuild(){setView();STATIC=floor();BACK=post(-1)+handle(-1)+deck();FRONT=post(1)+handle(1)+consoleBox()}
+
+/* ---------- partes do Ian ---------- */
+const SP=p=>p.s?p:P(p);
+function limb(a,c,b,w,w2){const A=SP(a),C=SP(c),B=SP(b),d=`M${r1(A[0])} ${r1(A[1])}Q${r1(C[0])} ${r1(C[1])} ${r1(B[0])} ${r1(B[1])}`,f=B[3];
+  return `<path d="${d}" stroke="#0E0D0B" stroke-width="${r1(w*f)}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#F3EFE6" stroke-width="${r1(w2*f)}" stroke-linecap="round" fill="none"/>`}
+function limbPart(a,c,b,w,w2,t0){const A=SP(a),C=SP(c),B=SP(b);let d='';for(let i=0;i<=8;i++){const t=t0+(1-t0)*i/8,m=1-t,x=A[0]*m*m+C[0]*2*m*t+B[0]*t*t,y=A[1]*m*m+C[1]*2*m*t+B[1]*t*t;d+=(i?'L':'M')+r1(x)+' '+r1(y)}const f=B[3];
+  return `<path d="${d}" stroke="#0E0D0B" stroke-width="${r1(w*f)}" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="#F3EFE6" stroke-width="${r1(w2*f)}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`}
+function ball(p,r,fill='url(#ygGold)'){const q=SP(p);return `<circle cx="${r1(q[0])}" cy="${r1(q[1])}" r="${r1(r*q[3])}" fill="${fill}" stroke="#0E0D0B" stroke-width="${r1(3.6*q[3])}"/>`}
+function foot(p){const q=P(p);return `<ellipse cx="${r1(q[0])}" cy="${r1(q[1])}" rx="${r1(22*q[3])}" ry="${r1(12*q[3])}" fill="url(#ygGold)" stroke="#0E0D0B" stroke-width="${r1(3.6*q[3])}"/>`}
+const RZ=74,RN=60,T0B=12,T1B=148;
+function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+  for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+  for(const q of p.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+  return lo.slice(0,-1).concat(up.slice(0,-1))}
+const ring=(t,rz,rn,n=36)=>{const a=[];for(let i=0;i<n;i++){const g=i/n*2*Math.PI;a.push(add(O,mul(U,t),mul(N,RN+rn*Math.sin(g)),mul(Z,rz*Math.cos(g))))}return a};
+const p2=a=>a.map(p=>{const q=P(p);return r1(q[0])+','+r1(q[1])}).join(' ');
+function cyl(t0,t1,rz,rn,fill,st,sw,ex=''){const pts=ring(t0,rz,rn).concat(ring(t1,rz,rn)).map(p=>P(p));const h=hull(pts);
+  return `<polygon points="${h.map(q=>r1(q[0])+','+r1(q[1])).join(' ')}" fill="${fill}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round" ${ex}/>`}
+function body(){let o='';
+  const a0=P(add(O,mul(U,(T0B+T1B)/2),mul(N,RN))),ax=P(add(O,mul(U,(T0B+T1B)/2+1),mul(N,RN)));
+  let dx=ax[0]-a0[0],dy=ax[1]-a0[1],L=Math.hypot(dx,dy)||1;const px=-dy/L,py=dx/L,rr=RZ*a0[3]*1.05;
+  o+=`<linearGradient id="ygCyl" gradientUnits="userSpaceOnUse" x1="${r1(a0[0]-px*rr)}" y1="${r1(a0[1]-py*rr)}" x2="${r1(a0[0]+px*rr)}" y2="${r1(a0[1]+py*rr)}"><stop offset="0" stop-color="#3a3126"/><stop offset=".3" stop-color="#1E1912"/><stop offset=".7" stop-color="#0d0b08"/><stop offset="1" stop-color="#050404"/></linearGradient>`;
+  o+=cyl(T0B,T1B,RZ,RN,'url(#ygCyl)','#F3EFE6',4.5);
+  if(dot(mul(U,-1),V)>0)o+=`<polygon points="${p2(ring(T0B,RZ-3,RN-3))}" fill="#0b0a08" stroke="#000" stroke-width="1.5" opacity=".9"/>`;
+  /* brilho lateral, no lado claro */
+  const hl=[];for(let i=0;i<=8;i++){const t=T0B+18+(T1B-T0B-40)*i/8;const g=2.35;hl.push(add(O,mul(U,t),mul(N,RN+RN*.82*Math.sin(g)),mul(Z,RZ*.82*Math.cos(g))))}
+  o+=`<polyline points="${p2(hl)}" fill="none" stroke="#F3EFE6" stroke-width="${r1(5*a0[3])}" stroke-linecap="round" opacity=".22"/>`;
+  /* crachá no peito (frente = N) */
+  const fc=add(O,mul(U,T1B-44),mul(N,RN*2)),o0=P(fc),xa=P(add(fc,Z)),ya=P(add(fc,mul(U,-1)));
+  const m=[xa[0]-o0[0],xa[1]-o0[1],ya[0]-o0[0],ya[1]-o0[1],o0[0],o0[1]].map(n=>Math.round(n*1000)/1000).join(' ');
+  o+=`<g transform="matrix(${m})"><rect x="-22" y="-11" width="44" height="21" fill="none" stroke="#F3EFE6" stroke-width="2.4" vector-effect="non-scaling-stroke"/><text x="1" y="4.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="800" letter-spacing="2" fill="#F3EFE6">ADR</text></g>`;
+  return o}
+/* Ian 2D original, deitado no banco: o desenho é o mesmo do sistema, só girado e posicionado */
+let SPR={};
+function ianSetup(jit,pp){const A=add(O,mul(U,92),mul(N,44+6*pp),jit),q=P(A),up=P(add(A,U));
+  const r=Math.atan2(up[0]-q[0],-(up[1]-q[1]))*.9,sc=q[3]*.98,c=Math.cos(r),sn=Math.sin(r);
+  SPR={ax:q[0],ay:q[1],r,sc,f:q[3],M:(x,y)=>{const dx=(x-150)*sc,dy=(y-265)*sc;const p=[q[0]+dx*c-dy*sn,q[1]+dx*sn+dy*c,0,q[3]];p.s=1;return p}};
+  /* para onde a frente dele aponta: o crachá e o rosto escorregam pro lado da câmera, como num boneco 3D */
+  const zt=P(add(A,mul(Z,70))),mR=SPR.M(220,265),mL=SPR.M(80,265),side=Math.hypot(mR[0]-zt[0],mR[1]-zt[1])<Math.hypot(mL[0]-zt[0],mL[1]-zt[1])?1:-1;
+  const phi=Math.atan2(dot(V,Z),dot(V,N));/* deitado: a frente dele aponta pro teto, então crachá e rosto escorregam pro lado de cima do corpo (lado -x do desenho) */
+  SPR.turn=-(.62+.04*pp);SPR.squash=.74}
+function ianSprite(st,ARMS=''){const {ax,ay,r,sc}=SPR,deg=r/D,fr=-deg*.45;
+  return `<g transform="translate(${r1(ax)} ${r1(ay)}) rotate(${r1(deg)}) scale(${Math.round(sc*1000)/1000}) translate(-150 -265)">
+  <circle cx="150" cy="110" r="78" fill="url(#ygHead)" stroke="#000" stroke-width="4"/>
+  <g transform="translate(150 110)"><path d="M72-36A80 80 0 0 1-36 72A92 92 0 0 0 72-36Z" fill="#6E4F20" opacity=".3"/><path d="M-46-40Q-40-60-22-68Q-32-54-37-38Z" fill="#F3E2BE" opacity=".6"/>
+  <g transform="translate(${r1(SPR.turn*34)} -6) rotate(${r1(fr)}) translate(0 10) scale(${r1((.82+.18*SPR.squash)*100)/100} 1)">${BROWS[st.brow]}${EYES[st.eyes]}${MOUTH[st.mouth]}</g></g>
+  ${ARMS}
+  <path transform="translate(76 196) scale(0.44 0.26) translate(-2 -138)" d="M 2 172 Q 2 156 7 150 Q 13 146 13 138 L 327 138 Q 327 146 333 150 Q 338 156 338 172 L 338 615 Q 338 663 290 663 L 50 663 Q 2 663 2 615 Z" fill="url(#ygBody)" stroke="#F3EFE6" stroke-width="4.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <rect x="88" y="189" width="124" height="12" rx="5" fill="url(#ygCollar)" stroke="#000" stroke-width="4"/>
+  <path d="M 98 192 V 198 M 107 192 V 198 M 116 192 V 198 M 125 192 V 198 M 134 192 V 198 M 143 192 V 198 M 152 192 V 198 M 161 192 V 198 M 170 192 V 198 M 179 192 V 198 M 188 192 V 198 M 197 192 V 198" stroke="#7E5C28" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 84 210 Q 82 250 90 300" fill="none" stroke="#F3EFE6" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+  <g transform="translate(${r1(150+SPR.turn*40)} 225.5) scale(${r1(SPR.squash*100)/100} 1) translate(-150 -225.5)"><rect x="128" y="215" width="44" height="21" fill="none" stroke="#F3EFE6" stroke-width="2.4"/>
+  <text x="151" y="230.5" text-anchor="middle" font-family="DM Sans, Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="2" fill="#F3EFE6">ADR</text></g></g>`}
+/* braços e halteres desenhados no próprio desenho do Ian: saem das laterais do pote e sobem um de cada lado da cabeça */
+function ianArms(lift,party,pump,jx,jy){const w1=19+pump,w2=13+pump;
+  const one=(sg)=>{const sx=150+sg*66,sy=236,hx=150+sg*104+jx,hy=sy-lift+jy,cx=150+sg*126,cy=sy-lift*.4;
+    const d=`M${sx} ${sy}Q${r1(cx)} ${r1(cy)} ${r1(hx)} ${r1(hy)}`;
+    const disc=(x)=>`<g transform="translate(${r1(x)} ${r1(hy)})"><rect x="-13" y="-40" width="26" height="80" rx="10" fill="#1c1915" stroke="#0E0D0B" stroke-width="4"/><rect x="-6" y="-29" width="12" height="58" rx="5" fill="none" stroke="#C99A4E" stroke-width="2.6"/><rect x="-11" y="-30" width="4" height="60" rx="2" fill="#fff" opacity=".08"/></g>`;
+    return `<path d="${d}" stroke="#0E0D0B" stroke-width="${w1}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#F3EFE6" stroke-width="${w2}" stroke-linecap="round" fill="none"/>`
+      +`<path d="M${r1(hx-44)} ${r1(hy)}H${r1(hx+44)}" stroke="#0E0D0B" stroke-width="15" stroke-linecap="round"/><path d="M${r1(hx-44)} ${r1(hy)}H${r1(hx+44)}" stroke="#C9C4BA" stroke-width="9" stroke-linecap="round"/>`
+      +disc(hx-40)+disc(hx+40)+`<text x="${r1(hx+40)}" y="${r1(hy+5)}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13" fill="#E6BE78" transform="rotate(90 ${r1(hx+40)} ${r1(hy)})">20</text>`+`<circle cx="${r1(hx)}" cy="${r1(hy)}" r="15" fill="url(#ygGold)" stroke="#0E0D0B" stroke-width="4"/>`};
+  return one(-1)+one(1)}
+/* braços iguais aos do supino: saem de trás do pote, um de cada lado, com a curva pra fora */
+function runArms(lL,lR){const one=(sg,lift)=>{const sx=150+sg*66,sy=236,hx=150+sg*104,hy=sy-lift,cx=150+sg*126,cy=sy-lift*.4;
+    const d=`M${sx} ${sy}Q${r1(cx)} ${r1(cy)} ${r1(hx)} ${r1(hy)}`;
+    return `<path d="${d}" stroke="#0E0D0B" stroke-width="19" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#F3EFE6" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="${r1(hx)}" cy="${r1(hy)}" r="15" fill="url(#ygGold)" stroke="#0E0D0B" stroke-width="4"/>`};
+  return one(-1,lL)+one(1,lR)}
+const EYES={blink:'<path d="M-31-20Q-22-14-13-20M13-20Q22-14 31-20" fill="none" stroke="#0E0D0B" stroke-width="6" stroke-linecap="round"/>',open:'<ellipse cx="-22" cy="-20" rx="8.5" ry="12" fill="#0E0D0B"/><ellipse cx="18" cy="-20" rx="8.5" ry="12" fill="#0E0D0B"/><circle cx="-25" cy="-26" r="3" fill="#fff"/><circle cx="15" cy="-26" r="3" fill="#fff"/>',
+  squeeze:'<path d="M-31-27L-13-18-31-9M31-27L13-18 31-9" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  happy:'<path d="M-34-6Q-24-24-14-6M14-6Q24-24 34-6" fill="none" stroke="#0E0D0B" stroke-width="7" stroke-linecap="round"/>',
+  wide:'<ellipse cx="-20" cy="-19" rx="9" ry="13.5" fill="#0E0D0B"/><ellipse cx="20" cy="-19" rx="9" ry="13.5" fill="#0E0D0B"/><circle cx="-17" cy="-24" r="3" fill="#fff"/><circle cx="23" cy="-24" r="3" fill="#fff"/>'};
+const BROWS={calm:'<path d="M-34-36Q-24-45-14-39M14-39Q24-45 34-36" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>',
+  effort:'<path d="M-35-44Q-24-40-12-33M12-33Q24-40 35-44" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>',
+  up:'<path d="M-34-42Q-24-52-14-45M14-45Q24-52 34-42" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>'};
+const MOUTH={grin:'<path d="M-25 12Q0 9 25 12Q36 13 35 25Q32 49 0 49Q-32 49-35 25Q-36 13-25 12Z" fill="#fff" stroke="#0E0D0B" stroke-width="5" stroke-linejoin="round"/><path d="M-17 14V45M0 13V48M17 14V45" stroke="#0E0D0B" stroke-width="2.5" opacity=".55"/>',
+  clench:'<path d="M-29 14Q0 11 29 14Q33 16 32 24Q29 35 0 35Q-29 35-32 24Q-33 16-29 14Z" fill="#fff" stroke="#0E0D0B" stroke-width="5" stroke-linejoin="round"/><path d="M-30 24H30M-15 14V34M0 13V35M15 14V34" stroke="#0E0D0B" stroke-width="2.4" opacity=".6"/>',
+  o:'<ellipse cx="0" cy="26" rx="10" ry="12" fill="#0E0D0B"/>',
+  puff:'<ellipse cx="0" cy="26" rx="6" ry="5" fill="#0E0D0B"/>',
+  closed:'<path d="M-16 25Q0 19 16 25" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>',
+  wavy:'<path d="M-22 26q5.5-7 11 0t11 0t11 0t11 0" fill="none" stroke="#0E0D0B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  smile:'<path d="M-18 18Q0 36 18 18" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>'};
+function head(st,jit){const h=add(Hc,jit),q=P(h),R=78,sc=R*q[3]/78,cx=q[0],cy=q[1];
+  const tip=P(add(h,mul(N,R))),off=[(tip[0]-cx)*.48,(tip[1]-cy)*.48];
+  const up=P(add(h,U)),ang=Math.atan2(up[0]-cx,-(up[1]-cy))/D;
+  return `<clipPath id="hc"><circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(78*sc-2)}"/></clipPath>
+  <g transform="translate(${r1(cx)} ${r1(cy)}) scale(${r1(sc*100)/100})"><circle r="78" fill="url(#ygHead)" stroke="#000" stroke-width="4"/>
+  <path d="M72-36A80 80 0 0 1-36 72A92 92 0 0 0 72-36Z" fill="#6E4F20" opacity=".3"/><path d="M-46-40Q-40-60-22-68Q-32-54-37-38Z" fill="#F3E2BE" opacity=".6"/></g>
+  <g clip-path="url(#hc)"><g transform="translate(${r1(cx+off[0])} ${r1(cy+off[1])}) rotate(${r1(ang)}) scale(${r1(sc*.97*100)/100} ${r1(sc*100)/100})">${BROWS[st.brow]}${EYES[st.eyes]}${MOUTH[st.mouth]}</g></g>`}
+function plate(cz,sg,r,th,face){let o='';const steps=4;
+  for(let i=0;i<=steps;i++){const z=cz+sg*(-th/2+th*i/steps);o+=poly(circ([0,0,z],r,30),i===steps?face:'#0b0a09','#0E0D0B',i===steps?2.4:1.4)}
+  return o}
+function plates(bc,sg){let o='';const near=sg>0;
+  const pl=[[150,44,12],[164,34,10]];
+  const seq=near?pl:pl.slice().reverse();
+  for(const [z,r,t] of seq){const c=add(bc,[0,0,sg*z]);
+    const g=(p)=>circ(add(c,[0,0,sg*t/2]),p,30);
+    let s='';for(let i=0;i<=4;i++){s+=poly(circ(add(c,[0,0,sg*(-t/2+t*i/4)]),r,30),'#0b0a09','#0E0D0B',1.2)}
+    const faceZ=dot(mul(Z,sg),V)>0?sg*t/2:-sg*t/2;const fc=add(c,[0,0,faceZ]);
+    s+=poly(circ(fc,r,30),'#1c1915','#0E0D0B',2.6);
+    s+=poly(circ(fc,r*.78,30),'none','#C99A4E',r1(2.4));
+    s+=poly(circ(fc,r*.22,20),'#8f8a80','#0E0D0B',2);
+    o+=s}
+  return o}
+function dbHead(c,sz){let h='';for(let i=0;i<=4;i++)h+=poly(circ(add(c,[0,0,sz+(i-2)*4.5]),27,28),i===4?'#1c1915':'#0b0a09','#0E0D0B',i===4?2.4:1.2);const f=add(c,[0,0,sz+9]);h+=poly(circ(f,18,24),'none','#C99A4E',2.4);h+=poly(circ(f,5,12),'#8f8a80','#0E0D0B',1.6);return h}
+function dbBar(c){const a=P(add(c,mul(Z,-36))),b=P(add(c,mul(Z,36))),w=10*(a[3]+b[3])/2;return `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#0E0D0B" stroke-width="${r1(w+4)}" stroke-linecap="round"/><line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#C9C4BA" stroke-width="${r1(w)}" stroke-linecap="round"/>`}
+function dumbbell(c){let o='';const a=P(add(c,mul(Z,-36))),b=P(add(c,mul(Z,36))),w=10*(a[3]+b[3])/2;
+  const head=sz=>{let h='';for(let i=0;i<=4;i++)h+=poly(circ(add(c,[0,0,sz+(i-2)*4.5]),27,28),i===4?'#1c1915':'#0b0a09','#0E0D0B',i===4?2.4:1.2);const f=add(c,[0,0,sz+9]);h+=poly(circ(f,18,24),'none','#C99A4E',2.4);h+=poly(circ(f,5,12),'#8f8a80','#0E0D0B',1.6);return h};
+  o+=head(-46);o+=`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#0E0D0B" stroke-width="${r1(w+4)}" stroke-linecap="round"/><line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#C9C4BA" stroke-width="${r1(w)}" stroke-linecap="round"/>`;o+=head(28);return o}
+function bar(bc){const a=P(add(bc,[0,0,-200])),b=P(add(bc,[0,0,200]));
+  const w=8*(a[3]+b[3])/2;
+  return `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#0E0D0B" stroke-width="${r1(w+4)}" stroke-linecap="round"/><line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#C9C4BA" stroke-width="${r1(w)}" stroke-linecap="round"/><line x1="${r1(a[0])}" y1="${r1(a[1]-w*.18)}" x2="${r1(b[0])}" y2="${r1(b[1]-w*.18)}" stroke="#fff" stroke-width="${r1(w*.25)}" stroke-linecap="round" opacity=".55"/>`}
+/* ---------- Ian de pé, mesmo desenho 2D: os pés (150,410 no desenho) ficam em cima da lona ---------- */
+function standSetup(bob,lean){const q=P([18,BELT,0]),sc=q[3]*.98,r=lean*D,c=Math.cos(r),sn=Math.sin(r);
+  SPR={ax:0,ay:0,r,sc,f:q[3],M:(x,y)=>{const dx=(x-150)*sc,dy=(y-410)*sc;const p=[q[0]+dx*c-dy*sn,q[1]-bob*sc+dx*sn+dy*c,0,q[3]];p.s=1;return p}};
+  const o=SPR.M(150,265);SPR.ax=o[0];SPR.ay=o[1];SPR.turn=TURNV;SPR.squash=1-.26*Math.abs(TURNV)/.85}
+let TURNV=0;
+/* em pé reto olhando pra câmera, vira o rosto pro lado da esteira, corre, e no fim volta de frente */
+/* olhada natural: rápida (~0,25 s), passa um tiquinho do ponto e assenta — nada de giro lento de robô */
+function snap(u){u=cl(u);const e=1-Math.pow(1-u,3);return e+Math.sin(u*Math.PI)*.12*(u>.5?1:0)}
+/* virada de boa: suave (~0,7 s, acelera e desacelera), e ele já começa a andar enquanto vira — sem travadinha */
+function turnAt(tt){if(tt<.55)return 0;if(tt<1.25)return -.85*sm((tt-.55)/.7);if(tt<18.2)return -.85;if(tt<18.8)return -.85*(1-sm((tt-18.2)/.6));return 0}
+function blinkAt(tt){return (tt>.42&&tt<.54)||(tt>18.08&&tt<18.2)}
+/* ---------- linha do tempo ---------- */
+const TOT=21.5,LEAD=.5;
+const cl=t=>Math.max(0,Math.min(1,t)),sm=t=>t*t*(3-2*t);
+function speedAt(t){ /* km/h */
+  if(t<1)return 0; if(t<3)return 4*sm((t-1)/2); if(t<4.5)return 4+5*sm((t-3)/1.5); if(t<11.5)return 9;
+  if(t<12.5)return 9+4*sm(t-11.5); if(t<15)return 13; if(t<17)return 13-9*sm((t-15)/2); if(t<18.5)return 4-4*sm((t-17)/1.5); return 0}
+function state(t,v){const s={eyes:'open',brow:'calm',mouth:'smile',bub:'',sweat:0,party:0};
+  if(t<1){s.mouth='smile';return s}
+  if(t<4.5){s.mouth='closed';s.brow='calm';return s}
+  if(t<11.5){s.mouth=t>8?'puff':'closed';s.brow=t>8?'effort':'calm';s.sweat=t>8?1:0;if(t>5&&t<7.5)s.bub='Bora pegar ritmo!';return s}
+  if(t<15){s.eyes='squeeze';s.brow='effort';s.mouth='clench';s.sweat=1;if(t<13.6)s.bub='Último tiro!';return s}
+  if(t<18.5){s.eyes='open';s.brow='up';s.mouth='wavy';s.sweat=t<17?1:0;if(t>15.6&&t<18)s.bub='Ufa…';return s}
+  s.eyes='happy';s.brow='up';s.mouth='grin';s.party=1;s.bub='Treino pago!';return s}
+/* ---------- desenho ---------- */
+const Lg=$('L'),bub=$('bub'),bubT=$('bubT');let lastBub='',drops=[],paused=false,t0=performance.now(),tPause=0,ph=0,belt=0,lastNow=performance.now();
+function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
+  let dt=Math.min(.05,(now-lastNow)/1000);lastNow=now;let t=(now-t0)/1000;if(t>=TOT&&window.EMBED){parent.postMessage('ianTreinoFim','*');paused=true;requestAnimationFrame(frame);return}if(t>=TOT){t0=now;t=0;ph=0}
+  t-=LEAD;TURNV=turnAt(t);
+  const v=t<0?0:speedAt(t),s=t<0?{eyes:'open',brow:'calm',mouth:'smile',bub:'',sweat:0,party:0}:state(t,v);if(blinkAt(t))s.eyes='blink';const run=cl((v-5)/4); /* 0 = andando, 1 = correndo */
+  ph+=dt*(v>0?(2.1+v*.32)*Math.PI:0);belt+=dt*v*26;
+  const amp=v>0?(.35+.65*cl(v/9))*(1+.25*cl((v-9)/4)):0;
+  const bob=v>0?Math.abs(Math.cos(ph))*(3+9*run):(s.party?Math.abs(Math.sin(t*6))*10:0);
+  standSetup(bob,v>0?-(2+6*run):0);
+  const sc=SPR.sc,fw0=P([0,BELT,0]),fw1=P([-1,BELT,0]);let fx=fw1[0]-fw0[0],fy=fw1[1]-fw0[1];const fl=Math.hypot(fx,fy);fx/=fl;fy/=fl;
+  /* pernas: os pés vão e voltam na lona, o joelho dobra pra frente quando o pé sobe */
+  const leg=(sg)=>{const p=ph+(sg>0?0:Math.PI),swing=Math.sin(p)*64*amp,lift=Math.max(0,Math.cos(p+.45))*(10+30*run)*amp;
+    /* parado: pernas exatamente iguais às do Ian do site/sistema */
+    if(v===0){const {ax,ay,r,sc:ss}=SPR,d=sg>0?'M 178 328 L 182 364 L 184 400':'M 122 328 L 118 364 L 116 400';
+      return `<g transform="translate(${r1(ax)} ${r1(ay)}) rotate(${r1(r/D)}) scale(${Math.round(ss*1000)/1000}) translate(-150 -265)"><path d="${d}" stroke="#0E0D0B" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="#F3EFE6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="${sg>0?188:112}" cy="406" rx="21" ry="12" fill="url(#ygGold)" stroke="#0E0D0B" stroke-width="4"/></g>`}
+    const hip=SPR.M(sg>0?178:122,328);let ft=P([18-swing,BELT+lift,sg*20]);ft.s=1;
+    const kn=[(hip[0]+ft[0])/2+fx*(14+30*lift/36)*sc,(hip[1]+ft[1])/2+fy*(14+30*lift/36)*sc-4*sc,0,hip[3]];kn.s=1;
+    return limb(hip,kn,ft,21,14)+`<ellipse cx="${r1(ft[0])}" cy="${r1(ft[1])}" rx="${r1(22*sc)}" ry="${r1(12*sc)}" fill="url(#ygGold)" stroke="#0E0D0B" stroke-width="${r1(3.6*sc)}"/>`};
+  /* braços: saem das linhas brancas do pote e balançam ao contrário das pernas, cotovelo dobrado */
+  const arm=(sg)=>{const sh=SPR.M(sg>0?223:78,244),p=ph+(sg>0?Math.PI:0),sw=Math.sin(p)*amp;
+    let h,el;
+    if(s.party){h=[sh[0]+(sg>0?40:-40)*sc,sh[1]-150*sc-Math.abs(Math.sin(t*6))*12*sc,0,sh[3]];el=[(sh[0]+h[0])/2+(sg>0?30:-30)*sc,(sh[1]+h[1])/2,0,sh[3]]}
+    else{const out=sg>0?1:-1,k=Math.abs(TURNV)/.85,bend=v>0?.25+.75*run:0,L1=40*sc,L2=38*sc;
+      /* de frente: braço solto pra baixo, saindo da linha branca do pote */
+      const E0=[sh[0]+out*12*sc,sh[1]+40*sc],H0=[sh[0]+out*16*sc,sh[1]+80*sc];
+      /* de lado: o braço vai pra frente e pra trás (frente = lado da esteira), dobrando o antebraço pra frente */
+      const a=sw*(.75+.25*run),b=a+bend*1.45;
+      const E1=[sh[0]-L1*Math.sin(a),sh[1]+L1*Math.cos(a)],H1=[E1[0]-L2*Math.sin(b),E1[1]+L2*Math.cos(b)];
+      const E=[E0[0]+(E1[0]-E0[0])*k,E0[1]+(E1[1]-E0[1])*k,0,sh[3]];
+      h=[H0[0]+(H1[0]-H0[0])*k,H0[1]+(H1[1]-H0[1])*k,0,sh[3]];
+      /* curva única passando pelo cotovelo (sem junta dura) */
+      el=[2*E[0]-(sh[0]+h[0])/2,2*E[1]-(sh[1]+h[1])/2,0,sh[3]]}
+    h.s=1;el.s=1;return limb(sh,el,h,19,13)+ball(h,15)};
+  let o=STATIC+BACK+stripes(belt);
+  o+=leg(-1)+leg(1);
+  if(s.party){const up=150+Math.abs(Math.sin(t*6))*14;o+=ianSprite(s,runArms(up,up))}
+  else{/* braços de corrida (referência: ciclo de corrida real) no traço do Ian:
+       cotovelo ~90°, ao contrário da perna; pra frente a mão chega no peito, pra trás o cotovelo sai e a mão passa no quadril.
+       Visão 3/4: o braço do lado da câmera (direita da tela) passa na frente do pote; o outro, por trás. */
+    const go=cl(v/2.5),runK=cl((v-3)/5),Fx=-1,Fy=.15,L1=44,L2=40;
+    /* pose parada = exatamente a do site/sistema: ombro na linha branca, mão do lado do corpo */
+    const SHs={'-1':[78,226],'1':[222,226]},RESTs={'-1':[42,290,50,262],'1':[258,290,250,262]};
+    const armPts=(sg)=>{const S=SHs[sg],R=RESTs[sg],q=Math.sin(ph+(sg>0?Math.PI:0))*Math.min(1,amp*1.15);
+      const a=(-8*runK+(20+26*runK)*q)*D,bend=(22+(66-12*q)*runK)*D,b=a+bend;
+      const E1=[S[0]+L1*(Fx*Math.sin(a)),S[1]+L1*(Fy*Math.sin(a)+Math.cos(a))],H1=[E1[0]+L2*(Fx*Math.sin(b)),E1[1]+L2*(Fy*Math.sin(b)+Math.cos(b))];
+      const C1=[2*E1[0]-(S[0]+H1[0])/2,2*E1[1]-(S[1]+H1[1])/2];
+      const w=Math.sin(t*1.43+(sg<0?0:1.4))*3*(1-go);
+      const H=[R[0]+(H1[0]-R[0])*go,R[1]+w+(H1[1]-R[1]-w)*go],C=[R[2]+(C1[0]-R[2])*go,R[3]+(C1[1]-R[3])*go];
+      const d=`M${S[0]} ${S[1]}Q${r1(C[0])} ${r1(C[1])} ${r1(H[0])} ${r1(H[1])}`;
+      return {o:`<path d="${d}" stroke="#0E0D0B" stroke-width="19" stroke-linecap="round" fill="none"/>`,f:`<path d="${d}" stroke="#F3EFE6" stroke-width="13" stroke-linecap="round" fill="none"/>`,h:`<circle cx="${r1(H[0])}" cy="${r1(H[1])}" r="15" fill="url(#ygGold)" stroke="#0E0D0B" stroke-width="4"/>`}};
+    /* igual ao site: o braço sai de trás do pote, emendando na linha branca (sem contorno no ombro).
+       Parado: os dois ficam atrás do pote. Correndo: o braço do lado da câmera passa na frente,
+       mas o contorno preto dele fica atrás do pote, então no ombro ele continua emendado na linha branca. */
+    const A=armPts(-1),B=armPts(1),front=go>=.5;
+    o+=ianSprite(s,A.o+A.f+A.h+B.o+(front?'':B.f+B.h));
+    if(front){const {ax,ay,r,sc:ss}=SPR;o+=`<g transform="translate(${r1(ax)} ${r1(ay)}) rotate(${r1(r/D)}) scale(${Math.round(ss*1000)/1000}) translate(-150 -265)">${B.f}${B.h}</g>`}}
+  o+=FRONT;
+  /* suor de desenho animado: poucas gotas grandes (estilo emoji 😅), nascem na lateral da cabeça, escorrem e caem */
+  const now_s=t;if(s.sweat&&drops.length<2&&now_s-(frame.lastDrop||-9)>.55){frame.lastDrop=now_s;const side=Math.random()<.6?1:-1;
+    drops.push({sx:150+side*(52+Math.random()*14),sy:58+Math.random()*16,dx:side,ph:0,a:1})}
+  if(!s.sweat&&!drops.length)frame.lastDrop=-9;
+  drops=drops.filter(d=>d.a>0);for(const d of drops){d.ph+=dt;
+    /* 0–0,35 s: aparece e escorre colado na cabeça; depois solta e cai com gravidade */
+    const slide=Math.min(d.ph,.35),fall=Math.max(0,d.ph-.35);
+    const x=d.sx+d.dx*(slide*18+fall*60),y=d.sy+slide*26+fall*fall*420;if(d.ph>.35)d.a-=dt*2.2;
+    const q=SPR.M(x,y),k=SPR.sc*Math.min(1,d.ph/.12);
+    o+=`<g transform="translate(${r1(q[0])} ${r1(q[1])}) scale(${Math.round(k*100)/100})" opacity="${r1(Math.max(0,d.a))}"><path d="M0-15C3-8 10-2 10 5A10 10 0 0 1-10 5C-10-2-3-8 0-15Z" fill="#8FD0FF" stroke="#0E0D0B" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-3.5" cy="3" rx="2.6" ry="4" fill="#fff" opacity=".85"/></g>`}
+  if(s.party){const q=SPR.M(150,110),k=(t*3)%1;o+=[[-110,-80],[110,-70],[-90,40],[115,30]].map(([dx,dy],i)=>`<use href="#ystar" fill="${i%2?'#F3EFE6':'#E6BE78'}" transform="translate(${r1(q[0]+dx)} ${r1(q[1]+dy)}) scale(${r1(.6+((k+i*.25)%1)*1.1)}) rotate(${r1(t*90+i*40)})" opacity="${r1(1-((k+i*.25)%1))}"/>`).join('')}
+  Lg.innerHTML=o;
+  const km=document.getElementById('kmh');if(km)km.textContent=v.toFixed(1).replace('.',',')+' km/h';
+  if(s.bub!==lastBub){lastBub=s.bub;bub.classList.toggle('on',!!s.bub);if(s.bub)bubT.textContent=s.bub}
+  if(s.bub){const q=SPR.M(240,40);bub.style.left=Math.min(80,q[0]/8+6)+'%';bub.style.top=Math.max(18,q[1]/5)+'%'}
+  requestAnimationFrame(frame)}
+rebuild();requestAnimationFrame(frame);
+$('bRep').addEventListener('click',()=>{t0=performance.now();ph=0;if(paused){paused=false;$('bPause').textContent='Pausar';$('bPause').setAttribute('aria-pressed','false')}});
+$('bPause').addEventListener('click',e=>{paused=!paused;if(paused)tPause=performance.now();else t0+=performance.now()-tPause;e.target.textContent=paused?'Continuar':'Pausar';e.target.setAttribute('aria-pressed',paused)});
+}
+</script>
+</body>
+</html>
