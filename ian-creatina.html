@@ -197,13 +197,6 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.pick,.stop .n{animation:none!important}.slide.on{animation:none}.ian-wrap{transition:none}.sparkle .spark{animation:none}}
 </style>
 
-<style id="treinoIdleCss">
-/* Ian treinando quando a pessoa fica parada uns segundos (só treinos aprovados) */
-#treino{position:absolute;inset:0;z-index:7;background:radial-gradient(120% 90% at 20% 100%,#1E1a13 0%,#12100D 55%);opacity:0;pointer-events:none;transition:opacity .45s ease;cursor:pointer}
-#treino.on{opacity:1;pointer-events:auto}
-#treino iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:transparent}
-#treino .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;background:rgba(14,13,11,.78);border:1px solid #2E2921;border-radius:999px;padding:4px 12px;font-size:12px;color:#A69C8A;white-space:nowrap}
-</style>
 </head>
 <body>
 <div class="wrap">
@@ -213,7 +206,6 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
   </header>
 
   <div class="stage" id="stage">
-    <div id="treino" aria-hidden="true"><iframe title="Ian treinando" tabindex="-1" loading="lazy"></iframe><span class="hint">Toque pra voltar</span></div>
     <div class="formula-bg" aria-hidden="true">
       <span class="f1">C<sub>4</sub>H<sub>9</sub>N<sub>3</sub>O<sub>2</sub></span>
       <span class="f2">PCr + ADP → Cr + ATP</span>
@@ -310,6 +302,7 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
           <path id="star" d="M 0 -10 Q 1.5 -1.5 10 0 Q 1.5 1.5 0 10 Q -1.5 1.5 -10 0 Q -1.5 -1.5 0 -10 Z"/>
         </defs>
         <ellipse id="shadow" cx="150" cy="420" rx="80" ry="9" fill="#000" opacity="0.45"/>
+        <g id="gymBack"></g>
         <g id="fig">
           <g id="legL"><path id="lLo" d="M 122 328 L 118 364 L 116 400" stroke="#0E0D0B" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path id="lLf" d="M 122 328 L 118 364 L 116 400" stroke="#F3EFE6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse id="fL" cx="112" cy="406" rx="21" ry="12" fill="url(#gGold)" stroke="#0E0D0B" stroke-width="4"/></g>
           <g id="legR"><path id="lRo" d="M 178 328 L 182 364 L 184 400" stroke="#0E0D0B" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path id="lRf" d="M 178 328 L 182 364 L 184 400" stroke="#F3EFE6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse id="fR" cx="188" cy="406" rx="21" ry="12" fill="url(#gGold)" stroke="#0E0D0B" stroke-width="4"/></g>
@@ -371,6 +364,7 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
           <g id="ball" opacity="0"><g transform="scale(1.75)"><circle r="14" fill="#F3EFE6" stroke="#0E0D0B" stroke-width="3"/><path d="M 0 -5 L 4.8 -1.5 L 3 4 L -3 4 L -4.8 -1.5 Z" fill="#0E0D0B"/><path d="M 0 -5 L 0 -13 M 4.8 -1.5 L 12.5 -4 M 3 4 L 7.5 11 M -3 4 L -7.5 11 M -4.8 -1.5 L -12.5 -4" stroke="#0E0D0B" stroke-width="2"/></g></g><use id="jc0" href="#capsule" opacity="0"/><use id="jc1" href="#capsule" opacity="0"/><use id="jc2" href="#capsule" opacity="0"/>
         </g>
               <g id="disco" opacity="0"><g id="discoDrop"><g id="beams" opacity="0.55"><path d="M 150 -40 L 136 220 L 164 220 Z" transform="rotate(-60 150 -40)" fill="url(#gBeam)"/><path d="M 150 -40 L 136 220 L 164 220 Z" transform="rotate(-25 150 -40)" fill="url(#gBeam)"/><path d="M 150 -40 L 136 220 L 164 220 Z" transform="rotate(10 150 -40)" fill="url(#gBeam)"/><path d="M 150 -40 L 136 220 L 164 220 Z" transform="rotate(45 150 -40)" fill="url(#gBeam)"/><path d="M 150 -40 L 136 220 L 164 220 Z" transform="rotate(80 150 -40)" fill="url(#gBeam)"/></g><circle cx="150" cy="-40" r="78" fill="url(#gDiscoGlow)"/><line x1="150" y1="-900" x2="150" y2="-82" stroke="#A69C8A" stroke-width="2.5"/><rect x="145" y="-86" width="10" height="7" rx="2" fill="#C99A4E" stroke="#0E0D0B" stroke-width="2"/><circle cx="150" cy="-40" r="40" fill="url(#gSilver)"/><g clip-path="url(#discoClip)"><g id="facets"><rect class="fc" data-i="0" data-j="0" x="103" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="1" x="110" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="2" x="117" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="3" x="124" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="4" x="131" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="5" x="138" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="6" x="145" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="7" x="152" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="8" x="159" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="9" x="166" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="10" x="173" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="11" x="180" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="12" x="187" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="0" data-j="13" x="194" y="-80" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="0" x="103" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="1" x="110" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="2" x="117" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="3" x="124" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="4" x="131" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="5" x="138" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="6" x="145" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="7" x="152" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="8" x="159" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="9" x="166" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="10" x="173" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="11" x="180" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="12" x="187" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="1" data-j="13" x="194" y="-73" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="0" x="103" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="1" x="110" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="2" x="117" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="3" x="124" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="4" x="131" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="5" x="138" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="6" x="145" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="7" x="152" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="8" x="159" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="9" x="166" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="10" x="173" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="11" x="180" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="12" x="187" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="2" data-j="13" x="194" y="-66" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="0" x="103" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="1" x="110" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="2" x="117" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="3" x="124" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="4" x="131" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="5" x="138" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="6" x="145" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="7" x="152" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="8" x="159" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="9" x="166" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="10" x="173" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="11" x="180" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="12" x="187" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="3" data-j="13" x="194" y="-59" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="0" x="103" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="1" x="110" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="2" x="117" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="3" x="124" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="4" x="131" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="5" x="138" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="6" x="145" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="7" x="152" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="8" x="159" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="9" x="166" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="10" x="173" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="11" x="180" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="12" x="187" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="4" data-j="13" x="194" y="-52" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="0" x="103" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="1" x="110" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="2" x="117" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="3" x="124" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="4" x="131" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="5" x="138" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="6" x="145" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="7" x="152" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="8" x="159" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="9" x="166" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="10" x="173" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="11" x="180" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="12" x="187" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="5" data-j="13" x="194" y="-45" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="0" x="103" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="1" x="110" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="2" x="117" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="3" x="124" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="4" x="131" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="5" x="138" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="6" x="145" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="7" x="152" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="8" x="159" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="9" x="166" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="10" x="173" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="11" x="180" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="12" x="187" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="6" data-j="13" x="194" y="-38" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="0" x="103" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="1" x="110" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="2" x="117" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="3" x="124" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="4" x="131" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="5" x="138" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="6" x="145" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="7" x="152" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="8" x="159" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="9" x="166" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="10" x="173" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="11" x="180" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="12" x="187" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="7" data-j="13" x="194" y="-31" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="0" x="103" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="1" x="110" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="2" x="117" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="3" x="124" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="4" x="131" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="5" x="138" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="6" x="145" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="7" x="152" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="8" x="159" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="9" x="166" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="10" x="173" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="11" x="180" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="12" x="187" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="8" data-j="13" x="194" y="-24" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="0" x="103" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="1" x="110" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="2" x="117" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="3" x="124" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="4" x="131" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="5" x="138" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="6" x="145" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="7" x="152" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="8" x="159" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="9" x="166" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="10" x="173" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="11" x="180" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="12" x="187" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="9" data-j="13" x="194" y="-17" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="0" x="103" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="1" x="110" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="2" x="117" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="3" x="124" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="4" x="131" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="5" x="138" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="6" x="145" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="7" x="152" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="8" x="159" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="9" x="166" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="10" x="173" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="11" x="180" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="12" x="187" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="10" data-j="13" x="194" y="-10" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="0" x="103" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="1" x="110" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="2" x="117" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="3" x="124" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="4" x="131" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="5" x="138" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="6" x="145" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="7" x="152" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="8" x="159" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="9" x="166" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="10" x="173" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="11" x="180" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="12" x="187" y="-3" width="6" height="6" rx="1"/><rect class="fc" data-i="11" data-j="13" x="194" y="-3" width="6" height="6" rx="1"/></g><circle cx="150" cy="-40" r="40" fill="url(#gDiscoShade)"/></g><circle cx="150" cy="-40" r="40" fill="none" stroke="#0E0D0B" stroke-width="3"/><ellipse cx="136" cy="-57" rx="11" ry="7" fill="#fff" opacity="0.75" transform="rotate(-30 136 -57)"/><use class="dglint" href="#star" x="132" y="-60" fill="#fff"/><use class="dglint" href="#star" x="170" y="-46" fill="#fff"/><use class="dglint" href="#star" x="146" y="-22" fill="#fff"/></g></g>
+        <g id="gymFront"></g>
       </svg>
     </div>
 
@@ -683,6 +677,7 @@ function goalFor(side,t){
     if(side==='L'&&talking&&!reduce){const u=Math.sin(t/230),v=Math.sin(t/410);return{h:[34+10*u,232+14*v],c:[34,238]};}
     const r=REST[side];const w=reduce?0:Math.sin(t/700+(side==='L'?0:1.4))*3;return{h:[r[0],r[1]+w],c:[r[2],r[3]]};
   }
+  if(g.hc)return{h:g.hc[0],c:g.hc[1]};
   if(g.wave){const u=reduce?0:(Math.sin(t/110)+1)/2;return{h:[292-26*u,168-28*u],c:[272+4*u,214-18*u]};}
   if(g.chin)return{h:[172,174],c:[262,190]};
   if(g.present){const u=reduce?0:Math.sin(t/600)*3;return{h:[14,238+u],c:[38,252]};}
@@ -698,7 +693,7 @@ function goalFor(side,t){
 }
 function stepArm(side,t){
   const a=arm[side],g=goalFor(side,t);
-  if(reduce){a.h=g.h;a.c=g.c;return;}
+  if(reduce||(a.goal&&a.goal.hc)){a.h=g.h.slice();a.c=g.c.slice();a.v=[0,0];a.vc=[0,0];return;}
   for(let j=0;j<2;j++){
     a.v[j]=(a.v[j]+(g.h[j]-a.h[j])*0.11)*0.74;a.h[j]+=a.v[j];
     a.vc[j]=(a.vc[j]+(g.c[j]-a.c[j])*0.08)*0.78;a.c[j]+=a.vc[j];
@@ -759,9 +754,10 @@ function render(t){
   if(!(IDLE.on&&IDLE.kind===2)){strutX*=0.9;swag*=0.9;}
   bodyTurn+=((turnOverride!==null?turnOverride:look.x*0.8)-bodyTurn)*(reduce?1:0.12);
   $('badgeG').setAttribute('transform','translate('+(150+bodyTurn*28).toFixed(2)+' 225) scale('+(1-Math.abs(bodyTurn)*0.3).toFixed(3)+' 1) translate(-150 -225)');
-  const lean=look.x*2.5+swag,sq=1+pop*0.06;
+  const lean=look.x*2.5+swag+gymLean,sq=1+pop*0.06;
   const lift=(1-INTRO.legs)*88;
-  $('fig').setAttribute('transform','rotate('+(lean+INTRO.jig).toFixed(2)+' 150 420) translate(150 420) scale('+(2-sq).toFixed(3)+' '+sq.toFixed(3)+') translate(-150 -420) translate('+strutX.toFixed(2)+' '+(bob-pop*14+lift).toFixed(2)+')');
+  $('fig').setAttribute('transform','rotate('+(lean+INTRO.jig).toFixed(2)+' 150 420) translate(150 420) scale('+(2-sq).toFixed(3)+' '+sq.toFixed(3)+') translate(-150 -420) translate('+strutX.toFixed(2)+' '+(bob-pop*14+lift+gymY).toFixed(2)+')');
+  const gt=$('fig').getAttribute('transform');$('gymBack').setAttribute('transform',gt);$('gymFront').setAttribute('transform',gt);
   const lg='translate(0 '+(-(1-INTRO.legs)*92).toFixed(1)+')';
   if(INTRO.legs<1){$('legL').setAttribute('transform',lg);$('legR').setAttribute('transform',lg);}
   const hk=INTRO.head,hs=0.6+0.4*hk,hy=152*(1-hk);
@@ -790,7 +786,7 @@ let turnOverride=null,bodyTurn=0;
 /* ---------- tela parada: o Ian se diverte sozinho ---------- */
 let lastActivity=performance.now();
 const IDLE={on:false,kind:0,t0:0,saved:null,beat:-1,intro:false,fshift:null,said:new Set(),quiet:false};
-const IDLE_LINES=['Tá parado aí? Vou treinar umas <b>embaixadinhas</b>!','Agora um malabarismo com as minhas <b>cápsulas</b>!','Solta o som! Hora da <b>dancinha</b>!'];
+const IDLE_LINES=['Tá parado aí? Vou treinar umas <b>embaixadinhas</b>!','Agora um malabarismo com as minhas <b>cápsulas</b>!','Solta o som! Hora da <b>dancinha</b>!','Bora de <b>rosca direta</b>!','Agora <b>tríceps na polia</b>!','Partiu <b>esteira</b>!','Hora das costas: <b>puxada alta</b>!'];
 function markActive(){lastActivity=performance.now();if(IDLE.on)stopIdle();}
 ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,markActive,{passive:true,capture:true}));
 function hideProps(){
@@ -798,6 +794,8 @@ function hideProps(){
   $('ball').setAttribute('opacity','0');for(let i=0;i<3;i++)$('jc'+i).setAttribute('opacity','0');
   $('disco').setAttribute('opacity','0');$('discoLights').classList.remove('on');
   $('legL').removeAttribute('transform');$('legR').removeAttribute('transform');resetLegs();turnOverride=null;
+  $('gymBack').innerHTML='';$('gymFront').innerHTML='';gymY=0;gymLean=0;
+  if(IDLE.kind>=3){setArm('L',null);setArm('R',null);lookAt=null;}
 }
 function startIdle(t){
   IDLE.on=true;IDLE.t0=t;IDLE.beat=-1;IDLE.intro=false;
@@ -810,11 +808,11 @@ function stopIdle(){
   if(pointedEl)pointedEl.classList.add('pointed');
   expr('open','smile','neutral');
 }
-function nextIdle(t){hideProps();IDLE.kind=(IDLE.kind+1)%3;IDLE.t0=t;IDLE.beat=-1;IDLE.intro=false;}
+function nextIdle(t){hideProps();IDLE.kind=(IDLE.kind+1)%7;IDLE.t0=t;IDLE.beat=-1;IDLE.intro=false;}
 function idleTick(t){
-  if(!IDLE.on){if(!busy&&!talking&&!reduce&&t-lastActivity>10000)startIdle(t);else return;}
+  if(!IDLE.on){if(!busy&&!talking&&!reduce&&t-lastActivity>4000)startIdle(t);else return;}
   let it=t-IDLE.t0;
-  if(it>(IDLE.kind===2?18600:9500)){nextIdle(t);it=0;}
+  if(it>(IDLE.kind===2?18600:IDLE.kind>=3?GYM_LEN[IDLE.kind]:9500)){nextIdle(t);it=0;}
   if(!IDLE.intro){IDLE.intro=true;IDLE.quiet=IDLE.said.has(IDLE.kind);if(!IDLE.quiet){IDLE.said.add(IDLE.kind);say(IDLE_LINES[IDLE.kind],token,{talk:'happy',after:'grin'}).catch(()=>{});}}
   bubble.style.opacity=((it>3800||IDLE.quiet)&&!talking)?'0':'1';
   const k=IDLE.kind;
@@ -849,6 +847,7 @@ function idleTick(t){
     $('legR').setAttribute('transform',lside?'rotate('+(-34*Math.min(1,lift*1.6)).toFixed(1)+' 178 328)':'');
     const beat=Math.floor(it/(T*6));
     if(beat!==IDLE.beat){IDLE.beat=beat;if(!talking){if(beat%2)expr('happy','grin','up');else expr('wide','o','up');}}
+  }else if(k>=3){gymTick(k,it,t);
   }else{ /* dancinha com bola de discoteca */
     const d=$('disco');d.setAttribute('opacity','1');$('discoLights').classList.add('on');
     const drop=it<800?-320*(1-it/800)*(1-it/800):(it>18000?-320*((it-18000)/600)*((it-18000)/600):0);
@@ -915,6 +914,105 @@ function idleTick(t){
       }
     }
   }
+}
+
+
+/* ---------- treinos aprovados, no cantinho dele: o aparelho aparece do lado, ele treina e o aparelho some ---------- */
+let gymY=0,gymLean=0;
+const GYM_LEN={3:9800,4:10400,5:9000,6:10400};
+const gcl=x=>Math.max(0,Math.min(1,x)),gsm=x=>{x=gcl(x);return x*x*(3-2*x)},geio=x=>{x=gcl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const gmix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+const gpol=(c,deg,r)=>[c[0]+Math.cos(deg*Math.PI/180)*r,c[1]+Math.sin(deg*Math.PI/180)*r];
+const gr=n=>Math.round(n*10)/10;
+/* braço do site: curva única que passa pelo "cotovelo" */
+const viaElbow=(S,E,H)=>[H,[2*E[0]-(S[0]+H[0])/2,2*E[1]-(S[1]+H[1])/2]];
+const restHC=side=>{const r=REST[side];return[[r[0],r[1]],[r[2],r[3]]]};
+function armTo(side,H,E,k){/* k: 0 = braço parado do site, 1 = pose do exercício */
+  const [h1,c1]=viaElbow(SH[side],E,H),[h0,c0]=restHC(side);
+  setArm(side,{hc:[gmix(h0,h1,k),gmix(c0,c1,k)]});}
+const MET='#4a453e',MET2='#2a2723',PADC='#2a2520';
+function post(x,y0,y1){return `<rect x="${gr(x-7)}" y="${gr(y0)}" width="14" height="${gr(y1-y0)}" fill="${MET}" stroke="#0E0D0B" stroke-width="3"/>`}
+function stack(x,y,lift){let o='';for(let i=0;i<9;i++){const yy=y-i*12-(i>=5?lift:0);o+=`<rect x="${gr(x)}" y="${gr(yy)}" width="52" height="10" rx="2" fill="${i%2?'#1c1915':'#24201b'}" stroke="#0E0D0B" stroke-width="2"/>`}return o}
+function barbellSVG(hf,hn){const dx=hn[0]-hf[0],dy=hn[1]-hf[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,deg=Math.atan2(dy,dx)*180/Math.PI;
+  const a=[hf[0]-ux*66,hf[1]-uy*66],b=[hn[0]+ux*66,hn[1]+uy*66];
+  const plate=(p,sc)=>`<g transform="translate(${gr(p[0])} ${gr(p[1])}) rotate(${gr(deg)}) scale(${sc})"><ellipse rx="10" ry="34" fill="#1c1915" stroke="#0E0D0B" stroke-width="3"/><ellipse rx="5" ry="23" fill="none" stroke="#C99A4E" stroke-width="2.2"/></g>`;
+  const pf=[hf[0]-ux*44,hf[1]-uy*44],pn=[hn[0]+ux*44,hn[1]+uy*44];
+  return `<path d="M${gr(a[0])} ${gr(a[1])}L${gr(b[0])} ${gr(b[1])}" stroke="#0E0D0B" stroke-width="11" stroke-linecap="round"/><path d="M${gr(a[0])} ${gr(a[1])}L${gr(b[0])} ${gr(b[1])}" stroke="#C9C4BA" stroke-width="6" stroke-linecap="round"/>`
+    +plate(pf,.86)+plate([pf[0]+ux*12,pf[1]+uy*12],.7)+plate([pn[0]-ux*12,pn[1]-uy*12],.8)+plate(pn,1)}
+function straightBar(c,half,deg){const a=deg*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),A=[c[0]-ca*half,c[1]-sa*half],B=[c[0]+ca*half,c[1]+sa*half];
+  return `<path d="M${gr(A[0])} ${gr(A[1])}L${gr(B[0])} ${gr(B[1])}" stroke="#0E0D0B" stroke-width="12" stroke-linecap="round"/><path d="M${gr(A[0])} ${gr(A[1])}L${gr(B[0])} ${gr(B[1])}" stroke="#C9C4BA" stroke-width="7" stroke-linecap="round"/><circle cx="${gr(c[0])}" cy="${gr(c[1])}" r="5" fill="${MET}" stroke="#0E0D0B" stroke-width="2"/>`}
+const fadeIO=(it,len)=>gsm(it/450)*(1-gsm((it-(len-500))/450));
+const effort=()=>{if(!talking)expr('closed','flat','focus')},relax=()=>{if(!talking)expr('open','o','neutral')},happyF=()=>{if(!talking)expr('happy','grin','up')};
+function sideTurn(it,len){/* vira de boa pro lado no começo e volta de frente no fim */
+  const k=gsm(it/650)*(1-gsm((it-(len-900))/650));turnOverride=-0.85*k;lookAt=k>0.05?{pt:[-260,120]}:null;return k}
+function reps(it,start,n,dur){/* fase de cada repetição: 0..1 (sobe/desce), com segurada no topo */
+  const u=it-start;if(u<0)return{k:0,i:-1};const i=Math.floor(u/dur);if(i>=n)return{k:0,i:n};
+  const f=(u%dur)/dur;let k;if(f<.38)k=geio(f/.38);else if(f<.48)k=1;else k=1-geio((f-.48)/.52);return{k,i,top:f>=.38&&f<.48,up:f<.38}}
+function gymTick(k,it,t){
+  const len=GYM_LEN[k],op=fadeIO(it,len);let back='',front='';
+  if(k===3){/* ROSCA DIRETA: em pé de ladinho, pegada na largura dos ombros, cotovelos parados na cintura */
+    const turn=sideTurn(it,len);
+    const Ef=[70,264],En=[212,278],DEP=[142,14],F=40;
+    const R=reps(it,1900,4,1500),th=104+(246-104)*R.k;
+    const lift=it<1500?0:it<1800?geio((it-1500)/300):it>len-1500?1-geio((it-(len-1500))/300):1;
+    const Hf0=gpol(Ef,th,F),Hf=[Hf0[0],Hf0[1]-8*lift],Hn=[Hf[0]+DEP[0],Hf[1]+DEP[1]];
+    const grab=gsm((it-700)/700)*(1-gsm((it-(len-1200))/600));
+    armTo('L',Hf,Ef,grab);armTo('R',Hn,En,grab);
+    /* suporte com ganchos na altura do quadril, nas pontas da barra */
+    const r0=gpol(Ef,104,F),L=Math.hypot(DEP[0],DEP[1]),ux=DEP[0]/L,uy=DEP[1]/L,pF=[r0[0]-ux*30,r0[1]-uy*30],pN=[r0[0]+DEP[0]+ux*30,r0[1]+DEP[1]+uy*30];
+    back=post(pF[0],pF[1]+6,412);front=barbellSVG(Hf,Hn)+post(pN[0],pN[1]+6,418);
+    if(R.i>=0&&R.i<4){R.up||R.top?effort():relax()}else if(it>len-900)happyF();
+  }else if(k===4){/* TRÍCEPS NA POLIA: barra solta pendurada reta embaixo da polia; puxa até o cotovelo e estica */
+    sideTurn(it,len);
+    const PUL=[60,-46],IDL=[60,36],Ef=[70,264],En=[212,278],DEP=[142,14],F=40;
+    const grab=gsm((it-700)/600)*(1-gsm((it-(len-1300))/500));
+    const pull=gsm((it-1300)/700)*(1-gsm((it-(len-1900))/600));
+    const R=reps(it,2100,4,1550),th=196+(100-196)*R.k;
+    const W=gpol(Ef,th,F),Wc=[W[0]+DEP[0]/2,W[1]+DEP[1]/2],S0=gpol(Ef,196,F),S0c=[S0[0]+DEP[0]/2,S0[1]+DEP[1]/2];
+    const bc=pull<1?gmix(IDL,S0c,pull):Wc;
+    const rel=it-(len-1300),sway=rel>0?Math.exp(-rel/600)*Math.sin(rel/130):0,bx=bc[0]+sway*7;
+    const Hf=[bx-DEP[0]/2,bc[1]-DEP[1]/2],Hn=[bx+DEP[0]/2,bc[1]+DEP[1]/2];
+    const EupF=[(SH.L[0]+Hf[0])/2-14,(SH.L[1]+Hf[1])/2+16],EupN=[(SH.R[0]+Hn[0])/2+10,(SH.R[1]+Hn[1])/2+20];
+    armTo('L',Hf,gmix(EupF,Ef,pull),grab);armTo('R',Hn,gmix(EupN,En,pull),grab);
+    const Lc=Math.hypot(bx-PUL[0],bc[1]-PUL[1]),L0=Math.hypot(IDL[0]-PUL[0],IDL[1]-PUL[1]),st=Math.max(0,Lc-L0)*.5;
+    back=post(238,-70,412)+post(300,-70,412)+stack(243,398,st)+`<rect x="${PUL[0]-8}" y="-80" width="${316-PUL[0]}" height="13" rx="4" fill="${MET}" stroke="#0E0D0B" stroke-width="3"/><circle cx="${PUL[0]}" cy="${PUL[1]}" r="10" fill="${MET2}" stroke="#0E0D0B" stroke-width="3"/><path d="M269 ${gr(398-5*12-st-2)}V-67M${PUL[0]} -67V${PUL[1]-10}" stroke="#C9C4BA" stroke-width="2.2" fill="none"/><rect x="${PUL[0]-5}" y="-70" width="10" height="16" fill="${MET}" stroke="#0E0D0B" stroke-width="2"/>`;
+    front=`<path d="M${PUL[0]} ${PUL[1]+10}L${gr(bx)} ${gr(bc[1]-5)}" stroke="#C9C4BA" stroke-width="2.4"/>`+straightBar([bx,bc[1]],Math.hypot(DEP[0],DEP[1])/2+28,Math.atan2(DEP[1],DEP[0])*180/Math.PI+sway*4);
+    if(R.i>=0&&R.i<4){R.up||R.top?effort():relax()}else if(it>len-900)happyF();
+  }else if(k===5){/* ESTEIRA: a esteira aparece embaixo dele; vira de boa e corre no lugar */
+    sideTurn(it,len);
+    const run=gsm((it-900)/1200)*(1-gsm((it-(len-1700))/900)),ph=it/1000*Math.PI*2*1.6;
+    gymY=-Math.abs(Math.cos(ph))*7*run;
+    ['L','R'].forEach((sd,i)=>{const q=ph+(i?Math.PI:0),sw=Math.sin(q)*30*run,lift=Math.max(0,Math.cos(q+.45))*26*run;
+      const base=sd==='L'?122:178;legPose(sd,base-sw,400-lift,-1,lift>8?0.6:0)});
+    /* braços de corrida (cotovelo ~90°, ao contrário da perna), saindo das linhas brancas do pote */
+    [['L',1],['R',0]].forEach(([sd,o])=>{const S=SH[sd],q=Math.sin(ph+(o?Math.PI:0))*run;
+      const a=(-8+46*q)*Math.PI/180,b=a+(66-12*q)*Math.PI/180*run+(22*Math.PI/180)*(1-run);
+      const E=[S[0]-44*Math.sin(a),S[1]+44*(.15*Math.sin(a)+Math.cos(a))],H=[E[0]-40*Math.sin(b),E[1]+40*(.15*Math.sin(b)+Math.cos(b))];
+      armTo(sd,H,E,run)});
+    const belt=(it/1000*190*run)%28;let stripes='';for(let x=-20;x<300;x+=28){const xx=-20+((x-belt+340)%320);stripes+=`<path d="M${gr(xx)} 409V417" stroke="#3a352f" stroke-width="3"/>`}
+    back=`<rect x="-24" y="404" width="324" height="16" rx="6" fill="#1a1816" stroke="#0E0D0B" stroke-width="3"/>${stripes}<rect x="-30" y="418" width="336" height="10" rx="4" fill="${MET}" stroke="#0E0D0B" stroke-width="3"/>`
+      +post(-14,232,418)+`<rect x="-46" y="214" width="64" height="30" rx="6" fill="#1c1915" stroke="#0E0D0B" stroke-width="3"/><rect x="-36" y="222" width="44" height="14" rx="2" fill="#0b0a08" stroke="#C99A4E" stroke-width="1.5"/><text x="-14" y="233" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="10" fill="#E6BE78">${(run*9).toFixed(1).replace('.',',')}</text><path d="M18 236H40" stroke="${MET}" stroke-width="6" stroke-linecap="round"/>`;
+    if(run>.5&&!talking&&IDLE.beat!=='run'){IDLE.beat='run';expr('open','o','focus')}
+    if(it>len-900)happyF();
+  }else if(k===6){/* PUXADA ALTA: o banquinho aparece, ele senta de lado, pega a barra e puxa até o peito */
+    sideTurn(it,len);
+    const sit=gsm((it-500)/700)*(1-gsm((it-(len-1100))/600));gymY=34*sit;
+    ['L','R'].forEach(sd=>{const base=sd==='L'?122:178;legPose(sd,base-30*sit,400-34*sit,-1,0)});
+    const grab=gsm((it-1200)/700)*(1-gsm((it-(len-1500))/500));
+    const R=reps(it,2100,4,1700);
+    const BC=gmix([95,-40],[103,183],R.k),rel=it-(len-1500),sway=rel>0?Math.exp(-rel/600)*Math.sin(rel/130):0;
+    const ang=(4+sway*5)*Math.PI/180,bx=BC[0]+sway*8,Hn=[bx+Math.cos(ang)*62,BC[1]+Math.sin(ang)*62],Hf=[bx-Math.cos(ang)*62,BC[1]-Math.sin(ang)*62];
+    gymLean=7*R.k;
+    armTo('L',Hf,gmix([30,80],[86,262],R.k),grab);armTo('R',Hn,gmix([200,84],[240,262],R.k),grab);
+    const st=R.k*50,PUL=[95,-120-gymY];
+    /* a máquina não se mexe quando ele senta: desconta o gymY */
+    back=`<g transform="translate(0 ${gr(-gymY)})">${post(238,-150,412)+post(300,-150,412)+stack(243,398,st)}<rect x="87" y="-160" width="229" height="13" rx="4" fill="${MET}" stroke="#0E0D0B" stroke-width="3"/><circle cx="95" cy="-120" r="10" fill="${MET2}" stroke="#0E0D0B" stroke-width="3"/><path d="M269 ${gr(398-5*12-st-2)}V-147M95 -147V-130" stroke="#C9C4BA" stroke-width="2.2" fill="none"/></g>`
+      +`<rect x="86" y="333" width="136" height="20" rx="9" fill="${PADC}" stroke="#0E0D0B" stroke-width="3"/><g transform="translate(0 ${gr(-gymY)})">${post(150,353+gymY,412)}</g>`;
+    front=`<path d="M${PUL[0]} ${gr(PUL[1]+10)}L${gr(bx)} ${gr(BC[1]-4)}" stroke="#C9C4BA" stroke-width="2.4"/>`+straightBar([bx,BC[1]],106,4+sway*5);
+    if(R.i>=0&&R.i<4){R.up||R.top?effort():relax()}else if(it>len-900)happyF();
+  }
+  $('gymBack').innerHTML=back?`<g opacity="${op.toFixed(2)}">${back}</g>`:'';
+  $('gymFront').innerHTML=front?`<g opacity="${op.toFixed(2)}">${front}</g>`:'';
 }
 
 /* ---------- balão ---------- */
@@ -1172,23 +1270,5 @@ runIntro().then(()=>go(0));
 })();
 </script>
 
-<script>
-/* Ian treinando: se a pessoa fica ~4 s parada na tela, ele faz um dos treinos aprovados.
-   Qualquer toque, tecla ou rolagem volta na hora pra explicação. */
-(()=>{const LIST=['treino-supino.html','treino-esteira.html','treino-puxada.html','treino-rosca.html','treino-triceps.html'];
-  const box=document.getElementById('treino'),fr=box.querySelector('iframe'),gym=document.getElementById('gym');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i=Math.floor(Math.random()*LIST.length),timer=null,on=false;
-  const arm=()=>{clearTimeout(timer);if(!reduce)timer=setTimeout(start,4000)};
-  function start(){if((gym&&gym.classList.contains('on'))||document.hidden){arm();return}
-    on=true;fr.src=LIST[i++%LIST.length];box.classList.add('on');box.setAttribute('aria-hidden','false')}
-  function stop(){clearTimeout(timer);if(on){on=false;box.classList.remove('on');box.setAttribute('aria-hidden','true');setTimeout(()=>{if(!on)fr.src='about:blank'},500)}arm()}
-  addEventListener('message',e=>{if(e.data==='ianTreinoFim')stop()});
-  ['pointerdown','keydown','wheel','touchstart','scroll'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-  /* enquanto o Ian tá falando (texto aparecendo no balão), conta como atividade: o treino só vem depois que ele termina */
-  const talk=document.getElementById('bubbleText');if(talk)new MutationObserver(()=>{if(!on)arm()}).observe(talk,{childList:true,characterData:true,subtree:true});
-  arm()})();
-</script>
 </body>
 </html>
