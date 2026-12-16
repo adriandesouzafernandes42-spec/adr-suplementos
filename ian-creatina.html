@@ -201,6 +201,7 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 /* Ian treinando no cantinho dele: as animações aprovadas, por cima do Ian, no mesmo lugar e tamanho */
 #treino{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;border:0;pointer-events:none;opacity:0;transition:opacity .35s ease;transform-origin:0 0;color-scheme:dark;background:transparent}
 #treino.on{opacity:1}
+.ian-wrap.fundo{transform:translateX(-50%) scale(calc(var(--s,1)*.76))!important;bottom:calc(var(--b,3%) + 7%)!important}
 .ian-wrap.treinando,.bubble.treinando{opacity:0!important;transition:opacity .35s ease}
 </style>
 </head>
@@ -818,6 +819,11 @@ function stopIdle(){
   if(pointedEl)pointedEl.classList.add('pointed');
   expr('open','smile','neutral');
 }
+/* ganchos pros treinos aprovados (script #treinoIdle): deixa o Ian parado igual ao site antes de ir pro fundo, e devolve a pose depois */
+let treinoSaved=null;
+window.IAN_TREINO={pose(){treinoSaved={L:arm.L.goal,R:arm.R.goal,look:lookAt};setArm('L',null);setArm('R',null);lookAt=null;if(pointedEl)pointedEl.classList.remove('pointed');expr('open','smile','neutral');},
+  volta(){const sv=treinoSaved||{};treinoSaved=null;setArm('L',sv.L||null);setArm('R',sv.R||null);lookAt=sv.look||null;if(pointedEl)pointedEl.classList.add('pointed');},
+  falando(){return talking||busy;}};
 function nextIdle(t){hideProps();IDLE.kind=3+((IDLE.kind-3+1)%4);IDLE.t0=t;IDLE.beat=-1;IDLE.intro=false;}
 function idleTick(t){
   if(!IDLE.on)return; /* na creatina, a tela parada roda os treinos aprovados (script #treinoIdle) */
@@ -1281,34 +1287,47 @@ runIntro().then(()=>go(0));
 </script>
 
 <script id="treinoIdle">
-/* Tela parada uns 4 s na creatina: o Ian faz um dos treinos aprovados, igualzinho às páginas aprovadas,
-   no mesmo cantinho e no mesmo tamanho dele. Qualquer toque, tecla ou rolagem volta na hora. */
+/* Tela parada uns 4 s na creatina: o Ian volta à pose parada do site, vai um pouco pro fundo da tela
+   e faz um dos treinos aprovados (as páginas aprovadas, sem mudar nada), no mesmo lugar e tamanho dele.
+   Qualquer toque, tecla ou rolagem volta na hora. */
 (()=>{const LIST=['treino-rosca.html','treino-triceps.html','treino-esteira.html','treino-puxada.html'];
   const fr=document.getElementById('treino'),wrap=document.getElementById('ianWrap'),bub=document.getElementById('bubble'),
-        stage=document.getElementById('stage'),gym=document.getElementById('gym'),head=document.getElementById('headCircle');
+        gym=document.getElementById('gym'),head=document.getElementById('headCircle'),H=()=>window.IAN_TREINO;
   if(!fr||!wrap||!head)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i=0,timer=null,on=false,tok=0;
   const arm=()=>{clearTimeout(timer);if(!reduce)timer=setTimeout(start,4000)};
+  const ianDe=()=>{try{const d=fr.contentDocument;return d&&d.querySelector('circle[r="78"]')}catch(e){return null}};
   function align(){/* encaixa a cabeça do Ian da animação exatamente em cima da cabeça do Ian do site */
-    const d=fr.contentDocument;if(!d)return false;const c=d.querySelector('circle[r="78"]');if(!c)return false;
+    const c=ianDe();if(!c)return false;
     fr.style.transform='none';const ri=c.getBoundingClientRect(),fi=fr.getBoundingClientRect(),rs=head.getBoundingClientRect();
     if(!ri.width||!rs.width)return false;const k=rs.width/ri.width;
     const ix=ri.left+ri.width/2,iy=ri.top+ri.height/2,sx=rs.left-fi.left+rs.width/2,sy=rs.top-fi.top+rs.height/2;
     fr.style.transform=`translate(${sx-ix*k}px,${sy-iy*k}px) scale(${k})`;return true}
   function start(){
-    if((gym&&gym.classList.contains('on'))||document.hidden||(window.IAN_FALANDO)){arm();return}
-    const my=++tok;on=true;fr.onload=()=>{if(my!==tok)return;let n=0;
-      (function tryAlign(){if(my!==tok)return;if(align()){fr.classList.add('on');wrap.classList.add('treinando');if(bub)bub.classList.add('treinando')}
-        else if(n++<40)requestAnimationFrame(tryAlign)})()};
-    fr.src=LIST[i++%LIST.length]+'?v=2'}
-  function stop(){clearTimeout(timer);if(on){on=false;tok++;fr.classList.remove('on');wrap.classList.remove('treinando');if(bub)bub.classList.remove('treinando');
-      setTimeout(()=>{if(!on){fr.onload=null;fr.src='about:blank'}},400)}arm()}
+    if((gym&&gym.classList.contains('on'))||document.hidden||(H()&&H().falando())){arm();return}
+    const my=++tok;on=true;const t0=performance.now();
+    /* 1) carrega a animação escondida e espera ela desenhar o Ian */
+    fr.classList.remove('on');fr.src=LIST[i++%LIST.length]+'?v=4';
+    (function espera(){if(my!==tok)return;
+      if(ianDe()){fundo();return}
+      if(performance.now()-t0>8000){desiste();return}
+      setTimeout(espera,120)})();
+    /* 2) o Ian fica parado igual ao site e vai pro fundo; 3) troca pela animação aprovada no mesmo lugar */
+    function fundo(){if(H())H().pose();if(bub)bub.classList.add('treinando');
+      setTimeout(()=>{if(my!==tok)return;wrap.classList.add('fundo');
+        setTimeout(()=>{if(my!==tok)return;
+          /* recomeça a animação do zero pra ela não começar no meio */
+          fr.onload=()=>{if(my!==tok)return;let n=0;(function tryAlign(){if(my!==tok)return;
+            if(align()){fr.classList.add('on');wrap.classList.add('treinando')}else if(n++<200)requestAnimationFrame(tryAlign);else desiste()})()};
+          fr.src=fr.src.split('?')[0]+'?v=4&t='+Date.now()},1000)},450)}
+    function desiste(){if(my!==tok)return;stop()}}
+  function stop(){clearTimeout(timer);if(on){on=false;tok++;fr.classList.remove('on');wrap.classList.remove('treinando','fundo');if(bub)bub.classList.remove('treinando');
+      if(H())H().volta();fr.onload=null;setTimeout(()=>{if(!on)fr.src='about:blank'},400)}arm()}
   addEventListener('message',e=>{if(e.data==='ianTreinoFim')stop()});
   ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,stop,{passive:true,capture:true}));
-  addEventListener('resize',()=>{if(on)align()});
+  addEventListener('resize',()=>{if(on&&fr.classList.contains('on'))align()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-  /* enquanto o Ian tá falando (texto aparecendo no balão), conta como atividade */
   const talk=document.getElementById('bubbleText');if(talk)new MutationObserver(()=>{if(!on)arm()}).observe(talk,{childList:true,characterData:true,subtree:true});
   arm()})();
 </script>
