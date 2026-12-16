@@ -785,8 +785,8 @@ let turnOverride=null,bodyTurn=0;
 
 /* ---------- tela parada: o Ian se diverte sozinho ---------- */
 let lastActivity=performance.now();
-const IDLE={on:false,kind:0,t0:0,saved:null,beat:-1,intro:false,fshift:null,said:new Set(),quiet:false};
-const IDLE_LINES=['Tá parado aí? Vou treinar umas <b>embaixadinhas</b>!','Agora um malabarismo com as minhas <b>cápsulas</b>!','Solta o som! Hora da <b>dancinha</b>!','Bora de <b>rosca direta</b>!','Agora <b>tríceps na polia</b>!','Partiu <b>esteira</b>!','Hora das costas: <b>puxada alta</b>!'];
+const IDLE={on:false,kind:3,t0:0,saved:null,beat:-1,intro:false,fshift:null,said:new Set(),quiet:false};
+const IDLE_LINES=['','','','Tá parado aí? Bora de <b>rosca direta</b>!','Agora <b>tríceps na polia</b>!','Partiu <b>esteira</b>!','Hora das costas: <b>puxada alta</b>!'];
 function markActive(){lastActivity=performance.now();if(IDLE.on)stopIdle();}
 ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,markActive,{passive:true,capture:true}));
 function hideProps(){
@@ -808,7 +808,7 @@ function stopIdle(){
   if(pointedEl)pointedEl.classList.add('pointed');
   expr('open','smile','neutral');
 }
-function nextIdle(t){hideProps();IDLE.kind=(IDLE.kind+1)%7;IDLE.t0=t;IDLE.beat=-1;IDLE.intro=false;}
+function nextIdle(t){hideProps();IDLE.kind=3+((IDLE.kind-3+1)%4);IDLE.t0=t;IDLE.beat=-1;IDLE.intro=false;}
 function idleTick(t){
   if(!IDLE.on){if(!busy&&!talking&&!reduce&&t-lastActivity>4000)startIdle(t);else return;}
   let it=t-IDLE.t0;
