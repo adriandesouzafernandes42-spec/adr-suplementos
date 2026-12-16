@@ -114,7 +114,7 @@ function consoleBox(){let o=box([-244,248,0],[X,Y,Z],[15,20,94],DK);
   const c=P([-259.5,250,0]),a=P([-259.5,250,-50]),b=P([-259.5,250,50]),t=P([-259.5,260,0]);
   o+=`<g transform="matrix(${[(b[0]-a[0])/100,(b[1]-a[1])/100,(t[0]-c[0])/-10,(t[1]-c[1])/-10,c[0],c[1]].map(n=>Math.round(n*1000)/1000).join(' ')})"><rect x="-36" y="-11" width="72" height="22" rx="3" fill="#0b0a08" stroke="#C99A4E" stroke-width="1.2"/><text id="kmh" x="0" y="4.5" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="12" fill="#E6BE78">0,0 km/h</text></g>`;
   return o}
-function stripes(off){let o='<g stroke="#2b2926" stroke-width="2.2">';for(let x=-240;x<=220;x+=28){let xx=((x-off+240)%460+460)%460-250;const a=P([xx,BELT,-64]),b=P([xx,BELT,64]);o+=`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}"/>`}return o+'</g>'}
+function stripes(off){let o='<g stroke="#2b2926" stroke-width="2.2">';for(let x=-240;x<=220;x+=28){let xx=((x+off+240)%460+460)%460-250; /* lona anda pra trás (pro lado oposto do painel), contra a corrida */const a=P([xx,BELT,-64]),b=P([xx,BELT,64]);o+=`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}"/>`}return o+'</g>'}
 let STATIC='',BACK='',FRONT='';
 function rebuild(){setView();STATIC=floor();BACK=post(-1)+handle(-1)+deck();FRONT=post(1)+handle(1)+consoleBox()}
 

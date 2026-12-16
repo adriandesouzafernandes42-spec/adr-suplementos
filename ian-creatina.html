@@ -1317,9 +1317,12 @@ runIntro().then(()=>go(0));
       const r=el.getBoundingClientRect();if(!r.width||r.width>1500)return;a=Math.min(a,r.left);b=Math.max(b,r.right)});
     if(a>b)return null;const off=f.offsetLeft;
     return [off+m.ox+a*m.k,off+m.ox+b*m.k]}
-  function precisa(box){/* quanto andar de lado pra caber inteiro, com uma folga */
+  function precisa(box){/* quanto andar de lado pra o aparelho caber, sem nunca ir pra cima do texto */
     const W=stage.clientWidth,pad=W*.03;if(!box)return 0;const [a,b]=box;
-    if(b-a>W-2*pad)return (W/2)-(a+b)/2;if(a<pad)return pad-a;if(b>W-pad)return (W-pad)-b;return 0}
+    let d=0;if(a<pad)d=pad-a;else if(b>W-pad)d=Math.max((W-pad)-b,pad-a);
+    const si=stage.getBoundingClientRect(),hr=head.getBoundingClientRect(),hx=hr.left-si.left+hr.width/2;
+    const maxX=W<700?W*.6:W*.3,minX=W*.1;let nx=hx+d;
+    nx=Math.min(nx,Math.max(hx,maxX));nx=Math.max(nx,Math.min(hx,minX));return nx-hx}
   async function carrega(f,my,mesmo){f.classList.remove('on');const src=mesmo?f.src.split('?')[0]:LIST[i++%LIST.length];
     let ok=false;f.onload=()=>{ok=true};f.src=src+'?v=5&t='+Date.now();
     const t0=performance.now();while(!ok){if(performance.now()-t0>8000)throw 0;await wait(50,my)}while(!ianDe(f)){if(performance.now()-t0>8000)throw 0;await wait(80,my)}await wait(60,my)}
