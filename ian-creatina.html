@@ -197,6 +197,12 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.pick,.stop .n{animation:none!important}.slide.on{animation:none}.ian-wrap{transition:none}.sparkle .spark{animation:none}}
 </style>
 
+<style id="treinoIdleCss">
+/* Ian treinando no cantinho dele: as animações aprovadas, por cima do Ian, no mesmo lugar e tamanho */
+#treino{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;border:0;pointer-events:none;opacity:0;transition:opacity .35s ease;transform-origin:0 0;color-scheme:dark;background:transparent}
+#treino.on{opacity:1}
+.ian-wrap.treinando,.bubble.treinando{opacity:0!important;transition:opacity .35s ease}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -289,6 +295,7 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
       </section>
     </div>
 
+    <iframe id="treino" title="Ian treinando" tabindex="-1" aria-hidden="true"></iframe>
     <div class="ian-wrap" id="ianWrap">
       <svg id="ian" viewBox="0 -70 300 500" role="img" aria-label="Ian, o mascote da ADR Nutra">
         <defs>
@@ -610,9 +617,12 @@ function frame(now){if(!running)return;
   o+=ianSprite(s,'');
   o+=arm(shF,-1)+DB(shF,-1)+arm(shN,1)+DB(shN,1);
   /* suor */
-  if(s.sweat&&Math.random()<.12){const q=P(add(Hc,mul(N,56),mul(U,34)));drops.push({x:q[0]+(Math.random()-.5)*60,y:q[1],vx:(Math.random()-.5)*2.4,vy:-2-Math.random()*1.5,a:1})}
-  drops=drops.filter(d=>d.a>0);let sw='';for(const d of drops){d.x+=d.vx;d.y+=d.vy;d.vy+=.18;d.a-=.022;
-    sw+=`<path transform="translate(${r1(d.x)} ${r1(d.y)})" d="M0-8Q6 0 0 6Q-6 0 0-8Z" fill="#9fd3ff" stroke="#0E0D0B" stroke-width="1.5" opacity="${r1(d.a)}"/>`}
+  /* suor de desenho (igual à esteira): poucas gotas grandes, nascem na lateral da cabeça, escorrem e caem */
+  if(s.sweat&&drops.length<3&&Math.random()<.035){const hc=P(Hc),sd=Math.random()<.5?-1:1;drops.push({x:hc[0]+sd*(62+Math.random()*10)*sc,y:hc[1]-(18+Math.random()*22)*sc,vy:0,ph:0,a:1})}
+  drops=drops.filter(d=>d.a>0);let sw='';for(const d of drops){d.ph++;
+    if(d.ph<34){d.y+=.55*sc}else{d.vy+=.32*sc;d.y+=d.vy;if(d.ph>52)d.a-=.06}
+    const k=sc*Math.min(1,d.ph/8);
+    sw+=`<g transform="translate(${r1(d.x)} ${r1(d.y)}) scale(${Math.round(k*100)/100})" opacity="${r1(Math.max(0,d.a))}"><path d="M0-15C3-8 10-2 10 5A10 10 0 0 1-10 5C-10-2-3-8 0-15Z" fill="#8FD0FF" stroke="#0E0D0B" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-3.5" cy="3" rx="2.6" ry="4" fill="#fff" opacity=".85"/></g>`}
   o+=sw;
   if(s.party){const q=P(Hc),k=(t*3)%1;o+=[[-95,-70],[95,-60],[-70,40],[100,30]].map(([dx,dy],i)=>`<use href="#ystar" fill="${i%2?'#F3EFE6':'#E6BE78'}" transform="translate(${r1(q[0]+dx)} ${r1(q[1]+dy)}) scale(${r1(.6+((k+i*.25)%1)*1.1)}) rotate(${r1(t*90+i*40)})" opacity="${r1(1-((k+i*.25)%1))}"/>`).join('')}
   L.innerHTML=o;
@@ -810,7 +820,7 @@ function stopIdle(){
 }
 function nextIdle(t){hideProps();IDLE.kind=3+((IDLE.kind-3+1)%4);IDLE.t0=t;IDLE.beat=-1;IDLE.intro=false;}
 function idleTick(t){
-  if(!IDLE.on){if(!busy&&!talking&&!reduce&&t-lastActivity>4000)startIdle(t);else return;}
+  if(!IDLE.on)return; /* na creatina, a tela parada roda os treinos aprovados (script #treinoIdle) */
   let it=t-IDLE.t0;
   if(it>(IDLE.kind===2?18600:IDLE.kind>=3?GYM_LEN[IDLE.kind]:9500)){nextIdle(t);it=0;}
   if(!IDLE.intro){IDLE.intro=true;IDLE.quiet=IDLE.said.has(IDLE.kind);if(!IDLE.quiet){IDLE.said.add(IDLE.kind);say(IDLE_LINES[IDLE.kind],token,{talk:'happy',after:'grin'}).catch(()=>{});}}
@@ -1270,5 +1280,37 @@ runIntro().then(()=>go(0));
 })();
 </script>
 
+<script id="treinoIdle">
+/* Tela parada uns 4 s na creatina: o Ian faz um dos treinos aprovados, igualzinho às páginas aprovadas,
+   no mesmo cantinho e no mesmo tamanho dele. Qualquer toque, tecla ou rolagem volta na hora. */
+(()=>{const LIST=['treino-rosca.html','treino-triceps.html','treino-esteira.html','treino-puxada.html'];
+  const fr=document.getElementById('treino'),wrap=document.getElementById('ianWrap'),bub=document.getElementById('bubble'),
+        stage=document.getElementById('stage'),gym=document.getElementById('gym'),head=document.getElementById('headCircle');
+  if(!fr||!wrap||!head)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0,timer=null,on=false,tok=0;
+  const arm=()=>{clearTimeout(timer);if(!reduce)timer=setTimeout(start,4000)};
+  function align(){/* encaixa a cabeça do Ian da animação exatamente em cima da cabeça do Ian do site */
+    const d=fr.contentDocument;if(!d)return false;const c=d.querySelector('circle[r="78"]');if(!c)return false;
+    fr.style.transform='none';const ri=c.getBoundingClientRect(),fi=fr.getBoundingClientRect(),rs=head.getBoundingClientRect();
+    if(!ri.width||!rs.width)return false;const k=rs.width/ri.width;
+    const ix=ri.left+ri.width/2,iy=ri.top+ri.height/2,sx=rs.left-fi.left+rs.width/2,sy=rs.top-fi.top+rs.height/2;
+    fr.style.transform=`translate(${sx-ix*k}px,${sy-iy*k}px) scale(${k})`;return true}
+  function start(){
+    if((gym&&gym.classList.contains('on'))||document.hidden||(window.IAN_FALANDO)){arm();return}
+    const my=++tok;on=true;fr.onload=()=>{if(my!==tok)return;let n=0;
+      (function tryAlign(){if(my!==tok)return;if(align()){fr.classList.add('on');wrap.classList.add('treinando');if(bub)bub.classList.add('treinando')}
+        else if(n++<40)requestAnimationFrame(tryAlign)})()};
+    fr.src=LIST[i++%LIST.length]+'?v=2'}
+  function stop(){clearTimeout(timer);if(on){on=false;tok++;fr.classList.remove('on');wrap.classList.remove('treinando');if(bub)bub.classList.remove('treinando');
+      setTimeout(()=>{if(!on){fr.onload=null;fr.src='about:blank'}},400)}arm()}
+  addEventListener('message',e=>{if(e.data==='ianTreinoFim')stop()});
+  ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,stop,{passive:true,capture:true}));
+  addEventListener('resize',()=>{if(on)align()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  /* enquanto o Ian tá falando (texto aparecendo no balão), conta como atividade */
+  const talk=document.getElementById('bubbleText');if(talk)new MutationObserver(()=>{if(!on)arm()}).observe(talk,{childList:true,characterData:true,subtree:true});
+  arm()})();
+</script>
 </body>
 </html>

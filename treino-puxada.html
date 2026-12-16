@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ian na puxada alta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;800&family=DM+Sans:wght@800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#0E0D0B;--card:#18150F;--line:#2F2A20;--cream:#F3EFE6;--muted:#A89F8D;--gold:#C99A4E;--gold-hi:#E6BE78;--gold-dk:#8A6424}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:66ch}
+.stage{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 90% at 20% 100%,#1E1a13 0%,#12100D 55%);container-type:inline-size}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bubble{position:absolute;z-index:3;background:var(--cream);color:var(--ink);border-radius:16px;padding:1.1cqw 1.5cqw;font-size:clamp(12px,1.9cqw,17px);line-height:1.35;font-weight:600;max-width:40%;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;transition:opacity .2s;pointer-events:none;transform:translate(-50%,-100%)}
+.bubble.on{opacity:1}
+.bubble small{display:block;font-size:.62em;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk)}
+.rep{position:absolute;z-index:3;right:6%;top:8%;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:13cqw;line-height:1;color:var(--gold-hi);text-shadow:0 0 2cqw rgba(230,190,120,.7),0 .5cqw 0 #5a3f15;opacity:0;pointer-events:none}
+.rep.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(1.7)}25%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(.85)}}
+.tag{position:absolute;z-index:3;left:12px;bottom:12px;background:rgba(14,13,11,.78);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--gold-hi)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px}
+button{font:inherit;cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--cream);border-radius:999px;padding:8px 18px;font-weight:600;font-size:15px}
+button.pri{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.nota{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;color:var(--muted);font-size:14.5px}
+</style>
+<style id="embed">html,body,.stage{background:transparent!important}
+rect[fill="url(#gSpot)"],svg>g[opacity=".9"],[fill="#100E0B"],path[stroke="#2E2921"],.rep,rect[fill^="url(#yg"],g[stroke="#201B15"]{display:none!important}
+html,body{height:100%;margin:0;background:transparent!important;overflow:hidden}
+.wrap{max-width:none!important;padding:0!important;margin:0!important}
+.wrap>h1,.lead,.ctrl,.nota,.tag{display:none!important}
+.stage{position:fixed!important;inset:0!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important}</style>
+<script>window.EMBED=window.parent!==window</script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ian na puxada alta</h1>
+  <p class="lead">Treino de costas: o Ian sentado no banquinho da máquina, virado de lado como na corrida, pega a barra com os braços esticados pra cima, puxa até o peito e devolve. É o mesmo Ian do site, com as mesmas medidas.</p>
+  <div class="stage">
+    <svg viewBox="0 0 800 500" aria-label="Ian fazendo puxada alta">
+      <defs>
+        <radialGradient id="gHead" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#EBC781"/><stop offset=".5" stop-color="#C99A4E"/><stop offset="1" stop-color="#7E5C28"/></radialGradient>
+        <radialGradient id="gGold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E6BE78"/><stop offset=".6" stop-color="#C99A4E"/><stop offset="1" stop-color="#86632C"/></radialGradient>
+        <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E271D"/><stop offset=".45" stop-color="#1A1610"/><stop offset="1" stop-color="#090807"/></linearGradient>
+        <linearGradient id="gCollar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6BE78"/><stop offset="1" stop-color="#9A7435"/></linearGradient>
+        <linearGradient id="gMet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5c564d"/><stop offset=".5" stop-color="#4a453e"/><stop offset="1" stop-color="#2a2723"/></linearGradient>
+        <linearGradient id="gPad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3128"/><stop offset="1" stop-color="#1a1612"/></linearGradient>
+        <radialGradient id="gSpot" cx=".55" cy=".4" r=".6"><stop offset="0" stop-color="#E6BE78" stop-opacity=".08"/><stop offset="1" stop-color="#E6BE78" stop-opacity="0"/></radialGradient>
+        <path id="star" d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z"/>
+      </defs>
+      <rect width="800" height="500" fill="url(#gSpot)"/>
+      <g opacity=".9"><rect x="70" y="40" width="74" height="74" fill="#0e0d0b" stroke="#C99A4E" stroke-width="3"/><text x="107" y="85" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#F3EFE6">ADR</text></g>
+      <g id="L"></g>
+    </svg>
+    <span class="tag">Puxada alta · 4 repetições</span>
+    <div class="rep" id="rep"></div>
+    <div class="bubble" id="bub"><small>Ian</small><span id="bubT"></span></div>
+  </div>
+  <div class="ctrl">
+    <button class="pri" id="bRep" type="button">Repetir</button>
+    <button id="bPause" type="button" aria-pressed="false">Pausar</button>
+  </div>
+  <p class="nota">Pra corrigir, me fala o momento e o que mudar. Exemplo: “na última ele puxa mais devagar”.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id),r1=n=>Math.round(n*10)/10;
+const cl=t=>Math.max(0,Math.min(1,t)),sm=t=>t*t*(3-2*t),eio=t=>t<.5?2*t*t:1-(-2*t+2)**2/2,mix=(a,b,k)=>a+(b-a)*k,mixP=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k)];
+const EYES={blink:'<path d="M-31-20Q-22-14-13-20M13-20Q22-14 31-20" fill="none" stroke="#0E0D0B" stroke-width="6" stroke-linecap="round"/>',open:'<ellipse cx="-22" cy="-20" rx="8.5" ry="12" fill="#0E0D0B"/><ellipse cx="18" cy="-20" rx="8.5" ry="12" fill="#0E0D0B"/><circle cx="-25" cy="-26" r="3" fill="#fff"/><circle cx="15" cy="-26" r="3" fill="#fff"/>',
+  squeeze:'<path d="M-31-27L-13-18-31-9M31-27L13-18 31-9" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  happy:'<path d="M-34-6Q-24-24-14-6M14-6Q24-24 34-6" fill="none" stroke="#0E0D0B" stroke-width="7" stroke-linecap="round"/>',
+  wide:'<ellipse cx="-20" cy="-19" rx="9" ry="13.5" fill="#0E0D0B"/><ellipse cx="20" cy="-19" rx="9" ry="13.5" fill="#0E0D0B"/><circle cx="-17" cy="-24" r="3" fill="#fff"/><circle cx="23" cy="-24" r="3" fill="#fff"/>'};
+const BROWS={calm:'<path d="M-34-36Q-24-45-14-39M14-39Q24-45 34-36" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>',
+  effort:'<path d="M-35-44Q-24-40-12-33M12-33Q24-40 35-44" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>',
+  up:'<path d="M-34-42Q-24-52-14-45M14-45Q24-52 34-42" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>'};
+const MOUTH={grin:'<path d="M-25 12Q0 9 25 12Q36 13 35 25Q32 49 0 49Q-32 49-35 25Q-36 13-25 12Z" fill="#fff" stroke="#0E0D0B" stroke-width="5" stroke-linejoin="round"/><path d="M-17 14V45M0 13V48M17 14V45" stroke="#0E0D0B" stroke-width="2.5" opacity=".55"/>',
+  clench:'<path d="M-29 14Q0 11 29 14Q33 16 32 24Q29 35 0 35Q-29 35-32 24Q-33 16-29 14Z" fill="#fff" stroke="#0E0D0B" stroke-width="5" stroke-linejoin="round"/><path d="M-30 24H30M-15 14V34M0 13V35M15 14V34" stroke="#0E0D0B" stroke-width="2.4" opacity=".6"/>',
+  o:'<ellipse cx="0" cy="26" rx="10" ry="12" fill="#0E0D0B"/>',
+  puff:'<ellipse cx="0" cy="26" rx="6" ry="5" fill="#0E0D0B"/>',
+  closed:'<path d="M-16 25Q0 19 16 25" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>',
+  wavy:'<path d="M-22 26q5.5-7 11 0t11 0t11 0t11 0" fill="none" stroke="#0E0D0B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  smile:'<path d="M-18 18Q0 36 18 18" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>'};
+
+/* ---------- cena: tudo nas coordenadas do Ian do site (viewBox 300), escalado ---------- */
+const G={x:410,y:152,s:.72}; /* Ian centro x150 -> tela 520 */
+const TR=`translate(${G.x} ${G.y}) scale(${G.s})`;
+/* máquina na frente dele (à esquerda, pra onde ele olha) */
+const PUL=[95,-150]; /* polia bem em cima da barra: a corda desce reta */ /* polia em cima dele */
+function machine(stack,mid){let o='';
+  o+=`<rect x="-2400" y="436" width="5600" height="200" fill="#100E0B"/><path d="M-2400 436H3200" stroke="#2E2921" stroke-width="2"/>`;
+  /* coluna da frente com a pilha de pesos */
+  o+=`<rect x="-150" y="-170" width="22" height="606" fill="url(#gMet)" stroke="#0E0D0B" stroke-width="3"/><rect x="-60" y="-170" width="22" height="606" fill="url(#gMet)" stroke="#0E0D0B" stroke-width="3"/>`;
+  for(let i=0;i<12;i++){const y=420-i*13-(i>=6?stack:0);o+=`<rect x="-126" y="${r1(y)}" width="64" height="11" rx="2" fill="${i%2?'#1c1915':'#24201b'}" stroke="#0E0D0B" stroke-width="2"/>`}
+  o+=`<rect x="-98" y="${r1(342-stack)}" width="8" height="${r1(-160+stack+170)}" fill="#8f8a80" opacity=".6"/>`;
+  /* viga de cima até a polia sobre ele */
+  o+=`<rect x="-160" y="-182" width="340" height="20" rx="4" fill="url(#gMet)" stroke="#0E0D0B" stroke-width="3"/>`;
+  o+=`<circle cx="-94" cy="-150" r="13" fill="#2a2723" stroke="#0E0D0B" stroke-width="3"/><circle cx="${PUL[0]}" cy="${PUL[1]}" r="13" fill="#2a2723" stroke="#0E0D0B" stroke-width="3"/>`;
+  /* cabo até a pilha */
+  o+=`<path d="M${PUL[0]-13} ${PUL[1]}H-81M-94 -137V${r1(328-stack)}" stroke="#C9C4BA" stroke-width="2.4" fill="none"/>`;
+  /* banquinho e apoio das coxas */
+  o+=`<rect x="141" y="352" width="18" height="84" fill="url(#gMet)" stroke="#0E0D0B" stroke-width="3"/><rect x="100" y="430" width="100" height="10" rx="3" fill="#2a2723" stroke="#0E0D0B" stroke-width="3"/>`;
+  return o}
+function seatPad(){return `<rect x="86" y="331" width="136" height="22" rx="10" fill="url(#gPad)" stroke="#0E0D0B" stroke-width="3"/>`}
+function thighPads(){return `<rect x="20" y="300" width="56" height="26" rx="13" fill="url(#gPad)" stroke="#0E0D0B" stroke-width="3"/><circle cx="30" cy="313" r="6" fill="#4a453e" stroke="#0E0D0B" stroke-width="2"/>`}
+/* ---------- o Ian (mesmo desenho do site); de lado = rosto e crachá deslizam e espremem ---------- */
+function ian(st,turn,ARMS,BEHIND=''){const sq=1-.26*Math.abs(turn)/.85;
+  return `${BEHIND}<circle cx="150" cy="110" r="78" fill="url(#gHead)" stroke="#000" stroke-width="4"/>
+  <g transform="translate(150 110)"><path d="M72-36A80 80 0 0 1-36 72A92 92 0 0 0 72-36Z" fill="#6E4F20" opacity=".3"/><path d="M-46-40Q-40-60-22-68Q-32-54-37-38Z" fill="#F3E2BE" opacity=".6"/>
+  <g transform="translate(${r1(turn*34)} -6) translate(0 10) scale(${r1((.82+.18*sq)*100)/100} 1)">${BROWS[st.brow]}${EYES[st.eyes]}${MOUTH[st.mouth]}</g></g>
+  ${ARMS}
+  <path transform="translate(76 196) scale(0.44 0.26) translate(-2 -138)" d="M 2 172 Q 2 156 7 150 Q 13 146 13 138 L 327 138 Q 327 146 333 150 Q 338 156 338 172 L 338 615 Q 338 663 290 663 L 50 663 Q 2 663 2 615 Z" fill="url(#gBody)" stroke="#F3EFE6" stroke-width="4.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <rect x="88" y="189" width="124" height="12" rx="5" fill="url(#gCollar)" stroke="#000" stroke-width="4"/>
+  <path d="M 98 192 V 198 M 107 192 V 198 M 116 192 V 198 M 125 192 V 198 M 134 192 V 198 M 143 192 V 198 M 152 192 V 198 M 161 192 V 198 M 170 192 V 198 M 179 192 V 198 M 188 192 V 198 M 197 192 V 198" stroke="#7E5C28" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 84 210 Q 82 250 90 300" fill="none" stroke="#F3EFE6" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
+  <g transform="translate(${r1(150+turn*40)} 225.5) scale(${r1(sq*100)/100} 1) translate(-150 -225.5)"><rect x="128" y="215" width="44" height="21" fill="none" stroke="#F3EFE6" stroke-width="2.4"/>
+  <text x="151" y="230.5" text-anchor="middle" font-family="DM Sans, Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="2" fill="#F3EFE6">ADR</text></g>`}
+/* braço do site: curva única que passa pelo "cotovelo", sem junta dura */
+function armD(S,E,H){const C=[2*E[0]-(S[0]+H[0])/2,2*E[1]-(S[1]+H[1])/2];return `M${S[0]} ${S[1]}Q${r1(C[0])} ${r1(C[1])} ${r1(H[0])} ${r1(H[1])}`}
+const AO=d=>`<path d="${d}" stroke="#0E0D0B" stroke-width="19" stroke-linecap="round" fill="none"/>`,AF=d=>`<path d="${d}" stroke="#F3EFE6" stroke-width="13" stroke-linecap="round" fill="none"/>`;
+const HAND=H=>`<circle cx="${r1(H[0])}" cy="${r1(H[1])}" r="15" fill="url(#gGold)" stroke="#0E0D0B" stroke-width="4"/>`;
+/* pernas sentado, de lado: coxa pra frente (esquerda), joelho dobrado, canela pra baixo; mesmo traço do site */
+function leg(sg){const d=sg>0?'M 178 328 Q 128 350 152 412':'M 122 328 Q 72 346 96 408'; /* joelho vai pra frente: cara de sentado */
+  return `<path d="${d}" stroke="#F3EFE6" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="${sg>0?148:92}" cy="${sg>0?418:414}" rx="21" ry="12" fill="url(#gGold)" stroke="#0E0D0B" stroke-width="4"/>`}
+/* posições da barra: em cima (braços esticados) e no peito */
+const SHf=[78,226],SHn=[222,226];
+const TOPn=[202,-58],TOPf=[-12,-70],BOTn=[166,190],BOTf=[40,176];
+const RESTf=[[42,290],[50,262]],RESTn=[[258,290],[250,262]];
+/* ---------- linha do tempo ---------- */
+const NICK=['ADR','chefe','mano','patrão','mestre','parceiro'];let loopN=0;
+const T_REACH=2.2,REP=2.1,T_R1=3.0,TOT=19.5;
+function st(t){const s={sway:0,k:0,grip:0,eyes:'open',brow:'calm',mouth:'smile',bub:'',sweat:0,party:0,reps:0,shake:0,turn:-.85,blink:false};
+  const nk=NICK[loopN%NICK.length];
+  if(t<T_REACH){s.bub=`Bora, ${nk}! Hoje é costas: puxada alta.`;s.blink=t>1.5&&t<1.62;return s}
+  if(t<T_R1){s.grip=eio(cl((t-T_REACH)/.8));s.mouth='closed';return s}
+  s.grip=1;
+  for(let i=0;i<4;i++){const a=T_R1+i*REP,last=i===3,dn=last?1.6:.8,hold=last?.35:.25,up=1.0,len=dn+hold+up;
+    const a2=T_R1+3*REP;const start=last?a2:a;
+    if(t<start+len&&t>=start){const u=t-start;s.reps=i;
+      if(u<dn){s.k=last?eio(u/dn)*(.92+.08*Math.min(1,u/dn)):eio(u/dn);s.eyes='squeeze';s.brow='effort';s.mouth='clench';if(last){s.shake=u>.4?1:0;s.sweat=1;s.bub=u<.9?'Vai… vai…':'Última!'}}
+      else if(u<dn+hold){s.k=1;s.eyes='squeeze';s.brow='effort';s.mouth='clench';s.reps=i+1;if(last){s.sweat=1;s.bub='Última!'}}
+      else{s.k=1-eio((u-dn-hold)/up);s.mouth='puff';s.reps=i+1;if(last)s.sweat=1}
+      if(i===2&&u>dn)s.bub='Mais uma!';
+      return s}}
+  s.reps=4;const e=T_R1+3*REP+1.6+.35+1.0,w=t-e;
+  /* soltou: a barra dá uma balançadinha de leve no cabo e para */
+  if(w>.35){const ts=w-.35;s.sway=Math.exp(-ts*1.7)*Math.sin(ts*7.5)}
+  if(w<.7){s.grip=1-eio(cl(w/.7));s.mouth='puff';return s}
+  s.grip=0;
+  /* volta de frente de boa e comemora */
+  s.turn=-.85*(1-sm(cl((w-.7)/.6)));
+  if(w>.9){s.party=1;s.eyes='happy';s.brow='up';s.mouth='grin';s.bub='Costas pagas!'}
+  return s}
+/* ---------- desenho ---------- */
+const Lg=$('L'),bub=$('bub'),bubT=$('bubT'),repEl=$('rep');let lastReps=0,lastBub='',drops=[],paused=false,t0=performance.now(),tPause=0,lastNow=performance.now(),lastDrop=-9;
+function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
+  const dt=Math.min(.05,(now-lastNow)/1000);lastNow=now;let t=(now-t0)/1000;if(t>=TOT&&window.EMBED){parent.postMessage('ianTreinoFim','*');paused=true;requestAnimationFrame(frame);return}if(t>=TOT){t0=now;t=0;loopN++;lastReps=0;drops=[]}
+  const s=st(t);if(s.blink)s.eyes='blink';
+  const jx=s.shake?Math.sin(t*55)*1.6:0,jy=s.shake?Math.cos(t*47)*1.2:0;
+  const stack=s.k*70*(s.grip>0?1:0);
+  /* barra: em cima, pendurada no cabo; desce até o peito */
+  const k=s.k;
+  /* barra rígida, tamanho fixo: só o centro desce; as mãos pegam sempre no mesmo ponto dela */
+  const BC=mixP([95,-64],[103,183],k),ang=(4+s.sway*5)*Math.PI/180,ca=Math.cos(ang),sa=Math.sin(ang),bcx=BC[0]+s.sway*10;
+  let bn=[bcx+ca*62,BC[1]+sa*62],bf=[bcx-ca*62,BC[1]-sa*62];bn=[bn[0]+jx,bn[1]+jy];bf=[bf[0]+jx,bf[1]+jy];
+  /* mãos: da pose parada do site até a barra (grip) */
+  const g=s.grip,party=s.party;
+  let Hn,Hf,En,Ef;
+  if(party){const b=Math.abs(Math.sin(t*6))*12;Hn=[258,-24-b];Hf=[42,-24-b];En=[262,100];Ef=[38,100]}
+  else{
+    const EnBar=[mix(200,240,k),mix(84,262,k)],EfBar=[mix(44,86,k),mix(80,262,k)]; /* cotovelos descem e vão pra trás, colados no corpo */
+    const wv=Math.sin(t*1.43)*3*(1-g);
+    Hn=mixP([RESTn[0][0],RESTn[0][1]+wv],bn,g);Hf=mixP([RESTf[0][0],RESTf[0][1]+wv],bf,g);
+    const EnR=[(SHn[0]+RESTn[0][0])/2+ (RESTn[1][0]-(SHn[0]+RESTn[0][0])/2)/2,(SHn[1]+RESTn[0][1])/2+(RESTn[1][1]-(SHn[1]+RESTn[0][1])/2)/2];
+    const EfR=[(SHf[0]+RESTf[0][0])/2+ (RESTf[1][0]-(SHf[0]+RESTf[0][0])/2)/2,(SHf[1]+RESTf[0][1])/2+(RESTf[1][1]-(SHf[1]+RESTf[0][1])/2)/2];
+    En=mixP(EnR,EnBar,g);Ef=mixP(EfR,EfBar,g)}
+  const dN=armD(SHn,En,Hn),dF=armD(SHf,Ef,Hf);
+  /* barra desenhada em coordenadas do Ian */
+  const bx=bn[0]-bf[0],by=bn[1]-bf[1],bl=Math.hypot(bx,by),ux=bx/bl,uy=by/bl;
+  const e1=[bf[0]-ux*44,bf[1]-uy*44],e2=[bn[0]+ux*44,bn[1]+uy*44],mid=[(bf[0]+bn[0])/2,(bf[1]+bn[1])/2];
+  const barD=`M${r1(e1[0])} ${r1(e1[1]+16)}L${r1(e1[0]+ux*14)} ${r1(e1[1]+uy*14)}L${r1(e2[0]-ux*14)} ${r1(e2[1]-uy*14)}L${r1(e2[0])} ${r1(e2[1]+16)}`;
+  const BAR=`<path d="${barD}" stroke="#0E0D0B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${barD}" stroke="#C9C4BA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  /* inclina um tiquinho pra trás quando puxa */
+  const lean=7*k;
+  const front=!party; /* braço da frente só passa por cima do pote quando a barra já desceu */
+  let o=`<g transform="${TR}">`+machine(stack,party?null:mid);
+  o+=seatPad();
+  o+=`<g transform="translate(0 12)"><g transform="rotate(${r1(lean)} 150 333)">`;
+  /* braço de trás e contorno do da frente ficam atrás do pote (emendados na linha branca) */
+  const BEHIND=leg(-1)+leg(1)+(party?'':AO(dF)+AF(dF)+AO(dN)+(front?'':AF(dN)));
+  const ARMS=party?AO(dF)+AF(dF)+HAND(Hf)+AO(dN)+AF(dN)+HAND(Hn):(front?'':HAND(Hf)+HAND(Hn));
+  o+=ian(s,s.turn,ARMS,BEHIND);
+  if(front)o+=AF(dN);
+  o+='</g></g>';
+  /* a barra fica na frente; as mãos seguram por cima dela */
+  /* a corda fica presa na polia (aparelho não inclina); só a ponta de baixo acompanha a barra, que inclina junto com ele */
+  {const a=lean*Math.PI/180,dx=mid[0]-150,dy=mid[1]-4-333,wx=150+dx*Math.cos(a)-dy*Math.sin(a),wy=333+dx*Math.sin(a)+dy*Math.cos(a)+12;
+   o+=`<path d="M${PUL[0]} ${PUL[1]+13}L${r1(wx)} ${r1(wy)}" stroke="#C9C4BA" stroke-width="2.6"/>`}
+  /* a barra nunca some: solta, ela volta pra cima e fica pendurada no cabo */
+  o+=`<g transform="translate(0 12) rotate(${r1(lean)} 150 333)">${BAR}${front&&g>0?HAND(Hf)+HAND(Hn):''}</g>`;
+  
+  /* suor de desenho animado */
+  if(s.sweat&&drops.length<2&&t-lastDrop>.6){lastDrop=t;const side=Math.random()<.6?1:-1;drops.push({sx:150+side*(52+Math.random()*14),sy:58+Math.random()*16,dx:side,ph:0,a:1})}
+  drops=drops.filter(d=>d.a>0);for(const d of drops){d.ph+=dt;const sl=Math.min(d.ph,.35),fa=Math.max(0,d.ph-.35);
+    const x=d.sx+d.dx*(sl*18+fa*60),y=d.sy+sl*26+fa*fa*420;if(d.ph>.35)d.a-=dt*2.2;const kk=Math.min(1,d.ph/.12);
+    o+=`<g transform="translate(${r1(x)} ${r1(y)}) scale(${r1(kk*100)/100})" opacity="${r1(Math.max(0,d.a))}"><path d="M0-15C3-8 10-2 10 5A10 10 0 0 1-10 5C-10-2-3-8 0-15Z" fill="#8FD0FF" stroke="#0E0D0B" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-3.5" cy="3" rx="2.6" ry="4" fill="#fff" opacity=".85"/></g>`}
+  if(party){const kk=(t*3)%1;o+=[[-110,-70],[110,-60],[-95,40],[120,30]].map(([dx,dy],i)=>`<use href="#star" fill="${i%2?'#F3EFE6':'#E6BE78'}" transform="translate(${150+dx} ${110+dy}) scale(${r1(.6+((kk+i*.25)%1)*1.1)}) rotate(${r1(t*90+i*40)})" opacity="${r1(1-((kk+i*.25)%1))}"/>`).join('')}
+  o+='</g>';
+  Lg.innerHTML=o;
+  if(s.reps>lastReps){lastReps=s.reps;repEl.textContent=s.reps;repEl.classList.remove('pop');void repEl.offsetWidth;repEl.classList.add('pop')}
+  if(s.bub!==lastBub){lastBub=s.bub;bub.classList.toggle('on',!!s.bub);if(s.bub)bubT.textContent=s.bub}
+  if(s.bub){bub.style.left=((G.x+250*G.s)/8)+'%';bub.style.top=((G.y+40*G.s)/5)+'%'}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+$('bRep').addEventListener('click',()=>{t0=performance.now();lastReps=0;drops=[];if(paused){paused=false;$('bPause').textContent='Pausar';$('bPause').setAttribute('aria-pressed','false')}});
+$('bPause').addEventListener('click',e=>{paused=!paused;if(paused)tPause=performance.now();else t0+=performance.now()-tPause;e.target.textContent=paused?'Continuar':'Pausar';e.target.setAttribute('aria-pressed',paused)});
+}
+</script>
+</body>
+</html>
