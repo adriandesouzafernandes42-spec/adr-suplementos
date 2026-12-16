@@ -199,9 +199,9 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 
 <style id="treinoIdleCss">
 /* Ian treinando no cantinho dele: as animações aprovadas, por cima do Ian, no mesmo lugar e tamanho */
-#treino{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;border:0;pointer-events:none;opacity:0;transition:opacity .35s ease;transform-origin:0 0;color-scheme:dark;background:transparent}
-#treino.on{opacity:1}
-.ian-wrap.fundo{transform:translateX(-50%) scale(calc(var(--s,1)*.76))!important;bottom:calc(var(--b,3%) + 7%)!important}
+.treino{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;border:0;pointer-events:none;opacity:0;transition:opacity .35s ease;transform-origin:0 0;color-scheme:dark;background:transparent}
+.treino.on{opacity:1}
+.ian-wrap.fundo{transform:translateX(calc(-50% + var(--tx,0px))) scale(calc(var(--s,1)*.76))!important;bottom:calc(var(--b,3%) + 7%)!important}
 .ian-wrap.treinando,.bubble.treinando{opacity:0!important;transition:opacity .35s ease}
 </style>
 </head>
@@ -296,7 +296,7 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
       </section>
     </div>
 
-    <iframe id="treino" title="Ian treinando" tabindex="-1" aria-hidden="true"></iframe>
+    <iframe class="treino" id="treino" title="Ian treinando" tabindex="-1" aria-hidden="true"></iframe><iframe class="treino" id="treino2" title="Ian treinando" tabindex="-1" aria-hidden="true"></iframe>
     <div class="ian-wrap" id="ianWrap">
       <svg id="ian" viewBox="0 -70 300 500" role="img" aria-label="Ian, o mascote da ADR Nutra">
         <defs>
@@ -619,11 +619,15 @@ function frame(now){if(!running)return;
   o+=arm(shF,-1)+DB(shF,-1)+arm(shN,1)+DB(shN,1);
   /* suor */
   /* suor de desenho (igual à esteira): poucas gotas grandes, nascem na lateral da cabeça, escorrem e caem */
-  if(s.sweat&&drops.length<3&&Math.random()<.035){const hc=P(Hc),sd=Math.random()<.5?-1:1;drops.push({x:hc[0]+sd*(62+Math.random()*10)*sc,y:hc[1]-(18+Math.random()*22)*sc,vy:0,ph:0,a:1})}
-  drops=drops.filter(d=>d.a>0);let sw='';for(const d of drops){d.ph++;
-    if(d.ph<34){d.y+=.55*sc}else{d.vy+=.32*sc;d.y+=d.vy;if(d.ph>52)d.a-=.06}
-    const k=sc*Math.min(1,d.ph/8);
-    sw+=`<g transform="translate(${r1(d.x)} ${r1(d.y)}) scale(${Math.round(k*100)/100})" opacity="${r1(Math.max(0,d.a))}"><path d="M0-15C3-8 10-2 10 5A10 10 0 0 1-10 5C-10-2-3-8 0-15Z" fill="#8FD0FF" stroke="#0E0D0B" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-3.5" cy="3" rx="2.6" ry="4" fill="#fff" opacity=".85"/></g>`}
+  /* suor de desenho: nasce na lateral do rosto (a cabeça tá deitada, então segue o "pra cima" da cabeça), escorre grudado e cai */
+  {const hc=P(Hc),R=78*hc[3],upP=P(add(Hc,U)),ux0=upP[0]-hc[0],uy0=upP[1]-hc[1],ul=Math.hypot(ux0,uy0)||1,ux=ux0/ul,uy=uy0/ul,sx=-uy,sy=ux;
+    const tip=P(add(Hc,mul(N,78))),fx=(tip[0]-hc[0])*.48,fy=(tip[1]-hc[1])*.48;
+    if(s.sweat&&drops.length<3&&Math.random()<.035){const sd=Math.random()<.5?-1:1,up=.05+Math.random()*.25;
+      drops.push({ox:fx*.55+sx*sd*R*.8+ux*R*up,oy:fy*.55+sy*sd*R*.8+uy*R*up,y:0,vy:0,ph:0,a:1})}
+    drops=drops.filter(d=>d.a>0);var sw='';for(const d of drops){d.ph++;
+      if(d.ph<34){d.y+=.55*sc}else{d.vy+=.32*sc;d.y+=d.vy;if(d.ph>52)d.a-=.06}
+      const k=sc*Math.min(1,d.ph/8),x=hc[0]+d.ox,y=hc[1]+d.oy+d.y;
+      sw+=`<g transform="translate(${r1(x)} ${r1(y)}) scale(${Math.round(k*100)/100})" opacity="${r1(Math.max(0,d.a))}"><path d="M0-15C3-8 10-2 10 5A10 10 0 0 1-10 5C-10-2-3-8 0-15Z" fill="#8FD0FF" stroke="#0E0D0B" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-3.5" cy="3" rx="2.6" ry="4" fill="#fff" opacity=".85"/></g>`}}
   o+=sw;
   if(s.party){const q=P(Hc),k=(t*3)%1;o+=[[-95,-70],[95,-60],[-70,40],[100,30]].map(([dx,dy],i)=>`<use href="#ystar" fill="${i%2?'#F3EFE6':'#E6BE78'}" transform="translate(${r1(q[0]+dx)} ${r1(q[1]+dy)}) scale(${r1(.6+((k+i*.25)%1)*1.1)}) rotate(${r1(t*90+i*40)})" opacity="${r1(1-((k+i*.25)%1))}"/>`).join('')}
   L.innerHTML=o;
@@ -1287,46 +1291,59 @@ runIntro().then(()=>go(0));
 </script>
 
 <script id="treinoIdle">
-/* Tela parada uns 4 s na creatina: o Ian volta à pose parada do site, vai um pouco pro fundo da tela
-   e faz um dos treinos aprovados (as páginas aprovadas, sem mudar nada), no mesmo lugar e tamanho dele.
-   Qualquer toque, tecla ou rolagem volta na hora. */
+/* Tela parada uns 4 s na creatina: o Ian volta à pose parada do site, vai pro fundo da tela e faz os treinos
+   aprovados (as páginas aprovadas, sem mudar nada), um atrás do outro, no mesmo tamanho dele. Entre um treino
+   e outro ele anda de lado no fundo pra o próximo aparelho caber inteiro na tela. Qualquer toque volta na hora. */
 (()=>{const LIST=['treino-rosca.html','treino-triceps.html','treino-esteira.html','treino-puxada.html'];
-  const fr=document.getElementById('treino'),wrap=document.getElementById('ianWrap'),bub=document.getElementById('bubble'),
-        gym=document.getElementById('gym'),head=document.getElementById('headCircle'),H=()=>window.IAN_TREINO;
-  if(!fr||!wrap||!head)return;
+  const F=[document.getElementById('treino'),document.getElementById('treino2')],wrap=document.getElementById('ianWrap'),
+        bub=document.getElementById('bubble'),stage=document.getElementById('stage'),gym=document.getElementById('gym'),
+        head=document.getElementById('headCircle'),H=()=>window.IAN_TREINO;
+  if(!F[0]||!F[1]||!wrap||!head)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i=0,timer=null,on=false,tok=0;
+  let i=0,timer=null,on=false,tok=0,cur=-1,tx=0;
   const arm=()=>{clearTimeout(timer);if(!reduce)timer=setTimeout(start,4000)};
-  const ianDe=()=>{try{const d=fr.contentDocument;return d&&d.querySelector('circle[r="78"]')}catch(e){return null}};
-  function align(){/* encaixa a cabeça do Ian da animação exatamente em cima da cabeça do Ian do site */
-    const c=ianDe();if(!c)return false;
-    fr.style.transform='none';const ri=c.getBoundingClientRect(),fi=fr.getBoundingClientRect(),rs=head.getBoundingClientRect();
-    if(!ri.width||!rs.width)return false;const k=rs.width/ri.width;
-    const ix=ri.left+ri.width/2,iy=ri.top+ri.height/2,sx=rs.left-fi.left+rs.width/2,sy=rs.top-fi.top+rs.height/2;
-    fr.style.transform=`translate(${sx-ix*k}px,${sy-iy*k}px) scale(${k})`;return true}
-  function start(){
+  const wait=(ms,my)=>new Promise((res,rej)=>setTimeout(()=>my===tok?res():rej(),ms));
+  const doc=f=>{try{return f.contentDocument}catch(e){return null}};
+  const ianDe=f=>{const d=doc(f);return d&&d.querySelector('circle[r="78"]')};
+  function align(f){/* cabeça do Ian da animação exatamente em cima da cabeça do Ian do site */
+    const c=ianDe(f);if(!c)return null;
+    f.style.transform='none';const ri=c.getBoundingClientRect(),fi=f.getBoundingClientRect(),rs=head.getBoundingClientRect();
+    if(!ri.width||!rs.width)return null;const k=rs.width/ri.width;
+    const ox=rs.left-fi.left+rs.width/2-(ri.left+ri.width/2)*k,oy=rs.top-fi.top+rs.height/2-(ri.top+ri.height/2)*k;
+    f.style.transform=`translate(${ox}px,${oy}px) scale(${k})`;return {k,ox,oy}}
+  function caixa(f,m){/* onde o aparelho + Ian ficam na tela (coordenadas do palco) */
+    const d=doc(f),L=d&&d.getElementById('L');if(!L)return null;let a=1e9,b=-1e9;
+    L.querySelectorAll('*').forEach(el=>{if(!el.getBBox||el.closest('defs,clipPath'))return;const st=d.defaultView.getComputedStyle(el);if(st.display==='none')return;
+      const r=el.getBoundingClientRect();if(!r.width||r.width>1500)return;a=Math.min(a,r.left);b=Math.max(b,r.right)});
+    if(a>b)return null;const off=f.offsetLeft;
+    return [off+m.ox+a*m.k,off+m.ox+b*m.k]}
+  function precisa(box){/* quanto andar de lado pra caber inteiro, com uma folga */
+    const W=stage.clientWidth,pad=W*.03;if(!box)return 0;const [a,b]=box;
+    if(b-a>W-2*pad)return (W/2)-(a+b)/2;if(a<pad)return pad-a;if(b>W-pad)return (W-pad)-b;return 0}
+  async function carrega(f,my,mesmo){f.classList.remove('on');const src=mesmo?f.src.split('?')[0]:LIST[i++%LIST.length];
+    let ok=false;f.onload=()=>{ok=true};f.src=src+'?v=5&t='+Date.now();
+    const t0=performance.now();while(!ok){if(performance.now()-t0>8000)throw 0;await wait(50,my)}while(!ianDe(f)){if(performance.now()-t0>8000)throw 0;await wait(80,my)}await wait(60,my)}
+  async function proximo(my){
+    const nx=1-Math.max(cur,0),f=F[nx];await carrega(f,my);
+    let m=align(f);if(!m)throw 0;
+    /* anda de lado no fundo (Ian do site, parado) até o aparelho caber, e aí troca pela animação aprovada */
+    const d=precisa(caixa(f,m));
+    if(Math.abs(d)>2){if(cur>=0){F[cur].classList.remove('on');wrap.classList.remove('treinando')}
+      tx+=d;wrap.style.setProperty('--tx',tx+'px');await wait(950,my);
+      await carrega(f,my,true);m=align(f);if(!m)throw 0}
+    f.style.zIndex=5;if(cur>=0)F[cur].style.zIndex=4;f.classList.add('on');wrap.classList.add('treinando');if(cur>=0&&cur!==nx){const old=F[cur];setTimeout(()=>old.classList.remove('on'),380);setTimeout(()=>{if(!old.classList.contains('on'))old.src='about:blank'},500)}
+    cur=nx}
+  async function start(){
     if((gym&&gym.classList.contains('on'))||document.hidden||(H()&&H().falando())){arm();return}
-    const my=++tok;on=true;const t0=performance.now();
-    /* 1) carrega a animação escondida e espera ela desenhar o Ian */
-    fr.classList.remove('on');fr.src=LIST[i++%LIST.length]+'?v=4';
-    (function espera(){if(my!==tok)return;
-      if(ianDe()){fundo();return}
-      if(performance.now()-t0>8000){desiste();return}
-      setTimeout(espera,120)})();
-    /* 2) o Ian fica parado igual ao site e vai pro fundo; 3) troca pela animação aprovada no mesmo lugar */
-    function fundo(){if(H())H().pose();if(bub)bub.classList.add('treinando');
-      setTimeout(()=>{if(my!==tok)return;wrap.classList.add('fundo');
-        setTimeout(()=>{if(my!==tok)return;
-          /* recomeça a animação do zero pra ela não começar no meio */
-          fr.onload=()=>{if(my!==tok)return;let n=0;(function tryAlign(){if(my!==tok)return;
-            if(align()){fr.classList.add('on');wrap.classList.add('treinando')}else if(n++<200)requestAnimationFrame(tryAlign);else desiste()})()};
-          fr.src=fr.src.split('?')[0]+'?v=4&t='+Date.now()},1000)},450)}
-    function desiste(){if(my!==tok)return;stop()}}
-  function stop(){clearTimeout(timer);if(on){on=false;tok++;fr.classList.remove('on');wrap.classList.remove('treinando','fundo');if(bub)bub.classList.remove('treinando');
-      if(H())H().volta();fr.onload=null;setTimeout(()=>{if(!on)fr.src='about:blank'},400)}arm()}
-  addEventListener('message',e=>{if(e.data==='ianTreinoFim')stop()});
+    const my=++tok;on=true;cur=-1;tx=0;
+    try{if(H())H().pose();if(bub)bub.classList.add('treinando');await wait(450,my);
+      wrap.classList.add('fundo');await wait(1000,my);await proximo(my)}catch(e){if(my===tok)stop()}}
+  async function fim(){if(!on)return;const my=tok;try{await proximo(my)}catch(e){if(my===tok)stop()}}
+  function stop(){clearTimeout(timer);if(on){on=false;tok++;F.forEach(f=>f.classList.remove('on'));wrap.classList.remove('treinando','fundo');wrap.style.removeProperty('--tx');tx=0;cur=-1;
+      if(bub)bub.classList.remove('treinando');if(H())H().volta();setTimeout(()=>{if(!on)F.forEach(f=>f.src='about:blank')},400)}arm()}
+  addEventListener('message',e=>{if(e.data==='ianTreinoFim'&&on&&cur>=0&&e.source===F[cur].contentWindow)fim()});
   ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,stop,{passive:true,capture:true}));
-  addEventListener('resize',()=>{if(on&&fr.classList.contains('on'))align()});
+  addEventListener('resize',()=>{if(on&&cur>=0)align(F[cur])});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   const talk=document.getElementById('bubbleText');if(talk)new MutationObserver(()=>{if(!on)arm()}).observe(talk,{childList:true,characterData:true,subtree:true});
   arm()})();
