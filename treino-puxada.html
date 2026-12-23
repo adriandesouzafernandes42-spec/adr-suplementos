@@ -21,9 +21,12 @@ h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(28px,4
 .lead{color:var(--muted);margin:0 0 18px;max-width:66ch}
 .stage{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 90% at 20% 100%,#1E1a13 0%,#12100D 55%);container-type:inline-size}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bubble{position:absolute;z-index:3;background:var(--cream);color:var(--ink);border-radius:16px;padding:1.1cqw 1.5cqw;font-size:clamp(12px,1.9cqw,17px);line-height:1.35;font-weight:600;max-width:40%;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;transition:opacity .2s;pointer-events:none;transform:translate(-50%,-100%)}
+.bubble{position:absolute;z-index:3;background:var(--cream);color:var(--ink);border-radius:20px;padding:13px 16px;font-size:15.5px;line-height:1.42;font-weight:500;width:max-content;max-width:min(340px,calc(100% - 24px));box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .2s;pointer-events:none;transform:translate(-50%,-100%)}
+.bubble::after{content:"";position:absolute;bottom:-10px;left:calc(50% - 11px);border:11px solid transparent;border-bottom:0;border-top-color:var(--cream)}
+.bubble.lado{transform:translate(0,-50%)}
+.bubble.lado::after{bottom:auto;top:calc(50% - 11px);left:-10px;border:11px solid transparent;border-left:0;border-right-color:var(--cream)}
 .bubble.on{opacity:1}
-.bubble small{display:block;font-size:.62em;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk)}
+.bubble small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:2px;font-weight:600}
 .rep{position:absolute;z-index:3;right:6%;top:8%;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:13cqw;line-height:1;color:var(--gold-hi);text-shadow:0 0 2cqw rgba(230,190,120,.7),0 .5cqw 0 #5a3f15;opacity:0;pointer-events:none}
 .rep.pop{animation:pop .9s ease-out}
 @keyframes pop{0%{opacity:0;transform:scale(1.7)}25%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0;transform:scale(.85)}}
@@ -41,6 +44,10 @@ html,body{height:100%;margin:0;background:transparent!important;overflow:hidden}
 .wrap>h1,.lead,.ctrl,.nota,.tag{display:none!important}
 .stage{position:fixed!important;inset:0!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important}</style>
 <script>window.EMBED=window.parent!==window</script>
+<script>if(/[?&]claro\b/.test(location.search))document.documentElement.classList.add('claro')</script>
+<style>/* aberto na tela creme da creatina: cabos e estrelas escuros, para nao sumirem na parede */
+html.claro path[stroke="#C9C4BA"][stroke-width="2.6"],html.claro path[stroke="#C9C4BA"][stroke-width="2.4"]{stroke:#3A342B}
+html.claro use[fill="#F3EFE6"]{fill:#0E0D0B}html.claro use[fill="#E6BE78"]{fill:#C98A1E}</style>
 </head>
 <body>
 <div class="wrap">
@@ -114,16 +121,16 @@ function seatPad(){return `<rect x="86" y="331" width="136" height="22" rx="10" 
 function thighPads(){return `<rect x="20" y="300" width="56" height="26" rx="13" fill="url(#gPad)" stroke="#0E0D0B" stroke-width="3"/><circle cx="30" cy="313" r="6" fill="#4a453e" stroke="#0E0D0B" stroke-width="2"/>`}
 /* ---------- o Ian (mesmo desenho do site); de lado = rosto e crachá deslizam e espremem ---------- */
 function ian(st,turn,ARMS,BEHIND=''){const sq=1-.26*Math.abs(turn)/.85;
-  return `${BEHIND}<circle cx="150" cy="110" r="78" fill="url(#gHead)" stroke="#000" stroke-width="4"/>
+  return `${BEHIND}<g transform="rotate(${st.inc.toFixed(2)} 150 188) translate(0 ${st.dip.toFixed(2)})"><circle cx="150" cy="110" r="78" fill="url(#gHead)" stroke="#000" stroke-width="4"/>
   <g transform="translate(150 110)"><path d="M72-36A80 80 0 0 1-36 72A92 92 0 0 0 72-36Z" fill="#6E4F20" opacity=".3"/><path d="M-46-40Q-40-60-22-68Q-32-54-37-38Z" fill="#F3E2BE" opacity=".6"/>
-  <g transform="translate(${r1(turn*34)} -6) translate(0 10) scale(${r1((.82+.18*sq)*100)/100} 1)">${BROWS[st.brow]}${EYES[st.eyes]}${MOUTH[st.mouth]}</g></g>
+  <g transform="translate(${r1(turn*34)} -6) translate(0 10) scale(${r1((.82+.18*sq)*100)/100} 1)"><g transform="translate(${(st.olho*5).toFixed(2)} 0)">${BROWS[st.brow]}</g><g transform="translate(${(st.olho*15).toFixed(2)} 0)">${EYES[st.eyes]}</g>${MOUTH[st.mouth]}</g></g></g>
   ${ARMS}
-  <path transform="translate(76 196) scale(0.44 0.26) translate(-2 -138)" d="M 2 172 Q 2 156 7 150 Q 13 146 13 138 L 327 138 Q 327 146 333 150 Q 338 156 338 172 L 338 615 Q 338 663 290 663 L 50 663 Q 2 663 2 615 Z" fill="url(#gBody)" stroke="#F3EFE6" stroke-width="4.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <g transform="translate(0 333) scale(1 ${(1+st.resp).toFixed(4)}) translate(0 -333)"><path transform="translate(76 196) scale(0.44 0.26) translate(-2 -138)" d="M 2 172 Q 2 156 7 150 Q 13 146 13 138 L 327 138 Q 327 146 333 150 Q 338 156 338 172 L 338 615 Q 338 663 290 663 L 50 663 Q 2 663 2 615 Z" fill="url(#gBody)" stroke="#F3EFE6" stroke-width="4.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
   <rect x="88" y="189" width="124" height="12" rx="5" fill="url(#gCollar)" stroke="#000" stroke-width="4"/>
   <path d="M 98 192 V 198 M 107 192 V 198 M 116 192 V 198 M 125 192 V 198 M 134 192 V 198 M 143 192 V 198 M 152 192 V 198 M 161 192 V 198 M 170 192 V 198 M 179 192 V 198 M 188 192 V 198 M 197 192 V 198" stroke="#7E5C28" stroke-width="2" stroke-linecap="round"/>
   <path d="M 84 210 Q 82 250 90 300" fill="none" stroke="#F3EFE6" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
-  <g transform="translate(${r1(150+turn*40)} 225.5) scale(${r1(sq*100)/100} 1) translate(-150 -225.5)"><rect x="128" y="215" width="44" height="21" fill="none" stroke="#F3EFE6" stroke-width="2.4"/>
-  <text x="151" y="230.5" text-anchor="middle" font-family="DM Sans, Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="2" fill="#F3EFE6">ADR</text></g>`}
+  <g transform="translate(${r1(150+st.corpo*40)} 225.5) scale(${(1-.26*Math.min(1,Math.abs(st.corpo)/.85)).toFixed(3)} 1) translate(-150 -225.5)"><rect x="128" y="215" width="44" height="21" fill="none" stroke="#F3EFE6" stroke-width="2.4"/>
+  <text x="151" y="230.5" text-anchor="middle" font-family="DM Sans, Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="2" fill="#F3EFE6">ADR</text></g></g>`}
 /* braço do site: curva única que passa pelo "cotovelo", sem junta dura */
 function armD(S,E,H){const C=[2*E[0]-(S[0]+H[0])/2,2*E[1]-(S[1]+H[1])/2];return `M${S[0]} ${S[1]}Q${r1(C[0])} ${r1(C[1])} ${r1(H[0])} ${r1(H[1])}`}
 const AO=d=>`<path d="${d}" stroke="#0E0D0B" stroke-width="19" stroke-linecap="round" fill="none"/>`,AF=d=>`<path d="${d}" stroke="#F3EFE6" stroke-width="13" stroke-linecap="round" fill="none"/>`;
@@ -135,6 +142,17 @@ function leg(sg){const d=sg>0?'M 178 328 Q 128 350 152 412':'M 122 328 Q 72 346 
 const SHf=[78,226],SHn=[222,226];
 const TOPn=[202,-58],TOPf=[-12,-70],BOTn=[166,190],BOTf=[40,176];
 const RESTf=[[42,290],[50,262]],RESTn=[[258,290],[250,262]];
+/* ---------- corpo vivo (dez/2026): o olho vai na frente com uma piscada, a cabeça vem logo atrás e passa um tiquinho do ponto, o corpo vira por último ---------- */
+const MO={};let REL=0,ultQ=0,piscaAte=0;const lim=(v,m)=>Math.max(-m,Math.min(m,v));
+function mola(id,alvo,k,c,s){const p=MO[id]||(MO[id]={x:alvo,v:0}),n=Math.max(1,Math.ceil(s/.006)),h=s/n;for(let i=0;i<n;i++){p.v+=(k*(alvo-p.x)-c*p.v)*h;p.x+=p.v*h}return p.x}
+/* q = pra que lado ele quer olhar; esf = 1 quando está fazendo força; dir = pra onde a cabeça vai no esforço */
+function rosto(s,q,dt,esf,dir){REL+=dt;if(Math.abs(q-ultQ)>.25)piscaAte=REL+.12;ultQ=q;
+  const o=mola('o',q,1500,64,dt),cab=mola('h',q,250,21,dt);mola('c',cab,190,17,dt);const e=mola('e',esf,120,15,dt),v=MO.h.v;
+  s.turn=cab;s.corpo=MO.c.x;s.olho=lim(o-cab,.6);s.resp=Math.sin(REL*(1.8+2.6*esf))*(.005+.006*e);
+  s.inc=cab*2+lim(v*1.5,7)+Math.sin(REL*1.3)*.9*(1-e*.6)+e*dir*3.2;s.dip=Math.min(6,Math.abs(v)*1.5)+e*2.5-s.resp*137;
+  if(REL<piscaAte&&s.eyes==='open')s.eyes='blink'}
+/* peso do corpo: inclina com a virada e estica/amassa na comemoração; some quando ele está segurando o aparelho */
+function corpoVivo(h,l,py){const sq=1+lim((MO.f?MO.f.v:0)*.009,.045)*l;return `<g transform="rotate(${((MO.c.x*2.4+Math.sin(REL*.9)*.4)*l).toFixed(2)} 150 ${py}) translate(150 ${py}) scale(${(2-sq).toFixed(4)} ${sq.toFixed(4)}) translate(-150 -${py})">${h}</g>`}
 /* ---------- linha do tempo ---------- */
 const NICK=['ADR','chefe','mano','patrão','mestre','parceiro'];let loopN=0;
 const T_REACH=2.2,REP=2.1,T_R1=3.0,TOT=19.5;
@@ -157,14 +175,14 @@ function st(t){const s={sway:0,k:0,grip:0,eyes:'open',brow:'calm',mouth:'smile',
   if(w<.7){s.grip=1-eio(cl(w/.7));s.mouth='puff';return s}
   s.grip=0;
   /* volta de frente de boa e comemora */
-  s.turn=-.85*(1-sm(cl((w-.7)/.6)));
+  s.turn=0;
   if(w>.9){s.party=1;s.eyes='happy';s.brow='up';s.mouth='grin';s.bub='Costas pagas!'}
   return s}
 /* ---------- desenho ---------- */
 const Lg=$('L'),bub=$('bub'),bubT=$('bubT'),repEl=$('rep');let lastReps=0,lastBub='',drops=[],paused=false,t0=performance.now(),tPause=0,lastNow=performance.now(),lastDrop=-9;
 function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
   const dt=Math.min(.05,(now-lastNow)/1000);lastNow=now;let t=(now-t0)/1000;if(t>=TOT&&window.EMBED){parent.postMessage('ianTreinoFim','*');paused=true;requestAnimationFrame(frame);return}if(t>=TOT){t0=now;t=0;loopN++;lastReps=0;drops=[]}
-  const s=st(t);if(s.blink)s.eyes='blink';
+  const s=st(t);if(s.blink)s.eyes='blink';rosto(s,s.turn,dt,s.brow==='effort'?1:0,1);s.k=mola('k',s.k,420,34,dt);
   const jx=s.shake?Math.sin(t*55)*1.6:0,jy=s.shake?Math.cos(t*47)*1.2:0;
   const stack=s.k*70*(s.grip>0?1:0);
   /* barra: em cima, pendurada no cabo; desce até o peito */
@@ -175,8 +193,8 @@ function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
   /* mãos: da pose parada do site até a barra (grip) */
   const g=s.grip,party=s.party;
   let Hn,Hf,En,Ef;
-  if(party){const b=Math.abs(Math.sin(t*6))*12;Hn=[258,-24-b];Hf=[42,-24-b];En=[262,100];Ef=[38,100]}
-  else{
+  if(party){const f=mola('f',t<TOT-.6?1:0,170,15,dt),b=Math.abs(Math.sin(t*6))*12*Math.min(1,f);Hn=mixP(RESTn[0],[258,-24-b],f);Hf=mixP(RESTf[0],[42,-24-b],f);En=mixP([240,258],[262,100],f);Ef=mixP([60,258],[38,100],f)}
+  else{MO.f={x:0,v:0};
     const EnBar=[mix(200,240,k),mix(84,262,k)],EfBar=[mix(44,86,k),mix(80,262,k)]; /* cotovelos descem e vão pra trás, colados no corpo */
     const wv=Math.sin(t*1.43)*3*(1-g);
     Hn=mixP([RESTn[0][0],RESTn[0][1]+wv],bn,g);Hf=mixP([RESTf[0][0],RESTf[0][1]+wv],bf,g);
@@ -198,7 +216,7 @@ function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
   /* braço de trás e contorno do da frente ficam atrás do pote (emendados na linha branca) */
   const BEHIND=leg(-1)+leg(1)+(party?'':AO(dF)+AF(dF)+AO(dN)+(front?'':AF(dN)));
   const ARMS=party?AO(dF)+AF(dF)+HAND(Hf)+AO(dN)+AF(dN)+HAND(Hn):(front?'':HAND(Hf)+HAND(Hn));
-  o+=ian(s,s.turn,ARMS,BEHIND);
+  o+=corpoVivo(ian(s,s.turn,ARMS,BEHIND),1-g,333);
   if(front)o+=AF(dN);
   o+='</g></g>';
   /* a barra fica na frente; as mãos seguram por cima dela */
@@ -218,7 +236,7 @@ function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
   Lg.innerHTML=o;
   if(s.reps>lastReps){lastReps=s.reps;repEl.textContent=s.reps;repEl.classList.remove('pop');void repEl.offsetWidth;repEl.classList.add('pop')}
   if(s.bub!==lastBub){lastBub=s.bub;bub.classList.toggle('on',!!s.bub);if(s.bub)bubT.textContent=s.bub}
-  if(s.bub){bub.style.left=((G.x+250*G.s)/8)+'%';bub.style.top=((G.y+40*G.s)/5)+'%'}
+  if(s.bub){bub.style.left=((G.x+150*G.s)/8)+'%';bub.style.top='max('+((G.y+20*G.s)/5)+'%,'+(bub.offsetHeight+8)+'px)'}
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 $('bRep').addEventListener('click',()=>{t0=performance.now();lastReps=0;drops=[];if(paused){paused=false;$('bPause').textContent='Pausar';$('bPause').setAttribute('aria-pressed','false')}});
