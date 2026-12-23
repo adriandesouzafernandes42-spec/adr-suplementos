@@ -2,6 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark">
+<style>/* O navegador da Samsung ignora o "only light/dark" e pinta por cima dos sites que não avisam que têm versão escura.
+   Aqui o site avisa que já tem as duas; as cores continuam sendo sempre as nossas. */
+@media (prefers-color-scheme: dark){:root{--modo-escuro:1}}
+@media (prefers-color-scheme: light){:root{--modo-escuro:0}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ian no tríceps na polia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
