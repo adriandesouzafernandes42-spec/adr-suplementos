@@ -241,13 +241,18 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 /* academia: pôster e estante da creatina fixos na parede; na abertura entra a academia inteira */
 #cenario{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
 #cenario img{position:absolute}
-#cenario .est{left:1.6%;bottom:max(13.5%,88px);height:52%}
 #cenario .pst{left:33.5%;bottom:calc(max(13.5%,88px) + 21%);height:27%}
 .stage:has(.treino.on) #cenario{opacity:0}
-#gymF{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .3s;color-scheme:light}
-#gym.nova #gymF{opacity:1}#gym.nova>svg,#gym.nova>.grep,#gym.nova>.gbub{display:none}
+/* a academia é o fundo de verdade: o Ian anda nela */
+#gymF{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .3s;color-scheme:light;pointer-events:none;z-index:0}
+.stage.acad #gymF{opacity:1}
+.stage.acad .floor,.stage.acad #cenario,.stage.acad .formula-bg{display:none}
+#gym.nova{background:none}#gym.nova>svg,#gym.nova>.grep,#gym.nova>.gbub{display:none}
+.ian-wrap.fora{visibility:hidden}.bubble.fora{opacity:0!important}
+@media(min-width:761px){.stage.acad .slide{background:rgba(255,250,239,.93);border:1px solid #D9C292;border-radius:22px;padding:24px 26px;margin:-16px -14px 0 0;box-shadow:0 14px 34px rgba(60,38,8,.22)}}
 #skipGym{z-index:5}
-@media(max-width:760px){#cenario .est{left:auto;right:4%;bottom:92px;height:25%}#cenario .pst{left:auto;right:34%;bottom:calc(92px + 11%);height:14%}}
+.stage.intro .bubble{opacity:0!important}
+@media(max-width:760px){#cenario .pst{left:auto;right:9%;bottom:calc(92px + 5%);height:17%}}
 </style>
 </head>
 <body>
@@ -263,7 +268,8 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
       <span class="f2">PCr + ADP → Cr + ATP</span>
     </div>
     <div class="floor"></div>
-    <div id="cenario" aria-hidden="true"><img class="pst" src="poster-creatina.webp" alt=""><img class="est" src="estante-creatina.webp" alt=""></div>
+    <iframe id="gymF" title="Ian na academia" tabindex="-1" aria-hidden="true"></iframe>
+    <div id="cenario" aria-hidden="true"><img class="pst" src="poster-creatina.webp" alt=""></div>
     <div class="disco-lights" id="discoLights" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
     <div class="content" id="content">
@@ -401,6 +407,7 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 
           <path id="aLo" stroke="#0E0D0B" stroke-width="19" stroke-linecap="round" fill="none"/>
           <path id="aLf" stroke="#F3EFE6" stroke-width="13" stroke-linecap="round" fill="none"/>
+          <image id="pote" href="pote-creatina.webp" width="80" height="91.5" opacity="0"/>
           <circle id="hL" r="15" fill="url(#gGold)" stroke="#0E0D0B" stroke-width="4"/>
           <path id="aRo" stroke="#0E0D0B" stroke-width="19" stroke-linecap="round" fill="none"/>
           <path id="aRf" stroke="#F3EFE6" stroke-width="13" stroke-linecap="round" fill="none"/>
@@ -440,7 +447,6 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
     </svg>
       <div class="grep" id="grep" aria-hidden="true"></div>
       <div class="gbub" id="gbub"><small>Ian</small><span id="gbubT"></span></div>
-      <iframe id="gymF" title="Ian na academia" tabindex="-1" aria-hidden="true"></iframe>
       <button class="btn" id="skipGym" type="button">Pular</button>
     </div>
     <div class="bubble" id="bubble" aria-live="polite"><span class="name">Ian</span><span id="bubbleText"></span></div>
@@ -751,6 +757,10 @@ function unpoint(){if(pointedEl)pointedEl.classList.remove('pointed');pointedEl=
 
 function goalFor(side,t){
   const g=arm[side].goal,S=SH[side];
+  /* com o pote na mão esquerda: ela só segura (e ergue um pouco quando ele vibra); a direita é que explica */
+  if(g&&g.raw)return{h:g.raw[0],c:g.raw[1]};
+  if(POTE.on&&side==='L'){const w=reduce?0:Math.sin(t/(talking?300:700))*(talking?4:2.5),up=g&&g.cheer?34:0;return{h:[14-up*.2,256+w-up],c:[30,296-up*.4]};}
+  if(!g&&POTE.on&&side==='R'&&talking&&!reduce){const u=Math.sin(t/230),v=Math.sin(t/410);return{h:[266-10*u,232+14*v],c:[266,238]};}
   if(!g){
     if(side==='L'&&talking&&!reduce){const u=Math.sin(t/230),v=Math.sin(t/410);return{h:[34+10*u,232+14*v],c:[34,238]};}
     const r=REST[side];const w=reduce?0:Math.sin(t/700+(side==='L'?0:1.4))*3;return{h:[r[0],r[1]+w],c:[r[2],r[3]]};
@@ -778,6 +788,17 @@ function stepArm(side,t){
   }
 }
 let capState={mode:'hidden',k:0,from:null};
+/* pote da creatina: sai de trás das costas, fica na mão esquerda e volta pra trás no fim */
+const POTE={on:false,vis:false,seq:0};
+const COSTAS={L:[[138,316],[40,300]],R:[[162,316],[260,300]]},SAI={L:[[18,304],[34,298]],R:[[282,304],[266,298]]};
+const pausaP=(ms,id)=>new Promise((ok,no)=>setTimeout(()=>id===POTE.seq?ok():no('cancel'),reduce?0:ms));
+async function tirarPote(){
+  if(POTE.on)return;const id=++POTE.seq;lookAt={pt:[40,300]};arm.L.goal={raw:COSTAS.L};await pausaP(430,id);
+  POTE.vis=true;arm.L.goal={raw:SAI.L};await pausaP(260,id);POTE.on=true;arm.L.goal=null;lookAt={pt:[14,200]};await pausaP(620,id);lookAt=null;}
+async function guardarPote(){
+  if(!POTE.on)return;const id=++POTE.seq;lookAt={pt:[40,300]};arm.L.goal={raw:SAI.L};await pausaP(240,id);arm.L.goal={raw:COSTAS.L};await pausaP(430,id);
+  POTE.on=POTE.vis=false;arm.L.goal=null;lookAt=null;await pausaP(300,id);}
+function semPote(){POTE.seq++;POTE.on=POTE.vis=false;if(arm.L.goal&&arm.L.goal.raw)arm.L.goal=null}
 function render(t){
   idleTick(t);
   ['L','R'].forEach(sd=>{
@@ -786,6 +807,7 @@ function render(t){
     $('a'+sd+'o').setAttribute('d',d);$('a'+sd+'f').setAttribute('d',d);
     $('h'+sd).setAttribute('cx',a.h[0].toFixed(1));$('h'+sd).setAttribute('cy',a.h[1].toFixed(1));
   });
+  {const p=$('pote'),h=arm.L.h;p.setAttribute('opacity',POTE.vis?'1':'0');if(POTE.vis)p.setAttribute('transform','translate('+(h[0]-40).toFixed(1)+' '+(h[1]-84.5).toFixed(1)+') rotate(-3 40 84)');}
   /* cápsula: deitada inteira sobre a mãozinha, depois entra na boca */
   const cap=$('cap'),a=arm.R;
   if(capState.mode==='palm'){
@@ -891,9 +913,12 @@ function stopIdle(){
 }
 /* ganchos pros treinos aprovados (script #treinoIdle): deixa o Ian parado igual ao site antes de ir pro fundo, e devolve a pose depois */
 let treinoSaved=null;
-window.IAN_TREINO={pose(){treinoSaved={L:arm.L.goal,R:arm.R.goal,look:lookAt};setArm('L',null);setArm('R',null);lookAt=null;if(pointedEl)pointedEl.classList.remove('pointed');expr('open','smile','neutral');},
-  volta(){const sv=treinoSaved||{};treinoSaved=null;setArm('L',sv.L||null);setArm('R',sv.R||null);lookAt=sv.look||null;if(pointedEl)pointedEl.classList.add('pointed');},
-  falando(){return talking||busy;}};
+let tinhaPote=false;
+/* enquanto a explicação da tela não termina, ele não sai pra treinar */
+const EXPLICA={on:false,n:0,roda(p){const n=++this.n;this.on=true;return p.finally(()=>{if(n===this.n)this.on=false})}};
+window.IAN_TREINO={pose(){tinhaPote=POTE.on;if(POTE.on)guardarPote().catch(()=>{});treinoSaved={L:arm.L.goal,R:arm.R.goal,look:lookAt};setArm('L',null);setArm('R',null);lookAt=null;if(pointedEl)pointedEl.classList.remove('pointed');expr('open','smile','neutral');},
+  volta(mudou){if(tinhaPote||(mudou&&cur>0)){tinhaPote=false;tirarPote().catch(()=>{})}if(mudou){treinoSaved=null;return}const sv=treinoSaved||{};treinoSaved=null;setArm('L',sv.L||null);setArm('R',sv.R||null);lookAt=sv.look||null;if(pointedEl)pointedEl.classList.add('pointed');},
+  falando(){return (talking||busy)||EXPLICA.on}};
 function nextIdle(t){hideProps();IDLE.kind=3+((IDLE.kind-3+1)%4);IDLE.t0=t;IDLE.beat=-1;IDLE.intro=false;}
 function idleTick(t){
   if(!IDLE.on)return; /* na creatina, a tela parada roda os treinos aprovados (script #treinoIdle) */
@@ -1138,7 +1163,8 @@ function viseme(ch,prev,rest){
 const sleep=(ms,tk)=>new Promise((res,rej)=>setTimeout(()=>tk===token?res():rej('cancel'),reduce?Math.min(ms,300):ms));
 let typing=null;
 /* talk: como a boca se mexe ('neutral' | 'happy' | 'amazed'); after: boca no fim; smile: fecha os olhos sorrindo no fim */
-function say(html,tk,{after='smile',talk='neutral',smile=false}={}){
+async function say(html,tk,op){if(window.ACAD&&ACAD.fora){await ACAD.volta();if(tk!==token)throw 'cancel';await sleep(250,tk)}bubble.classList.remove('fora');return say0(html,tk,op)}
+function say0(html,tk,{after='smile',talk='neutral',smile=false}={}){
   return new Promise((res,rej)=>{
     clearTimeout(typing);if(!IDLE.on)lastActivity=performance.now();
     const tmp=document.createElement('div');tmp.innerHTML=html;
@@ -1179,17 +1205,17 @@ const CYC=[
 ];
 let fromGym=false;
 const SCENES=[
-  {d:[22,3,1.1],m:[24,1,.57],run:async tk=>{
+  {d:[22,3,1.1],m:[31,1,.57],run:async tk=>{
     expr('happy','grin','up');bounce();sparkle();setArm('R',{wave:true});
     if(fromGym){fromGym=false;await say('Ufa, série fechada!',tk,{talk:'happy',after:'grin'});await sleep(300,tk);}
     await say('Oi! Eu sou o <b>Ian</b>, da ADR Nutra.',tk,{talk:'happy',after:'grin'});
-    await sleep(500,tk);expr('open','smile','soft');setArm('R',null);setArm('L',{present:true});
+    await sleep(500,tk);expr('open','smile','soft');setArm('R',null);await sleep(200,tk);await tirarPote();await sleep(60,tk);
     await say('Agora eu vou te mostrar como a <b>creatina</b> trabalha no seu corpo.',tk);
     setArm('L',null);await sleep(300,tk);point($('formula'));expr('wink','smirk','curious');bounce();
     await say('Essa é a fórmula dela: pequenininha, mas trabalha muito.',tk,{after:'grin',smile:true});
     await sleep(900,tk);sparkle();
   }},
-  {d:[20,3,1.02],m:[24,1,.55],run:async tk=>{
+  {d:[20,3,1.02],m:[31,1,.55],run:async tk=>{
     expr('up','flat','focus');setArm('R',{chin:true});lookAt={pt:[230,-40]};
     await say('Muita gente acha que creatina é só pra quem treina. Mas <b>não é bem assim</b>!',tk,{after:'flat'});
     await sleep(700,tk);expr('open','smile','soft');setArm('R',null);point($('sources'));setArm('L',{present:true});
@@ -1199,7 +1225,7 @@ const SCENES=[
     await sleep(300,tk);point($('supp'));expr('wink','smirk','curious');bounce();
     await say('Pra completar, tem o <b>suplemento</b>, como a Creatina Caramelo da ADR Nutra.',tk,{after:'grin',smile:true});
   }},
-  {d:[18,4,.95],m:[24,1,.55],run:async tk=>{
+  {d:[18,4,.95],m:[31,1,.55],run:async tk=>{
     expr('happy','grin','up');setArm('L',{cheer:true});bounce();
     await say('Agora a parte boa: o <b>ciclo da energia</b>!',tk,{talk:'happy',after:'grin'});
     setArm('L',null);
@@ -1207,7 +1233,7 @@ const SCENES=[
     expr('happy','grin','up');point(document.querySelector('.route'));
     await say('Quer rever alguma etapa? É só <b>tocar</b> nela.',tk,{after:'grin',smile:true});
   }},
-  {d:[18,4,.95],m:[24,1,.55],run:async tk=>{
+  {d:[18,4,.95],m:[31,1,.55],run:async tk=>{
     expr('happy','grin','up');setArm('L',{cheer:true});setArm('R',{cheer:true});bounce();sparkle();
     await say('E é isso que a <b>ANVISA</b> reconhece sobre a creatina:',tk,{talk:'happy',after:'grin'});
     setArm('R',null);setArm('L',{present:true});
@@ -1215,7 +1241,7 @@ const SCENES=[
     await say('Ela auxilia no aumento do desempenho físico em exercícios repetidos, curtos e de alta intensidade.',tk,{after:'smile'});
     await sleep(900,tk);li.classList.remove('lit');unpoint();setArm('L',null);expr('happy','grin','up');sparkle();bounce();
   }},
-  {d:[23,3,1.12],m:[25,1,.58],run:async tk=>{await eatShow(tk);}}
+  {d:[23,3,1.12],m:[31,1,.58],run:async tk=>{await eatShow(tk);}}
 ];
 
 /* na hora de comer, o braço direito passa na frente do pote (não por dentro) */
@@ -1227,6 +1253,8 @@ async function eatShow(tk){
   unpoint();setArm('R',null);setArm('L',null);capState={mode:'hidden',k:0};
   expr('open','smirk','curious');
   await say('Agora é a minha hora. Olha só!',tk,{after:'smirk'});
+  /* a mão direita busca a bala atrás das costas; a esquerda continua segurando o pote */
+  armFront(false);arm.R.goal={raw:COSTAS.R};lookAt={pt:[260,300]};await sleep(480,tk);arm.R.goal={raw:SAI.R};await sleep(240,tk);armFront(true);
   setArm('R',{pt:[226,180]});capState.mode='palm';lookAt={pt:[226,150]};expr('wide','o','up');bounce();
   await sleep(1300,tk);
   lookAt=null;setArm('R',{pt:[154,184]});expr('closed','wide','soft');
@@ -1242,6 +1270,7 @@ async function eatShow(tk){
   await say('Creatina Caramelo, da <b>ADR Nutra</b>. Até a próxima!',tk,{after:'grin',smile:true});
   await sleep(500,tk);unpoint();setArm('R',{wave:true});sparkle();
   await sleep(1800,tk);setArm('R',null);
+  await guardarPote();
   await sleep(500,tk);armFront(false);await outroToStart(tk);
 }
 
@@ -1257,8 +1286,8 @@ function showStop(i,tkIn){
   document.querySelector('.stop[data-step="'+i+'"]').classList.add('seen');
   const pr=say(st.say,tk,{talk:st.f[3],after:st.f[1]});pr.catch(()=>{});return pr;
 }
-document.querySelectorAll('.stop').forEach(b=>b.addEventListener('click',()=>showStop(+b.dataset.step)));
-$('again').addEventListener('click',()=>{const tk=++token;eatShow(tk).catch(()=>{});});
+document.querySelectorAll('.stop').forEach(b=>b.addEventListener('click',()=>EXPLICA.roda(showStop(+b.dataset.step)).catch(()=>{})));
+$('again').addEventListener('click',()=>{const tk=++token;EXPLICA.roda(eatShow(tk)).catch(()=>{});});
 
 /* ---------- navegação ---------- */
 const dotsEl=$('dots');
@@ -1280,7 +1309,8 @@ function show(i){
   document.querySelectorAll('#claims li').forEach(l=>l.classList.remove('lit'));
   $('cyc').classList.remove('focus');const pb=$('pball');pb.getAnimations().forEach(a=>a.cancel());pb.setAttribute('opacity','0');
   place(SCENES[cur]);bounce();
-  SCENES[cur].run(tk).catch(()=>{});
+  if(cur===0&&fromGym)semPote();else if(cur>0&&!POTE.on&&!ACAD.fora)tirarPote().catch(()=>{});
+  EXPLICA.roda(SCENES[cur].run(tk)).catch(()=>{});
 }
 $('prev').addEventListener('click',()=>go(cur-1));
 $('next').addEventListener('click',()=>go(cur===slides.length-1?0:cur+1));
@@ -1334,6 +1364,22 @@ async function outroToStart(tk){
   token++;slides[cur].classList.remove('on');cur=0;slides[0].classList.add('on');
   runIntro().then(()=>go(0));
 }
+/* ---------- academia de fundo: aqui a página conversa com ela ---------- */
+const ACAD=window.ACAD={ok:false,fora:false,indo:null,
+  f:null,manda(o,geo){this.f.contentWindow.postMessage({academia:o,geo},'*')},
+  ouve(nome,ms){return new Promise((ok,no)=>{const h=e=>{if(e.source===this.f.contentWindow&&e.data===nome){removeEventListener('message',h);clearTimeout(tm);ok()}};addEventListener('message',h);const tm=setTimeout(()=>{removeEventListener('message',h);no(nome)},ms)})},
+  /* onde a cabeça do Ian da página está (ou vai parar), em px do palco */
+  geo(){wrap.style.transition='none';void wrap.offsetWidth;const s=$('gymF').getBoundingClientRect(),h=$('headCircle').getBoundingClientRect();return{x:h.left+h.width/2-s.left,y:h.top+h.height/2-s.top,r:h.width/2}},
+  async abre(){this.f=$('gymF');this.fora=false;this.indo=null;this.ok=false;const p=this.ouve('academiaPronta',5000);this.f.src='academia.html?site&v=2';
+    try{await p;this.ok=true;stage.classList.add('acad')}catch(e){this.f.src='about:blank';stage.classList.remove('acad')}return this.ok},
+  abertura(bt){return new Promise(r=>{let fim=false;const pula=()=>{if(fim)return;fim=true;bt.removeEventListener('click',pula);this.manda('pular');place(SCENES[0]);r()};bt.addEventListener('click',pula);
+    this.ouve('academiaFim',60000).then(()=>{if(fim)return;place(SCENES[0]);const v=this.ouve('voltou',15000);this.manda('voltar',this.geo());return v}).catch(()=>{}).then(()=>{if(fim)return;fim=true;bt.removeEventListener('click',pula);r()})})},
+  /* ele larga a explicação e vai andando treinar */
+  async sai(){const v=this.ouve('assumiu',3000);this.fora=true;this.tk=token;bubble.classList.add('fora');this.manda('treinar',this.geo());try{await v;if(this.fora&&!this.indo)wrap.classList.add('fora')}catch(e){}},
+  /* alguém mexeu: ele volta andando até perto da tela, e só aí fala de novo */
+  volta(){if(!this.fora)return Promise.resolve();if(this.indo)return this.indo;
+    return this.indo=(async()=>{wrap.classList.add('fora');await new Promise(r=>setTimeout(r,30));const v=this.ouve('voltou',14000);this.manda('voltar',this.geo());try{await v}catch(e){}
+      wrap.classList.remove('fora');if(this.tk===token)bubble.classList.remove('fora');wrap.style.transition='';this.fora=false;this.indo=null;window.IAN_TREINO.volta(this.tk!==token)})()}};
 /* ---------- abertura ---------- */
 function tween(ms,fn,ease){return new Promise(res=>{const t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/ms);fn(ease?ease(k):k);if(k<1)requestAnimationFrame(f);else res();})(t0);});}
 const backOut=k=>{const c=1.9;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);};
@@ -1341,19 +1387,18 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function runIntro(){
   INTRO.head=1;INTRO.legs=1;INTRO.jig=0;$('legL').removeAttribute('transform');$('legR').removeAttribute('transform');
   if(reduce)return;
-  busy=true;stage.classList.add('intro');wrap.style.opacity='0';
+  busy=true;stage.classList.add('intro');wrap.style.opacity='0';$('count').textContent='01 / 0'+slides.length;
   const g=$('gym');g.classList.add('on');
   /* a academia nova; se ela não abrir em 5 s, cai pro supino antigo */
-  await new Promise(r=>{const f=$('gymF'),bt=$('skipGym');let velho=false,fimJa=false;
-    const fim=()=>{if(fimJa)return;fimJa=true;removeEventListener('message',ouve);bt.removeEventListener('click',fim);clearTimeout(tm);r();setTimeout(()=>{g.classList.remove('nova');f.src='about:blank'},700)};
-    const ouve=e=>{if(e.source!==f.contentWindow)return;if(e.data==='academiaPronta'&&!velho){clearTimeout(tm);g.classList.add('nova')}if(e.data==='academiaFim'&&!velho)fim()};
-    addEventListener('message',ouve);bt.addEventListener('click',fim);
-    const tm=setTimeout(()=>{velho=true;f.src='about:blank';window.GYM.start(fim)},5000);
-    f.src='academia.html?site&v=1'});
-  /* ele sai do supino: a academia some e ele aparece de pé no lugar dele */
-  place(SCENES[0]);fromGym=true;
-  g.classList.remove('on');stage.classList.remove('intro');
-  await wait(350);wrap.style.opacity='';pop=1;face('happy','grin');brows('up');
+  const nova=await ACAD.abre();
+  if(nova){
+    g.classList.add('nova');await ACAD.abertura($('skipGym'));
+    fromGym=true;wrap.classList.remove('fora');g.classList.remove('on');stage.classList.remove('intro');wrap.style.opacity='';wrap.style.transition='';
+  }else{
+    await new Promise(r=>window.GYM.start(r));
+    place(SCENES[0]);fromGym=true;g.classList.remove('on');stage.classList.remove('intro');await wait(350);wrap.style.opacity='';
+  }
+  pop=1;face('happy','grin');brows('up');
   busy=false;
 }
 $('skipGym').addEventListener('click',()=>{if(window.GYM&&!$('gym').classList.contains('nova'))try{window.GYM.skip()}catch(e){}});
@@ -1409,12 +1454,13 @@ runIntro().then(()=>go(0));
     f.style.zIndex=5;if(cur>=0)F[cur].style.zIndex=4;f.classList.add('on');wrap.classList.add('treinando');if(cur>=0&&cur!==nx){const old=F[cur];setTimeout(()=>old.classList.remove('on'),380);setTimeout(()=>{if(!old.classList.contains('on'))old.src='about:blank'},500)}
     cur=nx}
   async function start(){
-    if((gym&&gym.classList.contains('on'))||document.hidden||(H()&&H().falando())){arm();return}
+    if((gym&&gym.classList.contains('on'))||document.hidden||(H()&&H().falando())||(window.ACAD&&ACAD.fora)){arm();return}
     const my=++tok;on=true;cur=-1;tx=0;
+    if(window.ACAD&&ACAD.ok){try{H().pose();await wait(1250,my);await ACAD.sai()}catch(e){}return}
     try{if(H())H().pose();if(bub)bub.classList.add('treinando');await wait(450,my);
       wrap.classList.add('fundo');await wait(1000,my);await proximo(my)}catch(e){if(my===tok)stop()}}
   async function fim(){if(!on)return;const my=tok;try{await proximo(my)}catch(e){if(my===tok)stop()}}
-  function stop(){clearTimeout(timer);if(on){on=false;tok++;F.forEach(f=>f.classList.remove('on'));wrap.classList.remove('treinando','fundo');wrap.style.removeProperty('--tx');tx=0;cur=-1;
+  function stop(){clearTimeout(timer);if(on&&window.ACAD&&ACAD.ok){on=false;tok++;if(ACAD.fora)ACAD.volta();else H().volta()}else if(on){on=false;tok++;F.forEach(f=>f.classList.remove('on'));wrap.classList.remove('treinando','fundo');wrap.style.removeProperty('--tx');tx=0;cur=-1;
       if(bub)bub.classList.remove('treinando');if(H())H().volta();setTimeout(()=>{if(!on)F.forEach(f=>f.src='about:blank')},400)}arm()}
   addEventListener('message',e=>{if(e.data==='ianTreinoFim'&&on&&cur>=0&&e.source===F[cur].contentWindow)fim()});
   ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,stop,{passive:true,capture:true}));
