@@ -238,6 +238,16 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .gbub::after{content:"";position:absolute;bottom:-10px;left:calc(50% - 11px);border:11px solid transparent;border-bottom:0;border-top-color:#fff}
 .grep{color:#B06F10;text-shadow:none}
 @media(max-width:760px){.floor{height:92px}}
+/* academia: pôster e estante da creatina fixos na parede; na abertura entra a academia inteira */
+#cenario{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
+#cenario img{position:absolute}
+#cenario .est{left:1.6%;bottom:max(13.5%,88px);height:52%}
+#cenario .pst{left:33.5%;bottom:calc(max(13.5%,88px) + 21%);height:27%}
+.stage:has(.treino.on) #cenario{opacity:0}
+#gymF{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .3s;color-scheme:light}
+#gym.nova #gymF{opacity:1}#gym.nova>svg,#gym.nova>.grep,#gym.nova>.gbub{display:none}
+#skipGym{z-index:5}
+@media(max-width:760px){#cenario .est{left:auto;right:4%;bottom:92px;height:25%}#cenario .pst{left:auto;right:34%;bottom:calc(92px + 11%);height:14%}}
 </style>
 </head>
 <body>
@@ -253,6 +263,7 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
       <span class="f2">PCr + ADP → Cr + ATP</span>
     </div>
     <div class="floor"></div>
+    <div id="cenario" aria-hidden="true"><img class="pst" src="poster-creatina.webp" alt=""><img class="est" src="estante-creatina.webp" alt=""></div>
     <div class="disco-lights" id="discoLights" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
     <div class="content" id="content">
@@ -429,6 +440,7 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
     </svg>
       <div class="grep" id="grep" aria-hidden="true"></div>
       <div class="gbub" id="gbub"><small>Ian</small><span id="gbubT"></span></div>
+      <iframe id="gymF" title="Ian na academia" tabindex="-1" aria-hidden="true"></iframe>
       <button class="btn" id="skipGym" type="button">Pular</button>
     </div>
     <div class="bubble" id="bubble" aria-live="polite"><span class="name">Ian</span><span id="bubbleText"></span></div>
@@ -1094,13 +1106,13 @@ function placeBubble(){
   const sr=stage.getBoundingClientRect(),hr=$('headCircle').getBoundingClientRect();
   const bw=bubble.offsetWidth,bh=bubble.offsetHeight;
   if(mobile()){
-    bubble.classList.add('side');
-    const left=hr.right-sr.left+12;let top=hr.top-sr.top+4;
-    bubble.style.width=Math.max(150,sr.width-left-14)+'px';
-    top=Math.min(top,sr.height-bh-70);
-    bubble.style.left=left+'px';bubble.style.top=top+'px';
+    /* balão sempre em cima da cabeça, nunca na frente do Ian */
+    bubble.classList.remove('side');bubble.style.width='max-content';bubble.style.maxWidth=(sr.width-24)+'px';
+    const w2=bubble.offsetWidth,h2=bubble.offsetHeight,cx=hr.left+hr.width/2-sr.left,left=Math.max(12,Math.min(cx-w2/2,sr.width-w2-12));
+    bubble.style.left=left+'px';bubble.style.top=Math.max(12,hr.top-sr.top-h2-22)+'px';
+    bubble.style.setProperty('--tail',Math.max(12,Math.min(w2-34,cx-left-11))+'px');
   }else{
-    bubble.classList.remove('side');bubble.style.width='';
+    bubble.classList.remove('side');bubble.style.width=bubble.style.maxWidth='';
     const cx=hr.left+hr.width/2-sr.left,maxL=sr.width*0.47-bw;
     const left=Math.max(14,Math.min(cx-60,maxL)),top=Math.max(14,hr.top-sr.top-bh-18);
     bubble.style.left=left+'px';bubble.style.top=top+'px';
@@ -1167,7 +1179,7 @@ const CYC=[
 ];
 let fromGym=false;
 const SCENES=[
-  {d:[22,3,1.3],m:[30,1,.68],run:async tk=>{
+  {d:[22,3,1.1],m:[24,1,.57],run:async tk=>{
     expr('happy','grin','up');bounce();sparkle();setArm('R',{wave:true});
     if(fromGym){fromGym=false;await say('Ufa, série fechada!',tk,{talk:'happy',after:'grin'});await sleep(300,tk);}
     await say('Oi! Eu sou o <b>Ian</b>, da ADR Nutra.',tk,{talk:'happy',after:'grin'});
@@ -1177,7 +1189,7 @@ const SCENES=[
     await say('Essa é a fórmula dela: pequenininha, mas trabalha muito.',tk,{after:'grin',smile:true});
     await sleep(900,tk);sparkle();
   }},
-  {d:[20,3,1.1],m:[26,1,.64],run:async tk=>{
+  {d:[20,3,1.02],m:[24,1,.55],run:async tk=>{
     expr('up','flat','focus');setArm('R',{chin:true});lookAt={pt:[230,-40]};
     await say('Muita gente acha que creatina é só pra quem treina. Mas <b>não é bem assim</b>!',tk,{after:'flat'});
     await sleep(700,tk);expr('open','smile','soft');setArm('R',null);point($('sources'));setArm('L',{present:true});
@@ -1187,7 +1199,7 @@ const SCENES=[
     await sleep(300,tk);point($('supp'));expr('wink','smirk','curious');bounce();
     await say('Pra completar, tem o <b>suplemento</b>, como a Creatina Caramelo da ADR Nutra.',tk,{after:'grin',smile:true});
   }},
-  {d:[18,4,.95],m:[22,1,.6],run:async tk=>{
+  {d:[18,4,.95],m:[24,1,.55],run:async tk=>{
     expr('happy','grin','up');setArm('L',{cheer:true});bounce();
     await say('Agora a parte boa: o <b>ciclo da energia</b>!',tk,{talk:'happy',after:'grin'});
     setArm('L',null);
@@ -1195,7 +1207,7 @@ const SCENES=[
     expr('happy','grin','up');point(document.querySelector('.route'));
     await say('Quer rever alguma etapa? É só <b>tocar</b> nela.',tk,{after:'grin',smile:true});
   }},
-  {d:[18,4,.95],m:[22,1,.6],run:async tk=>{
+  {d:[18,4,.95],m:[24,1,.55],run:async tk=>{
     expr('happy','grin','up');setArm('L',{cheer:true});setArm('R',{cheer:true});bounce();sparkle();
     await say('E é isso que a <b>ANVISA</b> reconhece sobre a creatina:',tk,{talk:'happy',after:'grin'});
     setArm('R',null);setArm('L',{present:true});
@@ -1203,7 +1215,7 @@ const SCENES=[
     await say('Ela auxilia no aumento do desempenho físico em exercícios repetidos, curtos e de alta intensidade.',tk,{after:'smile'});
     await sleep(900,tk);li.classList.remove('lit');unpoint();setArm('L',null);expr('happy','grin','up');sparkle();bounce();
   }},
-  {d:[24,3,1.4],m:[34,1,.75],run:async tk=>{await eatShow(tk);}}
+  {d:[23,3,1.12],m:[25,1,.58],run:async tk=>{await eatShow(tk);}}
 ];
 
 /* na hora de comer, o braço direito passa na frente do pote (não por dentro) */
@@ -1331,14 +1343,20 @@ async function runIntro(){
   if(reduce)return;
   busy=true;stage.classList.add('intro');wrap.style.opacity='0';
   const g=$('gym');g.classList.add('on');
-  await new Promise(r=>window.GYM.start(r));
+  /* a academia nova; se ela não abrir em 5 s, cai pro supino antigo */
+  await new Promise(r=>{const f=$('gymF'),bt=$('skipGym');let velho=false,fimJa=false;
+    const fim=()=>{if(fimJa)return;fimJa=true;removeEventListener('message',ouve);bt.removeEventListener('click',fim);clearTimeout(tm);r();setTimeout(()=>{g.classList.remove('nova');f.src='about:blank'},700)};
+    const ouve=e=>{if(e.source!==f.contentWindow)return;if(e.data==='academiaPronta'&&!velho){clearTimeout(tm);g.classList.add('nova')}if(e.data==='academiaFim'&&!velho)fim()};
+    addEventListener('message',ouve);bt.addEventListener('click',fim);
+    const tm=setTimeout(()=>{velho=true;f.src='about:blank';window.GYM.start(fim)},5000);
+    f.src='academia.html?site&v=1'});
   /* ele sai do supino: a academia some e ele aparece de pé no lugar dele */
   place(SCENES[0]);fromGym=true;
   g.classList.remove('on');stage.classList.remove('intro');
   await wait(350);wrap.style.opacity='';pop=1;face('happy','grin');brows('up');
   busy=false;
 }
-$('skipGym').addEventListener('click',()=>window.GYM&&window.GYM.skip());
+$('skipGym').addEventListener('click',()=>{if(window.GYM&&!$('gym').classList.contains('nova'))try{window.GYM.skip()}catch(e){}});
 requestAnimationFrame(render);
 runIntro().then(()=>go(0));
 })();
