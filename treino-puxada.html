@@ -125,7 +125,7 @@ const AO=d=>`<path d="${d}" stroke="#0E0D0B" stroke-width="19" stroke-linecap="r
 const HAND=H=>`<circle cx="${r1(H[0])}" cy="${r1(H[1])}" r="15" fill="url(#gGold)" stroke="#0E0D0B" stroke-width="4"/>`;
 /* pernas sentado, de lado: coxa pra frente (esquerda), joelho dobrado, canela pra baixo; mesmo traço do site */
 function leg(sg){const d=sg>0?'M 178 328 Q 128 350 152 412':'M 122 328 Q 72 346 96 408'; /* joelho vai pra frente: cara de sentado */
-  return `<path d="${d}" stroke="#F3EFE6" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="${sg>0?148:92}" cy="${sg>0?418:414}" rx="21" ry="12" fill="url(#gGold)" stroke="#0E0D0B" stroke-width="4"/>`}
+  return `<path d="${d}" pathLength="100" stroke-dasharray="0 9 200" stroke="#0E0D0B" stroke-width="21" fill="none"/><path d="${d}" stroke="#F3EFE6" stroke-width="14" stroke-linecap="round" fill="none"/><ellipse cx="${sg>0?148:92}" cy="${sg>0?418:414}" rx="21" ry="12" fill="url(#gGold)" stroke="#0E0D0B" stroke-width="4"/>`}
 /* posições da barra: em cima (braços esticados) e no peito */
 const SHf=[78,226],SHn=[222,226];
 const TOPn=[202,-58],TOPf=[-12,-70],BOTn=[166,190],BOTf=[40,176];
@@ -201,7 +201,7 @@ function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
   {const a=lean*Math.PI/180,dx=mid[0]-150,dy=mid[1]-4-333,wx=150+dx*Math.cos(a)-dy*Math.sin(a),wy=333+dx*Math.sin(a)+dy*Math.cos(a)+12;
    o+=`<path d="M${PUL[0]} ${PUL[1]+13}L${r1(wx)} ${r1(wy)}" stroke="#C9C4BA" stroke-width="2.6"/>`}
   /* a barra nunca some: solta, ela volta pra cima e fica pendurada no cabo */
-  o+=`<g transform="translate(0 12) rotate(${r1(lean)} 150 333)">${BAR}${front&&g>0?HAND(Hf)+HAND(Hn):''}</g>`;
+  o+=`<g transform="translate(0 12) rotate(${r1(lean)} 150 333)">${BAR}${front?HAND(Hf)+HAND(Hn):''}</g>`;
   
   /* suor de desenho animado */
   if(s.sweat&&drops.length<2&&t-lastDrop>.6){lastDrop=t;const side=Math.random()<.6?1:-1;drops.push({sx:150+side*(52+Math.random()*14),sy:58+Math.random()*16,dx:side,ph:0,a:1})}
