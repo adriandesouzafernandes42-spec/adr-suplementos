@@ -130,7 +130,7 @@ function ian(st,turn,ARMS,BEHIND=''){const sq=1-.26*Math.abs(turn)/.85;
   <path d="M 98 192 V 198 M 107 192 V 198 M 116 192 V 198 M 125 192 V 198 M 134 192 V 198 M 143 192 V 198 M 152 192 V 198 M 161 192 V 198 M 170 192 V 198 M 179 192 V 198 M 188 192 V 198 M 197 192 V 198" stroke="#7E5C28" stroke-width="2" stroke-linecap="round"/>
   <path d="M 84 210 Q 82 250 90 300" fill="none" stroke="#F3EFE6" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
   <g transform="translate(${r1(150+st.corpo*40)} 225.5) scale(${(1-.26*Math.min(1,Math.abs(st.corpo)/.85)).toFixed(3)} 1) translate(-150 -225.5)"><rect x="128" y="215" width="44" height="21" fill="none" stroke="#F3EFE6" stroke-width="2.4"/>
-  <text x="151" y="230.5" text-anchor="middle" font-family="DM Sans, Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="2" fill="#F3EFE6">ADR</text></g></g>`}
+  <text x="151" y="230.5" text-anchor="middle" font-family="DM Sans, Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="2" fill="#F3EFE6">ADR</text></g></g><g transform="rotate(${st.inc.toFixed(2)} 150 188) translate(0 ${st.dip.toFixed(2)}) translate(150 110) rotate(${(-st.inc).toFixed(2)})">${SUOR.svg()}</g>`}
 /* braço do site: curva única que passa pelo "cotovelo", sem junta dura */
 function armD(S,E,H){const C=[2*E[0]-(S[0]+H[0])/2,2*E[1]-(S[1]+H[1])/2];return `M${S[0]} ${S[1]}Q${r1(C[0])} ${r1(C[1])} ${r1(H[0])} ${r1(H[1])}`}
 const AO=d=>`<path d="${d}" stroke="#0E0D0B" stroke-width="19" stroke-linecap="round" fill="none"/>`,AF=d=>`<path d="${d}" stroke="#F3EFE6" stroke-width="13" stroke-linecap="round" fill="none"/>`;
@@ -160,10 +160,17 @@ function mola(id,alvo,k,c,s){const p=MO[id]||(MO[id]={x:alvo,v:0}),n=Math.max(1,
 /* leitura labial: a mesma da explicação; cada letra da fala vira um formato de boca e o texto aparece junto */
 const LAB=(()=>{function viseme(ch,prev,rest){const c=ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(/[.!?…,;:]/.test(c))return rest;if(c===' ')return prev==='vM'?'vC':(prev||'vC');if(c==='a')return 'vA';if(c==='e'||c==='i'||c==='y')return 'vE';if(c==='o')return 'vO';if(c==='u'||c==='w')return 'vU';if('mbp'.includes(c))return 'vM';if('fv'.includes(c))return 'vF';if(/[a-z0-9ç]/.test(c))return (prev==='vA'||prev==='vE'||prev==='vO')?prev.replace(/v[AEO]/,'vC'):'vC';return prev||'vC';}
   let T='',t=0,L=[],sp=[],n=0;
-  const f=(s,dt)=>{if(window.BOCA)s.mouth=window.BOCA;if(s.bub===undefined||window.MUDA)return;if(s.bub!==T){T=s.bub;t=0;L=[];let a=.1,v=null;const r=['smile','grin'].includes(s.mouth)?s.mouth:'smile';for(const c of T){v=viseme(c,v||r,r);L.push([a,v]);a+=/[.!?…]/.test(c)?.3:/[,;:]/.test(c)?.2:.055}L.fim=a}
+  const f=(s,dt)=>{if(window.BOCA)s.mouth=window.BOCA;if(s.bub===undefined||window.MUDA)return;if(!s.bub&&T&&t<L.fim+.5)s.bub=T;if(s.bub!==T){T=s.bub;t=0;L=[];let a=.1,v=null;const r=['smile','grin'].includes(s.mouth)?s.mouth:'smile';for(const c of T){v=viseme(c,v||r,r);L.push([a,v]);a+=/[.!?…]/.test(c)?.3:/[,;:]/.test(c)?.2:.055}L.fim=a}
     if(!T)return;t+=dt;let i=-1;while(i+1<L.length&&L[i+1][0]<=t)i++;while(n<=i&&n<sp.length)sp[n++].classList.add('in');if(i>=0&&t<L.fim)s.mouth=L[i][1]};
   f.txt=(b,x)=>{b.textContent='';n=0;sp=[...x].map(c=>{const e=document.createElement('span');e.className='ch';e.textContent=c;b.appendChild(e);return e})};return f})();
-function rosto(s,q,dt,esf,dir){LAB(s,dt);REL+=dt;if(Math.abs(q-ultQ)>.25)piscaAte=REL+.12;ultQ=q;
+/* suor: uma gotinha escorre de um lado do rosto, outra do outro e outra no meio; chegam no queixo e pingam */
+const SUOR=(()=>{let L=[],n=0,q=0;const T=1.15;
+  return{zera(){L=[];n=0;q=0},passo(on,dt){q-=dt;if(on&&q<=0&&L.length<3){L.push({k:[-1,1,0][n++%3],a:0});q=.52}for(const d of L)d.a+=dt;L=L.filter(d=>d.a<T+.5);if(!on&&!L.length){n=0;q=0}},
+  svg(){return L.map(d=>{const u=Math.min(1,d.a/T),p=u*u*(1.7-.7*u),f=Math.max(0,d.a-T);let x,y;
+    if(d.k){const g=(38+104*p)*Math.PI/180;x=d.k*66*Math.sin(g);y=-66*Math.cos(g)}else{x=0;y=-60+124*p}
+    y+=f*f*640;const s=.86*Math.min(1,d.a/.16),e=1+.14*Math.min(1,p*(1-p)*4+f*3);
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(s/Math.sqrt(e)).toFixed(3)} ${(s*e).toFixed(3)})" opacity="${Math.max(0,Math.min(1,1-(f-.2)/.28)).toFixed(2)}"><path d="M0-15C3-8 10-2 10 5A10 10 0 0 1-10 5C-10-2-3-8 0-15Z" fill="#8FD0FF" stroke="#0E0D0B" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-3.5" cy="3" rx="2.6" ry="4" fill="#fff" opacity=".85"/></g>`}).join('')}}})();
+function rosto(s,q,dt,esf,dir){SUOR.passo(s.sweat,dt);LAB(s,dt);REL+=dt;if(Math.abs(q-ultQ)>.25)piscaAte=REL+.12;ultQ=q;
   const o=mola('o',q,1500,64,dt),cab=mola('h',q,250,21,dt);mola('c',cab,190,17,dt);const e=mola('e',esf,120,15,dt),v=MO.h.v;
   s.turn=cab;s.corpo=MO.c.x;s.olho=lim(o-cab,.6);s.resp=Math.sin(REL*(1.8+2.6*esf))*(.005+.006*e);
   s.inc=cab*2+lim(v*1.5,7)+Math.sin(REL*1.3)*.9*(1-e*.6)+e*dir*3.2;s.dip=Math.min(6,Math.abs(v)*1.5)+e*2.5-s.resp*137;
@@ -204,7 +211,7 @@ function st(t){const s={k:0,grab:0,pull:0,sway:0,eyes:'open',brow:'calm',mouth:'
 /* ---------- desenho ---------- */
 const Lg=$('L'),bub=$('bub'),bubT=$('bubT'),repEl=$('rep');let lastReps=0,lastBub='',drops=[],paused=false,t0=performance.now(),tPause=0,lastNow=performance.now(),lastDrop=-9;
 function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
-  const dt=Math.min(.05,(now-lastNow)/1000);lastNow=now;let t=(now-t0)/1000;if(t>=TOT&&window.EMBED){parent.postMessage('ianTreinoFim','*');paused=true;requestAnimationFrame(frame);return}if(t>=TOT){t0=now;t=0;loopN++;lastReps=0;drops=[]}
+  const dt=Math.min(.05,(now-lastNow)/1000);lastNow=now;let t=(now-t0)/1000;if(t>=TOT&&window.EMBED){parent.postMessage('ianTreinoFim','*');paused=true;requestAnimationFrame(frame);return}if(t>=TOT){t0=now;t=0;loopN++;lastReps=0;drops=[];SUOR.zera()}
   const s=st(t);if(s.blink)s.eyes='blink';rosto(s,s.turn,dt,s.brow==='effort'?1:0,-1);s.k=mola('k',s.k,420,34,dt);
   {const f=mola('f',s.flex>0&&t<TOT-.6?1:0,170,15,dt);s.flex=s.flex>0?Math.max(.001,f):0;if(!s.flex)MO.f={x:0,v:0}}
   const jx=s.shake?Math.sin(t*55)*1.3:0,jy=s.shake?Math.cos(t*47)*1:0;
@@ -238,11 +245,6 @@ function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
   o+=`<path d="M${PUL[0]} ${PUL[1]+11}L${r1(bx)} ${r1(by-5)}" stroke="#C9C4BA" stroke-width="2.6"/>`;
   o+=barShape([bx,by],s.sway);
   if(holding)o+=HAND(Hf)+HAND(Hn);
-  /* suor de desenho animado */
-  if(s.sweat&&drops.length<2&&t-lastDrop>.6){lastDrop=t;const side=Math.random()<.6?1:-1;drops.push({sx:150+side*(52+Math.random()*14),sy:70+Math.random()*16,dx:side,ph:0,a:1})}
-  drops=drops.filter(d=>d.a>0);for(const d of drops){d.ph+=dt;const sl=Math.min(d.ph,.35),fa=Math.max(0,d.ph-.35);
-    const x=d.sx+d.dx*(sl*18+fa*60),y=d.sy+sl*26+fa*fa*420;if(d.ph>.35)d.a-=dt*2.2;const kk=Math.min(1,d.ph/.12);
-    o+=`<g transform="translate(${r1(x)} ${r1(y)}) scale(${r1(kk*100)/100})" opacity="${r1(Math.max(0,d.a))}"><path d="M0-15C3-8 10-2 10 5A10 10 0 0 1-10 5C-10-2-3-8 0-15Z" fill="#8FD0FF" stroke="#0E0D0B" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-3.5" cy="3" rx="2.6" ry="4" fill="#fff" opacity=".85"/></g>`}
   if(s.party){const kk=(t*3)%1;o+=[[-110,-60],[110,-50],[-120,40],[125,30]].map(([dx,dy],i)=>`<use href="#star" fill="${i%2?'#F3EFE6':'#E6BE78'}" transform="translate(${150+dx} ${110+dy}) scale(${r1(.6+((kk+i*.25)%1)*1.1)}) rotate(${r1(t*90+i*40)})" opacity="${r1(1-((kk+i*.25)%1))}"/>`).join('')}
   o+='</g></g>';
   Lg.innerHTML=o;
@@ -251,7 +253,7 @@ function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
   if(s.bub){bub.style.left=((G.x+150*G.s)/8)+'%';bub.style.top='max('+((G.y+38*G.s)/5)+'%,'+(bub.offsetHeight+8)+'px)'}
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-$('bRep').addEventListener('click',()=>{t0=performance.now();lastReps=0;drops=[];if(paused){paused=false;$('bPause').textContent='Pausar';$('bPause').setAttribute('aria-pressed','false')}});
+$('bRep').addEventListener('click',()=>{t0=performance.now();lastReps=0;drops=[];SUOR.zera();if(paused){paused=false;$('bPause').textContent='Pausar';$('bPause').setAttribute('aria-pressed','false')}});
 $('bPause').addEventListener('click',e=>{paused=!paused;if(paused)tPause=performance.now();else t0+=performance.now()-tPause;e.target.textContent=paused?'Continuar':'Pausar';e.target.setAttribute('aria-pressed',paused)});
 }
 </script>

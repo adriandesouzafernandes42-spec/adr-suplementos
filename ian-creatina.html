@@ -562,7 +562,7 @@ function ianSprite(st,ARMS=''){const {ax,ay,r,sc}=SPR,deg=r/D,fr=-deg*.45;
   <path d="M 98 192 V 198 M 107 192 V 198 M 116 192 V 198 M 125 192 V 198 M 134 192 V 198 M 143 192 V 198 M 152 192 V 198 M 161 192 V 198 M 170 192 V 198 M 179 192 V 198 M 188 192 V 198 M 197 192 V 198" stroke="#7E5C28" stroke-width="2" stroke-linecap="round"/>
   <path d="M 84 210 Q 82 250 90 300" fill="none" stroke="#F3EFE6" stroke-width="5" stroke-linecap="round" opacity="0.3"/>
   <g transform="translate(${r1(150+SPR.turn*40)} 225.5) scale(${r1(SPR.squash*100)/100} 1) translate(-150 -225.5)"><rect x="128" y="215" width="44" height="21" fill="none" stroke="#F3EFE6" stroke-width="2.4"/>
-  <text x="151" y="230.5" text-anchor="middle" font-family="DM Sans, Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="2" fill="#F3EFE6">ADR</text></g></g></g>`}
+  <text x="151" y="230.5" text-anchor="middle" font-family="DM Sans, Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="2" fill="#F3EFE6">ADR</text></g></g><g transform="rotate(${st.inc.toFixed(2)} 150 188) translate(0 ${st.dip.toFixed(2)}) translate(150 110) rotate(${(-st.inc-deg).toFixed(2)})">${SUOR.svg()}</g></g>`}
 /* braços e halteres desenhados no próprio desenho do Ian: saem das laterais do pote e sobem um de cada lado da cabeça */
 function ianArms(lift,party,pump,jx,jy){const w1=19+pump,w2=13+pump;
   const one=(sg)=>{const sx=150+sg*66,sy=236,hx=150+sg*104+jx,hy=sy-lift+jy,cx=150+sg*126,cy=sy-lift*.4;
@@ -620,7 +620,14 @@ function bar(bc){const a=P(add(bc,[0,0,-200])),b=P(add(bc,[0,0,200]));
 const MO={};let REL=0,ultQ=0,piscaAte=0;const lim=(v,m)=>Math.max(-m,Math.min(m,v));
 function mola(id,alvo,k,c,s){const p=MO[id]||(MO[id]={x:alvo,v:0}),n=Math.max(1,Math.ceil(s/.006)),h=s/n;for(let i=0;i<n;i++){p.v+=(k*(alvo-p.x)-c*p.v)*h;p.x+=p.v*h}return p.x}
 /* q = pra que lado ele quer olhar; esf = 1 quando está fazendo força; dir = pra onde a cabeça vai no esforço */
-function rosto(s,q,dt,esf,dir){REL+=dt;if(Math.abs(q-ultQ)>.25)piscaAte=REL+.12;ultQ=q;
+/* suor: uma gotinha escorre de um lado do rosto, outra do outro e outra no meio; chegam no queixo e pingam */
+const SUOR=(()=>{let L=[],n=0,q=0;const T=1.15;
+  return{zera(){L=[];n=0;q=0},passo(on,dt){q-=dt;if(on&&q<=0&&L.length<3){L.push({k:[-1,1,0][n++%3],a:0});q=.52}for(const d of L)d.a+=dt;L=L.filter(d=>d.a<T+.5);if(!on&&!L.length){n=0;q=0}},
+  svg(){return L.map(d=>{const u=Math.min(1,d.a/T),p=u*u*(1.7-.7*u),f=Math.max(0,d.a-T);let x,y;
+    if(d.k){const g=(38+104*p)*Math.PI/180;x=d.k*66*Math.sin(g);y=-66*Math.cos(g)}else{x=0;y=-60+124*p}
+    y+=f*f*640;const s=.86*Math.min(1,d.a/.16),e=1+.14*Math.min(1,p*(1-p)*4+f*3);
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(s/Math.sqrt(e)).toFixed(3)} ${(s*e).toFixed(3)})" opacity="${Math.max(0,Math.min(1,1-(f-.2)/.28)).toFixed(2)}"><path d="M0-15C3-8 10-2 10 5A10 10 0 0 1-10 5C-10-2-3-8 0-15Z" fill="#8FD0FF" stroke="#0E0D0B" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-3.5" cy="3" rx="2.6" ry="4" fill="#fff" opacity=".85"/></g>`}).join('')}}})();
+function rosto(s,q,dt,esf,dir){SUOR.passo(s.sweat,dt);REL+=dt;if(Math.abs(q-ultQ)>.25)piscaAte=REL+.12;ultQ=q;
   const o=mola('o',q,1500,64,dt),cab=mola('h',q,250,21,dt);mola('c',cab,190,17,dt);const e=mola('e',esf,120,15,dt),v=MO.h.v;
   s.turn=cab;s.corpo=MO.c.x;s.olho=lim(o-cab,.6);s.resp=Math.sin(REL*(1.8+2.6*esf))*(.005+.006*e);
   s.inc=cab*2+lim(v*1.5,7)+Math.sin(REL*1.3)*.9*(1-e*.6)+e*dir*3.2;s.dip=Math.min(6,Math.abs(v)*1.5)+e*2.5-s.resp*137;
@@ -683,18 +690,6 @@ function frame(now){if(!running)return;
     return `<g transform="translate(${r1(h[0])} ${r1(h[1])}) rotate(${r1(bang)}) scale(${Math.round(sc*1000)/1000})"><path d="M-54 0H54" stroke="#0E0D0B" stroke-width="16" stroke-linecap="round"/><path d="M-54 0H54" stroke="#C9C4BA" stroke-width="10" stroke-linecap="round"/>${disc(-40)}${disc(40)}<circle r="15" fill="url(#ygGold)" stroke="#0E0D0B" stroke-width="4"/></g>`};
   o+=ianSprite(s,'');
   o+=arm(shF,-1)+DB(shF,-1)+arm(shN,1)+DB(shN,1);
-  /* suor */
-  /* suor de desenho (igual à esteira): poucas gotas grandes, nascem na lateral da cabeça, escorrem e caem */
-  /* suor de desenho: nasce na lateral do rosto (a cabeça tá deitada, então segue o "pra cima" da cabeça), escorre grudado e cai */
-  {const hc=P(Hc),R=78*hc[3],upP=P(add(Hc,U)),ux0=upP[0]-hc[0],uy0=upP[1]-hc[1],ul=Math.hypot(ux0,uy0)||1,ux=ux0/ul,uy=uy0/ul,sx=-uy,sy=ux;
-    const tip=P(add(Hc,mul(N,78))),fx=(tip[0]-hc[0])*.48,fy=(tip[1]-hc[1])*.48;
-    if(s.sweat&&drops.length<3&&Math.random()<.035){const sd=Math.random()<.5?-1:1,up=.05+Math.random()*.25;
-      drops.push({ox:fx*.55+sx*sd*R*.8+ux*R*up,oy:fy*.55+sy*sd*R*.8+uy*R*up,y:0,vy:0,ph:0,a:1})}
-    drops=drops.filter(d=>d.a>0);var sw='';for(const d of drops){d.ph++;
-      if(d.ph<34){d.y+=.55*sc}else{d.vy+=.32*sc;d.y+=d.vy;if(d.ph>52)d.a-=.06}
-      const k=sc*Math.min(1,d.ph/8),x=hc[0]+d.ox,y=hc[1]+d.oy+d.y;
-      sw+=`<g transform="translate(${r1(x)} ${r1(y)}) scale(${Math.round(k*100)/100})" opacity="${r1(Math.max(0,d.a))}"><path d="M0-15C3-8 10-2 10 5A10 10 0 0 1-10 5C-10-2-3-8 0-15Z" fill="#8FD0FF" stroke="#0E0D0B" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-3.5" cy="3" rx="2.6" ry="4" fill="#fff" opacity=".85"/></g>`}}
-  o+=sw;
   if(s.party){const q=P(Hc),k=(t*3)%1;o+=[[-95,-70],[95,-60],[-70,40],[100,30]].map(([dx,dy],i)=>`<use href="#ystar" fill="${i%2?'#0E0D0B':'#C98A1E'}" transform="translate(${r1(q[0]+dx)} ${r1(q[1]+dy)}) scale(${r1(.6+((k+i*.25)%1)*1.1)}) rotate(${r1(t*90+i*40)})" opacity="${r1(1-((k+i*.25)%1))}"/>`).join('')}
   L.innerHTML=o;
   if(s.reps>lastReps){lastReps=s.reps;repEl.textContent=s.reps;repEl.classList.remove('pop');void repEl.offsetWidth;repEl.classList.add('pop')}
@@ -1371,7 +1366,7 @@ const ACAD=window.ACAD={ok:false,fora:false,indo:null,
   ouve(nome,ms){return new Promise((ok,no)=>{const h=e=>{if(e.source===this.f.contentWindow&&e.data===nome){removeEventListener('message',h);clearTimeout(tm);ok()}};addEventListener('message',h);const tm=setTimeout(()=>{removeEventListener('message',h);no(nome)},ms)})},
   /* onde a cabeça do Ian da página está (ou vai parar), em px do palco */
   geo(){wrap.style.transition='none';void wrap.offsetWidth;const s=$('gymF').getBoundingClientRect(),h=$('headCircle').getBoundingClientRect();return{x:h.left+h.width/2-s.left,y:h.top+h.height/2-s.top,r:h.width/2}},
-  async abre(){this.f=$('gymF');this.fora=false;this.indo=null;this.ok=false;const p=this.ouve('academiaPronta',5000);this.f.src='academia.html?site&v=6';
+  async abre(){this.f=$('gymF');this.fora=false;this.indo=null;this.ok=false;const p=this.ouve('academiaPronta',5000);this.f.src='academia.html?site&v=7';
     try{await p;this.ok=true;stage.classList.add('acad')}catch(e){this.f.src='about:blank';stage.classList.remove('acad')}return this.ok},
   abertura(bt){return new Promise(r=>{let fim=false;const pula=()=>{if(fim)return;fim=true;bt.removeEventListener('click',pula);this.manda('pular');place(SCENES[0]);r()};bt.addEventListener('click',pula);
     this.ouve('academiaFim',60000).then(()=>{if(fim)return;place(SCENES[0]);const v=this.ouve('voltou',15000);this.manda('voltar',this.geo());return v}).catch(()=>{}).then(()=>{if(fim)return;fim=true;bt.removeEventListener('click',pula);r()})})},
@@ -1412,7 +1407,7 @@ runIntro().then(()=>go(0));
 /* Tela parada uns 4 s na creatina: o Ian volta à pose parada do site, vai pro fundo da tela e faz os treinos
    aprovados (as páginas aprovadas, sem mudar nada), um atrás do outro, no mesmo tamanho dele. Entre um treino
    e outro ele anda de lado no fundo pra o próximo aparelho caber inteiro na tela. Qualquer toque volta na hora. */
-(()=>{const LIST=['treino-rosca.html','treino-triceps.html','treino-esteira.html','treino-puxada.html'];
+(()=>{const LIST=['treino-rosca.html','treino-agachamento.html','treino-triceps.html','treino-esteira.html','treino-puxada.html'];
   const F=[document.getElementById('treino'),document.getElementById('treino2')],wrap=document.getElementById('ianWrap'),
         bub=document.getElementById('bubble'),stage=document.getElementById('stage'),gym=document.getElementById('gym'),
         head=document.getElementById('headCircle'),H=()=>window.IAN_TREINO;
@@ -1442,7 +1437,7 @@ runIntro().then(()=>go(0));
     const maxX=W<700?W*.6:W*.3,minX=W*.1;let nx=hx+d;
     nx=Math.min(nx,Math.max(hx,maxX));nx=Math.max(nx,Math.min(hx,minX));return nx-hx}
   async function carrega(f,my,mesmo){f.classList.remove('on');const src=mesmo?f.src.split('?')[0]:LIST[i++%LIST.length];
-    let ok=false;f.onload=()=>{ok=true};f.src=src+'?v=6&claro=1&t='+Date.now();
+    let ok=false;f.onload=()=>{ok=true};f.src=src+'?v=7&claro=1&t='+Date.now();
     const t0=performance.now();while(!ok){if(performance.now()-t0>8000)throw 0;await wait(50,my)}while(!ianDe(f)){if(performance.now()-t0>8000)throw 0;await wait(80,my)}await wait(60,my)}
   async function proximo(my){
     const nx=1-Math.max(cur,0),f=F[nx];await carrega(f,my);
