@@ -6,7 +6,8 @@
 <style>/* O navegador da Samsung ignora o "only light/dark" e pinta por cima dos sites que não avisam que têm versão escura.
    Aqui o site avisa que já tem as duas; as cores continuam sendo sempre as nossas. */
 @media (prefers-color-scheme: dark){:root{--modo-escuro:1}}
-@media (prefers-color-scheme: light){:root{--modo-escuro:0}}</style>
+@media (prefers-color-scheme: light){:root{--modo-escuro:0}}.bubble .ch{opacity:0}.bubble .ch.in{opacity:1}
+</style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ian no tríceps na polia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,7 +91,8 @@ const EYES={blink:'<path d="M-31-20Q-22-14-13-20M13-20Q22-14 31-20" fill="none" 
 const BROWS={calm:'<path d="M-34-36Q-24-45-14-39M14-39Q24-45 34-36" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>',
   effort:'<path d="M-35-44Q-24-40-12-33M12-33Q24-40 35-44" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>',
   up:'<path d="M-34-42Q-24-52-14-45M14-45Q24-52 34-42" fill="none" stroke="#0E0D0B" stroke-width="6.5" stroke-linecap="round"/>'};
-const MOUTH={grin:'<path d="M-25 12Q0 9 25 12Q36 13 35 25Q32 49 0 49Q-32 49-35 25Q-36 13-25 12Z" fill="#fff" stroke="#0E0D0B" stroke-width="5" stroke-linejoin="round"/><path d="M-17 14V45M0 13V48M17 14V45" stroke="#0E0D0B" stroke-width="2.5" opacity=".55"/>',
+const MOUTH={vA:'<g transform="translate(-100 -110)"><path d="M 80 122 Q 100 118 120 122 Q 123 152 100 156 Q 77 152 80 122 Z" fill="#0E0D0B" stroke="#0E0D0B" stroke-width="4" stroke-linejoin="round"/><path d="M 83 123 Q 100 120 117 123 L 116 129 Q 100 131 84 129 Z" fill="#fff"/><ellipse cx="100" cy="148" rx="11" ry="5.5" fill="#E2432F"/></g>',vE:'<g transform="translate(-100 -110)"><path d="M 72 124 Q 100 120 128 124 Q 126 142 100 144 Q 74 142 72 124 Z" fill="#0E0D0B" stroke="#0E0D0B" stroke-width="4" stroke-linejoin="round"/><path d="M 76 125 Q 100 122 124 125 L 123 131 Q 100 133 77 131 Z" fill="#fff"/><ellipse cx="100" cy="139" rx="12" ry="3.5" fill="#E2432F"/></g>',vO:'<g transform="translate(-100 -110)"><ellipse cx="100" cy="136" rx="12" ry="15" fill="#0E0D0B" stroke="#0E0D0B" stroke-width="3"/><ellipse cx="100" cy="145" rx="7" ry="4" fill="#E2432F"/></g>',vU:'<g transform="translate(-100 -110)"><ellipse cx="100" cy="134" rx="7.5" ry="9" fill="#0E0D0B" stroke="#0E0D0B" stroke-width="4"/></g>',vM:'<g transform="translate(-100 -110)"><path d="M 82 132 Q 100 137 118 132" fill="none" stroke="#0E0D0B" stroke-width="7" stroke-linecap="round"/></g>',vF:'<g transform="translate(-100 -110)"><path d="M 82 126 Q 100 123 118 126 Q 116 139 100 140 Q 84 139 82 126 Z" fill="#0E0D0B" stroke="#0E0D0B" stroke-width="4" stroke-linejoin="round"/><path d="M 85 127 Q 100 125 115 127 L 114 135 Q 100 136 86 135 Z" fill="#fff"/></g>',vC:'<g transform="translate(-100 -110)"><path d="M 78 125 Q 100 121 122 125 Q 120 141 100 142 Q 80 141 78 125 Z" fill="#0E0D0B" stroke="#0E0D0B" stroke-width="4" stroke-linejoin="round"/><path d="M 81 126 Q 100 123 119 126 L 118 132 Q 100 134 82 132 Z" fill="#fff"/></g>',
+  grin:'<path d="M-25 12Q0 9 25 12Q36 13 35 25Q32 49 0 49Q-32 49-35 25Q-36 13-25 12Z" fill="#fff" stroke="#0E0D0B" stroke-width="5" stroke-linejoin="round"/><path d="M-17 14V45M0 13V48M17 14V45" stroke="#0E0D0B" stroke-width="2.5" opacity=".55"/>',
   clench:'<path d="M-29 14Q0 11 29 14Q33 16 32 24Q29 35 0 35Q-29 35-32 24Q-33 16-29 14Z" fill="#fff" stroke="#0E0D0B" stroke-width="5" stroke-linejoin="round"/><path d="M-30 24H30M-15 14V34M0 13V35M15 14V34" stroke="#0E0D0B" stroke-width="2.4" opacity=".6"/>',
   o:'<ellipse cx="0" cy="26" rx="10" ry="12" fill="#0E0D0B"/>',
   puff:'<ellipse cx="0" cy="26" rx="6" ry="5" fill="#0E0D0B"/>',
@@ -155,7 +157,13 @@ function barShape(c,sway){const L=Math.hypot(DEPTH[0],DEPTH[1]),ux=DEPTH[0]/L,uy
 const MO={};let REL=0,ultQ=0,piscaAte=0;const lim=(v,m)=>Math.max(-m,Math.min(m,v));
 function mola(id,alvo,k,c,s){const p=MO[id]||(MO[id]={x:alvo,v:0}),n=Math.max(1,Math.ceil(s/.006)),h=s/n;for(let i=0;i<n;i++){p.v+=(k*(alvo-p.x)-c*p.v)*h;p.x+=p.v*h}return p.x}
 /* q = pra que lado ele quer olhar; esf = 1 quando está fazendo força; dir = pra onde a cabeça vai no esforço */
-function rosto(s,q,dt,esf,dir){REL+=dt;if(Math.abs(q-ultQ)>.25)piscaAte=REL+.12;ultQ=q;
+/* leitura labial: a mesma da explicação; cada letra da fala vira um formato de boca e o texto aparece junto */
+const LAB=(()=>{function viseme(ch,prev,rest){const c=ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(/[.!?…,;:]/.test(c))return rest;if(c===' ')return prev==='vM'?'vC':(prev||'vC');if(c==='a')return 'vA';if(c==='e'||c==='i'||c==='y')return 'vE';if(c==='o')return 'vO';if(c==='u'||c==='w')return 'vU';if('mbp'.includes(c))return 'vM';if('fv'.includes(c))return 'vF';if(/[a-z0-9ç]/.test(c))return (prev==='vA'||prev==='vE'||prev==='vO')?prev.replace(/v[AEO]/,'vC'):'vC';return prev||'vC';}
+  let T='',t=0,L=[],sp=[],n=0;
+  const f=(s,dt)=>{if(window.BOCA)s.mouth=window.BOCA;if(s.bub===undefined||window.MUDA)return;if(s.bub!==T){T=s.bub;t=0;L=[];let a=.1,v=null;const r=['smile','grin'].includes(s.mouth)?s.mouth:'smile';for(const c of T){v=viseme(c,v||r,r);L.push([a,v]);a+=/[.!?…]/.test(c)?.3:/[,;:]/.test(c)?.2:.055}L.fim=a}
+    if(!T)return;t+=dt;let i=-1;while(i+1<L.length&&L[i+1][0]<=t)i++;while(n<=i&&n<sp.length)sp[n++].classList.add('in');if(i>=0&&t<L.fim)s.mouth=L[i][1]};
+  f.txt=(b,x)=>{b.textContent='';n=0;sp=[...x].map(c=>{const e=document.createElement('span');e.className='ch';e.textContent=c;b.appendChild(e);return e})};return f})();
+function rosto(s,q,dt,esf,dir){LAB(s,dt);REL+=dt;if(Math.abs(q-ultQ)>.25)piscaAte=REL+.12;ultQ=q;
   const o=mola('o',q,1500,64,dt),cab=mola('h',q,250,21,dt);mola('c',cab,190,17,dt);const e=mola('e',esf,120,15,dt),v=MO.h.v;
   s.turn=cab;s.corpo=MO.c.x;s.olho=lim(o-cab,.6);s.resp=Math.sin(REL*(1.8+2.6*esf))*(.005+.006*e);
   s.inc=cab*2+lim(v*1.5,7)+Math.sin(REL*1.3)*.9*(1-e*.6)+e*dir*3.2;s.dip=Math.min(6,Math.abs(v)*1.5)+e*2.5-s.resp*137;
@@ -239,7 +247,7 @@ function frame(now){if(paused){lastNow=now;requestAnimationFrame(frame);return}
   o+='</g></g>';
   Lg.innerHTML=o;
   if(s.reps>lastReps){lastReps=s.reps;repEl.textContent=s.reps;repEl.classList.remove('pop');void repEl.offsetWidth;repEl.classList.add('pop')}
-  if(s.bub!==lastBub){lastBub=s.bub;bub.classList.toggle('on',!!s.bub);if(s.bub)bubT.textContent=s.bub}
+  if(s.bub!==lastBub){lastBub=s.bub;bub.classList.toggle('on',!!s.bub);if(s.bub)LAB.txt(bubT,s.bub)}
   if(s.bub){bub.style.left=((G.x+150*G.s)/8)+'%';bub.style.top='max('+((G.y+38*G.s)/5)+'%,'+(bub.offsetHeight+8)+'px)'}
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
