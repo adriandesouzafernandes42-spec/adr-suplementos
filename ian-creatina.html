@@ -1366,7 +1366,7 @@ const ACAD=window.ACAD={ok:false,fora:false,indo:null,
   ouve(nome,ms){return new Promise((ok,no)=>{const h=e=>{if(e.source===this.f.contentWindow&&e.data===nome){removeEventListener('message',h);clearTimeout(tm);ok()}};addEventListener('message',h);const tm=setTimeout(()=>{removeEventListener('message',h);no(nome)},ms)})},
   /* onde a cabeça do Ian da página está (ou vai parar), em px do palco */
   geo(){wrap.style.transition='none';void wrap.offsetWidth;const s=$('gymF').getBoundingClientRect(),h=$('headCircle').getBoundingClientRect();return{x:h.left+h.width/2-s.left,y:h.top+h.height/2-s.top,r:h.width/2}},
-  async abre(){this.f=$('gymF');this.fora=false;this.indo=null;this.ok=false;const p=this.ouve('academiaPronta',5000);this.f.src='academia.html?site&v=8';
+  async abre(){this.f=$('gymF');this.fora=false;this.indo=null;this.ok=false;const p=this.ouve('academiaPronta',5000);this.f.src='academia.html?site&v=9';
     try{await p;this.ok=true;stage.classList.add('acad')}catch(e){this.f.src='about:blank';stage.classList.remove('acad')}return this.ok},
   abertura(bt){return new Promise(r=>{let fim=false;const pula=()=>{if(fim)return;fim=true;bt.removeEventListener('click',pula);this.manda('pular');place(SCENES[0]);r()};bt.addEventListener('click',pula);
     this.ouve('academiaFim',60000).then(()=>{if(fim)return;place(SCENES[0]);const v=this.ouve('voltou',15000);this.manda('voltar',this.geo());return v}).catch(()=>{}).then(()=>{if(fim)return;fim=true;bt.removeEventListener('click',pula);r()})})},
@@ -1437,7 +1437,7 @@ runIntro().then(()=>go(0));
     const maxX=W<700?W*.6:W*.3,minX=W*.1;let nx=hx+d;
     nx=Math.min(nx,Math.max(hx,maxX));nx=Math.max(nx,Math.min(hx,minX));return nx-hx}
   async function carrega(f,my,mesmo){f.classList.remove('on');const src=mesmo?f.src.split('?')[0]:LIST[i++%LIST.length];
-    let ok=false;f.onload=()=>{ok=true};f.src=src+'?v=8&claro=1&t='+Date.now();
+    let ok=false;f.onload=()=>{ok=true};f.src=src+'?v=9&claro=1&t='+Date.now();
     const t0=performance.now();while(!ok){if(performance.now()-t0>8000)throw 0;await wait(50,my)}while(!ianDe(f)){if(performance.now()-t0>8000)throw 0;await wait(80,my)}await wait(60,my)}
   async function proximo(my){
     const nx=1-Math.max(cur,0),f=F[nx];await carrega(f,my);
