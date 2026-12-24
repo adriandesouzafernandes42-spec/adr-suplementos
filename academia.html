@@ -8,9 +8,10 @@
 body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1100px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1{font:700 clamp(28px,4vw,40px)/1.05 "Space Grotesk",sans-serif;margin:0 0 16px}
-.stage{position:relative;aspect-ratio:800/630;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#E9D8B6;container-type:inline-size}
+.stage{position:relative;aspect-ratio:800/630;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#2A150D;container-type:inline-size}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cam{will-change:transform;pointer-events:none}#fotos{position:absolute;inset:0;pointer-events:none}#fotos img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}
+#clima{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(18,7,3,.42),rgba(18,7,3,0) 34%),radial-gradient(ellipse 78% 70% at 50% 52%,rgba(20,8,3,0) 58%,rgba(20,8,3,.38) 100%)}
 .bubble{position:absolute;z-index:3;background:var(--cream);color:var(--ink);border-radius:20px;padding:13px 16px;font-size:15.5px;line-height:1.42;font-weight:500;width:max-content;max-width:min(340px,calc(100% - 24px));box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .2s;pointer-events:none;transform:translate(-50%,-100%)}
 .bubble::after{content:"";position:absolute;bottom:-10px;left:calc(50% - 11px);border:11px solid transparent;border-bottom:0;border-top-color:var(--cream)}
 .bubble.lado{transform:translate(0,-50%)}
@@ -24,7 +25,7 @@ h1{font:700 clamp(28px,4vw,40px)/1.05 "Space Grotesk",sans-serif;margin:0 0 16px
 
 .stage .bubble{background:#fff;box-shadow:0 8px 22px rgba(60,38,8,.32)}.stage .bubble::after{border-top-color:#fff}
 .stage .bubble.lado::after{border-top-color:transparent;border-right-color:#fff}
-.stage .rep{color:#B06F10;text-shadow:none}
+.stage .rep{color:#FFC65C;text-shadow:0 3px 14px rgba(20,8,3,.75)}
 .plano [fill="#100E0B"],.plano path[stroke="#2E2921"]{display:none}
 .ver{margin:-8px 0 14px;font-size:14px;color:var(--gold-hi)}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -94,9 +95,7 @@ body.site .stage{position:fixed;inset:0;aspect-ratio:auto;border:0;border-radius
 <linearGradient id="canto" x2="1" y2="0"><stop offset="0" stop-color="#7A5A28" stop-opacity=".3"/><stop offset=".35" stop-color="#7A5A28" stop-opacity="0"/></linearGradient>
 <clipPath id="cpCab"><circle r="76"/></clipPath><clipPath id="cpPote"><rect x="79" y="200" width="142" height="130" rx="8"/></clipPath>
 </defs>
-<rect x="-1200" y="-1400" width="3200" height="2600" fill="#F6ECD9"/><rect x="-1200" y="-300" width="3200" height="1100" fill="url(#pared)"/>
-<rect id="chao" x="-1200" y="464" width="3200" height="1600" fill="#100E0B"/>
-<g class="mundo"><g id="sala"></g><g id="deco"></g></g></svg><div id="fotos"></div>
+</svg><div id="fotos" aria-hidden="true"></div><div id="clima" aria-hidden="true"></div>
 <svg class="cam" aria-hidden="true"><g class="mundo" id="tras"></g></svg><svg class="cam" aria-hidden="true"><g class="mundo" id="vivo"><g id="anda"></g></g></svg><svg class="cam" aria-hidden="true"><g class="mundo" id="cima"></g></svg>
 <div class="rep" id="rep" aria-hidden="true"></div>
 <div class="bubble" id="bub"><small>Ian</small><span id="bubT"></span></div>
@@ -1130,31 +1129,35 @@ const FUNDO=-340,DIST=1600,K0=.745,q0=z=>1/(K0*DIST/(DIST-z)),CANTO=4*D+400+620*
 const muda=(e,a,v)=>{const k='_'+a;if(e[k]!==v){e[k]=v;e.setAttribute(a,v)}};
 function P3(p){const y=34*Math.PI/180*U,q=26*Math.PI/180*U,s=Math.sin(y),c=Math.cos(y),sp=Math.sin(q),cp=Math.cos(q),k=K0+(.9-K0)*U;
   const x1=p[0]*c+p[2]*s,z1=-p[0]*s+p[2]*c,y2=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp,f=DIST/(DIST-z2)*k;return[400+x1*f,400+64*(1-U)-y2*f,f]}
-/* ponto da parede do fundo a partir de onde ele aparece na vista de frente */
-const pw=(X,Y)=>P3([(X-camX-400)*q0(FUNDO),(CHAO-Y)*q0(FUNDO),FUNDO]);
-const QUADRO='<rect x="-37" y="-37" width="74" height="74" fill="#0E0D0B" stroke="#C99A4E" stroke-width="3"/><text x="1" y="8" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" letter-spacing="2" fill="#F3EFE6">ADR</text>';
-/* cantos dos produtos, fixos na parede: pôster + estante só daquele produto (imagens prontas, pra rodar liso) */
-const FOTO={q:[-49,-83,98,166],s:[-66,-299,132,301]},foto=(k,n)=>{const i=document.createElement('img'),q=FOTO[k];i.src=ARTE[k+n];i.alt='';i.width=q[2]*3;i.height=q[3]*3;el('fotos').appendChild(i);return i};
-/* foto presa na parede: a placa de vídeo do celular só move, não redesenha */
-let VB={x:0,y:-130,w:800,h:630},VBF=VB,vbk=0,vbAlvo=0;const poe=(i,k,o,a,b)=>{const q=FOTO[k],s=OV.clientWidth/VB.w,A=(a[0]-o[0])/10,B=(a[1]-o[1])/10,C=(b[0]-o[0])/10,D2=(b[1]-o[1])/10,v=`matrix(${[A*s/3,B*s/3,C*s/3,D2*s/3,(o[0]-VB.x+A*q[0]+C*q[1])*s,(o[1]-VB.y+B*q[0]+D2*q[1])*s].map(n=>n.toFixed(5)).join(',')})`;if(i._t!==v){i._t=v;i.style.transform=v}};
-const DECO=[...(SITE?[[196,220,0,'q','C'],[1318,220,0,'q','C']]:[[196,220,0,'q','B'],[312,CHAO,0,'s','B'],[1318,220,0,'q','C'],[1432,CHAO,0,'s','C']]),[196,82,QUADRO],[1318,82,QUADRO],[3*D+330,262,QUADRO],[4*D+262,270,QUADRO]].map(([x,y,h,k,n])=>{if(k)return{x,y,k,e:foto(k,n)};const e=g(el('deco'));e.innerHTML=h;return{x,y,e}});
-/* parede do canto, do lado do supino */
-const NOCANTO=[[-248,228,SITE?'C':'B'],[-112,228,'C']].map(([z,h,n])=>({z,h,e:foto('q',n)}));
-const pg=a=>a.map(p=>r1x(p[0]+camX)+','+r1x(p[1])).join(' '),r1x=n=>Math.round(n*100)/100;
+/* a academia da ADR (a mesma do Diário do Ian): parede de tijolo com mural e janelas, piso, teto e peças soltas.
+   Cada pedaço é uma imagem pronta presa no lugar dela da sala: a placa de vídeo só gira, não redesenha */
+const FZ=-620,ALT=1000,XI=-1500,XF=3842,PASTA='academia/',V='?v=1',CARGA=[];
+let VB={x:0,y:-130,w:800,h:630},VBF=VB,vbk=0,vbAlvo=0;
+const img=(n,w,h)=>{const i=new Image();i.alt='';i.width=w;i.height=h;i.src=PASTA+n+'.webp'+V;CARGA.push(i.decode().catch(()=>{}));el('fotos').appendChild(i);return i};
+/* plano = canto de cima à esquerda + quanto anda no mundo por px da imagem pra direita (a) e pra baixo (b) */
+const PLANOS=[],plano=(n,w,h,o,a,b)=>PLANOS.push({e:img(n,w,h),w,h,o,a,b});
+{const L=XF-XI,t=L/3,n1=715/2137*L;for(let i=0;i<3;i++)plano('teto'+i,715,496,[XI+Math.round(i*2137/3)/2137*L,ALT,FZ],[L/2137,0,0],[0,0,1240/496]);
+ for(let i=0;i<2;i++)plano('parede'+i,1122,420,[XI+i*L/2,ALT,FZ],[1/.42,0,0],[0,-1/.42,0]);
+ plano('canto',680,420,[XF,ALT,FZ],[0,0,1/.42],[0,-1/.42,0]);
+ for(let i=0;i<6;i++)plano('piso'+i,643,1224,[XI+i*641/3846*L,0,FZ],[L/3846,0,0],[0,0,1700/1224])}
+/* peças soltas: [imagem, largura, altura, pé (x,y), x no mundo, z, altura do pé, gira com a parede] */
+const PECAS=[['espada',120,210,60,195,-560,-560],['kettle',110,62,55,50,-400,-540],['jiboia',120,285,60,90,-470,-600,840],['estante',200,165,100,150,430,-570,0,1],['palmeira',270,255,135,240,700,-540],['jiboia',120,285,60,90,1010,-600,840],['halteres',200,165,100,150,1130,-570,0,1],['espada',120,210,60,195,1335,-550],
+  ['estante',200,165,100,150,1960,-570,0,1],['palmeira',270,255,135,240,2230,-540],['jiboia',120,285,60,90,2000,-600,840],['halteres',200,165,100,150,2590,-570,0,1],['espada',120,210,60,195,2830,-550],['estante',200,165,100,150,3420,-570,0,1],['palmeira',270,255,135,240,3700,-500]]
+  .map(([n,w,h,px,py,x,z,y=0,g=0])=>({e:img(n,w,h),w,h,px,py,x,y,z,g}));
+/* a mesma câmera do P3, com o chão aparecendo também na vista de frente; devolve [x*w, y*w, w] pra dar perspectiva de verdade */
+let cB=null;const cam0=()=>{const y=34*Math.PI/180*U,q=26*Math.PI/180*U;cB={s:Math.sin(y),c:Math.cos(y),sp:Math.sin(q),cp:Math.cos(q),k:DIST*(K0+(.9-K0)*U),v:(1-U)*206,y0:400-(1-U)*89.5,e:OV.clientWidth/VB.w,x:camX/K0}};
+const H3=(X,Y,Z)=>{const C=cB,a=X-C.x,x1=a*C.c+Z*C.s,z1=-a*C.s+Z*C.c,y2=Y*C.cp-z1*C.sp,w=DIST-(Y*C.sp+z1*C.cp);return[((400-VB.x)*w+x1*C.k)*C.e,((C.y0-VB.y)*w+(C.v-y2)*C.k)*C.e,w]};
+const r1x=n=>Math.round(n*100)/100,pg=a=>a.map(p=>r1x(p[0]+camX)+','+r1x(p[1])).join(' ');
+const some=(e,f)=>{if(e._v!==f){e._v=f;e.style.visibility=f?'hidden':'visible'}},n7=v=>+v.toPrecision(7);
 let salaCh='';
-function sala(){const ch=camX.toFixed(1)+'|'+U.toFixed(4);if(ch===salaCh)return;salaCh=ch;
-  for(const d of DECO){const o=pw(d.x,d.y),fora=!(o[2]>.2&&o[2]<2.4&&Math.abs(o[0]-400)<(SITE?1080:720)&&o[1]>-60);if(d.k){if(d.e._v!==fora){d.e._v=fora;d.e.style.visibility=fora?'hidden':'visible'}}else muda(d.e,'visibility',fora?'hidden':'visible');if(fora)continue;const a=pw(d.x+10,d.y),b=pw(d.x,d.y+10);if(d.k){poe(d.e,d.k,o,a,b);continue}muda(d.e,'transform',`matrix(${[(a[0]-o[0])/10,(a[1]-o[1])/10,(b[0]-o[0])/10,(b[1]-o[1])/10,o[0]+camX,o[1]].map(n=>n.toFixed(4)).join(' ')})`)}
-  const xc=(CANTO-camX-400)/K0,xe=-1100,xd=Math.min(xc,1500),W3=(x,y,z)=>P3([x,y,z]);let o='';
-  if(U>.002){o+=`<polygon points="${pg([W3(xe,0,FUNDO),W3(xd,0,FUNDO),W3(xd,0,900),W3(xe,0,900)])}" fill="#100E0B"/>`;
-    /* grade do piso de borracha: aparece aos poucos, conforme a câmera sobe */
-    o+=`<g stroke="#2A241C" stroke-width="1.3" opacity="${cl(U*1.4-.35).toFixed(2)}">`;let gr='';const L=(a,b)=>`M${r1x(a[0]+camX)} ${r1x(a[1])}L${r1x(b[0]+camX)} ${r1x(b[1])}`;
-    for(let x=-1080;x<xd;x+=100)gr+=L(W3(x,0,FUNDO),W3(x,0,900));for(let z=-240;z<900;z+=100)gr+=L(W3(xe,0,z),W3(xd,0,z));o+=`<path d="${gr}"/></g>`}
-  /* rodapé do fundo */
-  const xl=U>.002?xe:-3000;o+=`<polygon points="${pg([W3(xl,0,FUNDO),W3(xd,0,FUNDO),W3(xd,17,FUNDO),W3(xl,17,FUNDO)])}" fill="#3A2C18"/>`;
-  if(xc<1500){const zf=SITE?1000:U>.002?700:500;o+=`<polygon points="${pg([W3(xc,0,FUNDO),W3(xc,1500,FUNDO),W3(xc,1500,zf),W3(xc,0,zf)])}" fill="#C9A970"/><polygon points="${pg([W3(xc,0,FUNDO),W3(xc,1500,FUNDO),W3(xc,1500,zf),W3(xc,0,zf)])}" fill="url(#canto)"/>`;
-    o+=`<polygon points="${pg([W3(xc,0,FUNDO),W3(xc,0,zf),W3(xc,17,zf),W3(xc,17,FUNDO)])}" fill="#2C2112"/>`}
-  el('sala').innerHTML=o;
-  for(const d of NOCANTO){const v=U>.05&&xc<1100;if(d.e._v!==v){d.e._v=v;d.e.style.visibility=v?'visible':'hidden'}if(!v)continue;const q=1.18,o=W3(xc,d.h,d.z),a=W3(xc,d.h,d.z+10*q),b=W3(xc,d.h-10*q,d.z);poe(d.e,'q',o,a,b)}}
+function sala(){const ch=camX.toFixed(2)+'|'+U.toFixed(4);if(ch===salaCh)return;salaCh=ch;cam0();const LW=OV.clientWidth,LH=OV.clientHeight;
+  for(const p of PLANOS){const{o,a,b,w,h,e}=p,A=H3(...o),B=H3(o[0]+a[0]*w,o[1]+a[1]*w,o[2]+a[2]*w),C=H3(o[0]+b[0]*h,o[1]+b[1]*h,o[2]+b[2]*h),D2=[0,1,2].map(i=>B[i]+C[i]-A[i]),Q=[A,B,C,D2];
+    let f=Q.some(q=>q[2]<60);if(!f){const X=Q.map(q=>q[0]/q[2]),Y=Q.map(q=>q[1]/q[2]);f=Math.max(...X)<0||Math.min(...X)>LW||Math.max(...Y)<0||Math.min(...Y)>LH}
+    some(e,f);if(f)continue;const n=1/A[2],d=(P,i,q)=>n7((P[i]-A[i])*n/q);
+    e.style.transform=`matrix3d(${d(B,0,w)},${d(B,1,w)},0,${d(B,2,w)},${d(C,0,h)},${d(C,1,h)},0,${d(C,2,h)},0,0,1,0,${n7(A[0]*n)},${n7(A[1]*n)},0,1)`}
+  for(const p of PECAS){const A=H3(p.x,p.y,p.z),f0=A[2]<200;if(f0){some(p.e,true);continue}const x=A[0]/A[2],y=A[1]/A[2],k=2*cB.k/A[2]*cB.e,f=x+p.w*k<0||x-p.w*k>LW;some(p.e,f);if(f)continue;
+    let a=k,b=0;if(p.g&&U>.002){const B=H3(p.x+20,p.y,p.z);a=(B[0]/B[2]-x)/10;b=(B[1]/B[2]-y)/10}
+    p.e.style.transform=`matrix(${n7(a)},${n7(b)},0,${n7(k)},${n7(x-a*p.px)},${n7(y-b*p.px-k*p.py)})`}}
 /* ---------- Ian andando: mesmo desenho; pé de apoio parado no chão, braço ao contrário da perna ---------- */
 const A=MODS.rosca(g(document.createElementNS(NS,'svg')),OV),{r1}=A,PASSO=50;
 /* L3 = distância entre estações no mundo; CH(p) = ponto do mundo na tela (já no grupo que a câmera arrasta) */
@@ -1402,7 +1405,7 @@ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const v=b.datase
 el('bRep').onclick=()=>{U=0;atual='';dentro='';solta(true);ORD.forEach(n=>{E[n].ch='';vazia(n)});Object.assign(W,INI,{cara:{},ges:{},pote:{},parts:[]});emPe();diz('');MUDO=false;camV=0;R0=roteiro();parado=false;ui()};
 el('bPause').onclick=()=>{parado=!parado;ui()};
 window.__passo=(s)=>{parado=true;for(let i=0;i<s*50;i++)passo(.02);return[atual||'-',W.x|0,camX|0,U]};
-ui();passo(.001);if(SITE)parent.postMessage('academiaPronta','*');if(matchMedia('(prefers-reduced-motion:reduce)').matches){for(let i=0;i<500;i++)passo(.02);parado=true;ui()}
+ui();passo(.001);if(SITE)Promise.race([Promise.all(CARGA),new Promise(r=>setTimeout(r,3500))]).then(()=>parent.postMessage('academiaPronta','*'));if(matchMedia('(prefers-reduced-motion:reduce)').matches){for(let i=0;i<500;i++)passo(.02);parado=true;ui()}
 requestAnimationFrame(laco);
 }
 </script>

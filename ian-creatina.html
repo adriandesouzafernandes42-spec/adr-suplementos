@@ -210,9 +210,9 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 </style>
 <style id="paredeCreme">
 /* Creatina: parede creme e chão preto (a B12 continua no palco preto) */
-.stage{color:#1B150C;--muted:#5F4F34;--line:#C9B083;--gold:#8A5608;--gold-hi:#7A4C06;--stage:#FFF8EA;background:radial-gradient(70% 60% at 45% 40%,rgba(255,255,255,.55),transparent),linear-gradient(#F4E9D4,#DDC59B)}
-.floor{height:max(13.5%,88px);background:#100E0B;border-top:2px solid #2E2921}
-.formula-bg .f1{opacity:.09}.formula-bg .f2{display:none}
+.stage{color:#1B150C;--muted:#5F4F34;--line:#C9B083;--gold:#8A5608;--gold-hi:#7A4C06;--stage:#FFF8EA;background:radial-gradient(70% 60% at 45% 40%,rgba(255,176,90,.28),transparent),linear-gradient(#5E2C20,#2A150D)}
+.floor{height:max(13.5%,88px);background:linear-gradient(#5A3D31,#241711);border-top:2px solid #D9A24E}
+.formula-bg .f1{opacity:.09;color:#FFE1A6}.formula-bg .f2{display:none}
 .formula{text-shadow:none}
 .chip,.rx .mname{background:rgba(255,252,244,.65)}
 .pick,.stop[aria-pressed="true"],.stop .n{color:#1B150C}
@@ -231,12 +231,11 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .cyc .z path[fill="#E6BE78"]{fill:#D9921C}
 #ian #sparks use[fill="#F3EFE6"]{fill:#0E0D0B}#ian #sparks use[fill="#E6BE78"]{fill:#C98A1E}
 .stage:after{background:none}
-#introBg{background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.55),transparent),linear-gradient(#F4E9D4,#DDC59B)}
-#gym{background:linear-gradient(#F4E9D4,#DDC59B)}
+#introBg,#gym{background:radial-gradient(60% 55% at 50% 45%,rgba(255,176,90,.28),transparent),linear-gradient(#5E2C20,#2A150D)}
 .gbub{border-radius:20px;padding:13px 16px;font-size:15.5px;line-height:1.42;font-weight:500;width:max-content;max-width:min(330px,calc(100% - 20px))}
 .gbub small{font-family:var(--f-mono);font-size:11px;margin-bottom:2px}
 .gbub::after{content:"";position:absolute;bottom:-10px;left:calc(50% - 11px);border:11px solid transparent;border-bottom:0;border-top-color:#fff}
-.grep{color:#B06F10;text-shadow:none}
+.grep{color:#FFC65C;text-shadow:0 3px 14px rgba(20,8,3,.75)}
 @media(max-width:760px){.floor{height:92px}}
 /* academia: pôster e estante da creatina fixos na parede; na abertura entra a academia inteira */
 #cenario{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
@@ -249,7 +248,9 @@ button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .stage.acad .floor,.stage.acad #cenario,.stage.acad .formula-bg{display:none}
 #gym.nova{background:none}#gym.nova>svg,#gym.nova>.grep,#gym.nova>.gbub{display:none}
 .ian-wrap.fora{visibility:hidden}.bubble.fora{opacity:0!important}
-@media(min-width:761px){.stage.acad .slide{background:rgba(255,250,239,.93);border:1px solid #D9C292;border-radius:22px;padding:24px 26px;margin:-16px -14px 0 0;box-shadow:0 14px 34px rgba(60,38,8,.22)}}
+.stage .slide{background:rgba(255,250,239,.94);border:1px solid #D9C292;border-radius:22px;box-shadow:0 14px 34px rgba(20,8,3,.4)}
+@media(min-width:761px){.stage .slide{padding:24px 26px;margin:-16px -14px 0 0}}
+@media(max-width:760px){.stage .slide{padding:12px 14px 10px;margin:-12px -6px 0}}
 #skipGym{z-index:5}
 .stage.intro .bubble{opacity:0!important}
 @media(max-width:760px){#cenario .pst{left:auto;right:9%;bottom:calc(92px + 5%);height:17%}}
@@ -1370,7 +1371,7 @@ const ACAD=window.ACAD={ok:false,fora:false,indo:null,
   ouve(nome,ms){return new Promise((ok,no)=>{const h=e=>{if(e.source===this.f.contentWindow&&e.data===nome){removeEventListener('message',h);clearTimeout(tm);ok()}};addEventListener('message',h);const tm=setTimeout(()=>{removeEventListener('message',h);no(nome)},ms)})},
   /* onde a cabeça do Ian da página está (ou vai parar), em px do palco */
   geo(){wrap.style.transition='none';void wrap.offsetWidth;const s=$('gymF').getBoundingClientRect(),h=$('headCircle').getBoundingClientRect();return{x:h.left+h.width/2-s.left,y:h.top+h.height/2-s.top,r:h.width/2}},
-  async abre(){this.f=$('gymF');this.fora=false;this.indo=null;this.ok=false;const p=this.ouve('academiaPronta',5000);this.f.src='academia.html?site&v=2';
+  async abre(){this.f=$('gymF');this.fora=false;this.indo=null;this.ok=false;const p=this.ouve('academiaPronta',5000);this.f.src='academia.html?site&v=3';
     try{await p;this.ok=true;stage.classList.add('acad')}catch(e){this.f.src='about:blank';stage.classList.remove('acad')}return this.ok},
   abertura(bt){return new Promise(r=>{let fim=false;const pula=()=>{if(fim)return;fim=true;bt.removeEventListener('click',pula);this.manda('pular');place(SCENES[0]);r()};bt.addEventListener('click',pula);
     this.ouve('academiaFim',60000).then(()=>{if(fim)return;place(SCENES[0]);const v=this.ouve('voltou',15000);this.manda('voltar',this.geo());return v}).catch(()=>{}).then(()=>{if(fim)return;fim=true;bt.removeEventListener('click',pula);r()})})},
