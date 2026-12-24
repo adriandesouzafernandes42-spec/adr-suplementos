@@ -300,17 +300,21 @@ const G={x:289,y:140,s:.74};
 const TR=`translate(${G.x} ${G.y}) scale(${G.s})`;
 const FY=18; /* Ian em pé: pés do site (y 406) encostam no chão (y 436) */
 function floorG(){return `<rect x="-2400" y="436" width="5600" height="200" fill="#100E0B"/><path d="M-2400 436H3200" stroke="#2E2921" stroke-width="2"/><ellipse cx="150" cy="438" rx="80" ry="8" fill="#000" opacity=".45"/>`}
-/* gaiola de agachamento, de frente e atrás dele: duas colunas furadas, travessa, ganchos na altura da barra parada */
-const NECK=203,GANCHO=172,COL=124,CHX=416,TOPO=-66;
-const coluna=sg=>{const x=150+COL*sg;let o=`<rect x="${x-34}" y="${CHX-7}" width="68" height="11" rx="3" fill="#2a2723" stroke="#0E0D0B" stroke-width="3"/><rect x="${x-9}" y="${TOPO}" width="18" height="${CHX-TOPO-5}" fill="url(#rosca_gMet)" stroke="#0E0D0B" stroke-width="3"/>`;
-  for(let i=0;i<16;i++)o+=`<circle cx="${x}" cy="${TOPO+36+i*27}" r="3" fill="#120d0a"/>`;
-  return o+`<rect x="${x-18}" y="322" width="36" height="12" rx="3" fill="#C99A4E" stroke="#0E0D0B" stroke-width="3"/>`};
-const travessa=()=>`<rect x="${150-COL-22}" y="${TOPO-14}" width="${2*COL+44}" height="19" rx="4" fill="url(#rosca_gMet)" stroke="#0E0D0B" stroke-width="3"/><path d="M${150-COL-14} ${TOPO-5}H${150+COL+14}" stroke="#C99A4E" stroke-width="3"/>`;
-const gancho=sg=>{const x=150+COL*sg,d=`M${x-13} ${GANCHO-15}V${GANCHO+10}H${x+13}V${GANCHO-15}`;return `<path d="${d}" fill="none" stroke="#0E0D0B" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#8a8378" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`};
-/* perna: quadril preso no pote, pé parado no chão, joelho abrindo pra fora na linha do pé (uma curva só) */
-function perna(H,F,sg,dob,bam){const d=Math.hypot(F[0]-H[0],F[1]-H[1]),of=Math.sqrt(Math.max(0,38*38-d*d/4))*dob,mx=(H[0]+F[0])/2,my=(H[1]+F[1])/2,K=[mx+sg*of+(bam||0),my],C=[2*K[0]-mx,2*K[1]-my],p=`M${r1(H[0])} ${r1(H[1])}Q${r1(C[0])} ${r1(C[1])} ${r1(F[0])} ${r1(F[1])}`;
-  return `<path d="${p}" stroke="#0E0D0B" stroke-width="21" stroke-linecap="round" fill="none"/><path d="${p}" stroke="#F3EFE6" stroke-width="14" stroke-linecap="round" fill="none"/>`}
-const pe=(F,sg)=>`<ellipse cx="${r1(F[0]+sg*4)}" cy="${r1(F[1]+6)}" rx="21" ry="12" fill="url(#rosca_gGold)" stroke="#0E0D0B" stroke-width="4"/>`;
+/* gaiola de agachamento na diagonal, atrás dele: a barra e a travessa seguem a mesma direção */
+const U=[.9952,.098],NECK=203,GANCHO=172,COL=124,TOPO=-66;
+const em=(d,y)=>[150+U[0]*d,y+U[1]*d];
+const coluna=sg=>{const[x,b]=em(COL*sg,416),t=TOPO+U[1]*COL*sg;let o=`<rect x="${r1(x-34)}" y="${r1(b-7)}" width="68" height="11" rx="3" fill="#2a2723" stroke="#0E0D0B" stroke-width="3"/><rect x="${r1(x-9)}" y="${r1(t)}" width="18" height="${r1(b-t-5)}" fill="url(#rosca_gMet)" stroke="#0E0D0B" stroke-width="3"/>`;
+  for(let i=0;i<16;i++)o+=`<circle cx="${r1(x)}" cy="${r1(t+36+i*27)}" r="3" fill="#120d0a"/>`;
+  return o+`<rect x="${r1(x-18)}" y="${r1(322+U[1]*COL*sg)}" width="36" height="12" rx="3" fill="#C99A4E" stroke="#0E0D0B" stroke-width="3"/>`};
+const travessa=()=>{const a=em(-COL-16,TOPO-4).map(r1),b=em(COL+16,TOPO-4).map(r1),c=em(-COL-9,TOPO-4).map(r1),d=em(COL+9,TOPO-4).map(r1);return `<path d="M${a}L${b}" stroke="#0E0D0B" stroke-width="22" stroke-linecap="square"/><path d="M${a}L${b}" stroke="#4a453e" stroke-width="16" stroke-linecap="square"/><path d="M${c}L${d}" stroke="#C99A4E" stroke-width="3"/>`};
+const gancho=sg=>{const[x,y]=em(COL*sg,GANCHO),d=`M${r1(x-13)} ${r1(y-15)}V${r1(y+10)}H${r1(x+13)}V${r1(y-15)}`;return `<path d="${d}" fill="none" stroke="#0E0D0B" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#8a8378" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`};
+/* perna: o quadril fica dentro do pote; coxa e canela têm tamanho fixo e os dois joelhos dobram pra frente (pro mesmo lado).
+   A = de onde a perna aparece, H = quadril, F = tornozelo */
+function perna(A,H,F,dob,bam,fr){const dx=F[0]-H[0],dy=F[1]-H[1],d=Math.hypot(dx,dy)||1,of=Math.sqrt(Math.max(0,PERNA*PERNA-d*d/4))*dob,K=[(H[0]+F[0])/2-dy/d*of+(bam||0),(H[1]+F[1])/2+dx/d*of],mx=(A[0]+F[0])/2,my=(A[1]+F[1])/2,C=[2*K[0]-mx,2*K[1]-my],p=`M${r1(A[0])} ${r1(A[1])}Q${r1(C[0])} ${r1(C[1])} ${r1(F[0])} ${r1(F[1])}`;
+  return `<path d="${p}" stroke="#0E0D0B" stroke-width="21" stroke-linecap="${fr?'butt':'round'}" fill="none"/><path d="${p}" stroke="#F3EFE6" stroke-width="14" stroke-linecap="round" fill="none"/>`}
+const PERNA=50.6;
+/* pé: vira junto com ele, apontando pra onde ele olha */
+const pe=(F,sg,v)=>`<ellipse cx="${r1(F[0]+mix(sg*4,-7,v))}" cy="${r1(F[1]+6)}" rx="21" ry="12" fill="url(#rosca_gGold)" stroke="#0E0D0B" stroke-width="4"/>`;
 function ian(st,turn,ARMS,BEHIND=''){const sq=1-.26*Math.abs(turn)/.85;
   return `${BEHIND}<g transform="rotate(${st.inc.toFixed(2)} 150 188) translate(0 ${st.dip.toFixed(2)})"><circle cx="150" cy="110" r="78" fill="url(#rosca_gHead)" stroke="#000" stroke-width="4"/>
   <g transform="translate(150 110)"><path d="M72-36A80 80 0 0 1-36 72A92 92 0 0 0 72-36Z" fill="#6E4F20" opacity=".3"/><path d="M-46-40Q-40-60-22-68Q-32-54-37-38Z" fill="#F3E2BE" opacity=".6"/>
@@ -328,10 +332,10 @@ const AO=d=>`<path d="${d}" stroke="#0E0D0B" stroke-width="19" stroke-linecap="r
 const HAND=H=>`<circle cx="${r1(H[0])}" cy="${r1(H[1])}" r="15" fill="url(#rosca_gGold)" stroke="#0E0D0B" stroke-width="4"/>`;
 /* ---------- braços e barra ---------- */
 const SHf=[78,226],SHn=[222,226],RESTf=[42,290],RESTn=[258,290],PEGA=101;
-/* barra reta, de frente, com tamanho fixo; as anilhas aparecem de ladinho nas duas pontas */
-function barbell(y,x=150){const an=(d,rx,ry)=>`<ellipse cx="${r1(x+d)}" cy="${r1(y)}" rx="${rx}" ry="${ry}" fill="#1c1915" stroke="#0E0D0B" stroke-width="3.4"/><ellipse cx="${r1(x+d)}" cy="${r1(y)}" rx="${r1(rx*.52)}" ry="${r1(ry*.7)}" fill="none" stroke="#C99A4E" stroke-width="2.7"/>`;
-  const L=`M${r1(x-214)} ${r1(y)}H${r1(x+214)}`;
-  return `<path d="${L}" stroke="#0E0D0B" stroke-width="13" stroke-linecap="round"/><path d="${L}" stroke="#C9C4BA" stroke-width="7.6" stroke-linecap="round"/>`+[-1,1].map(s=>an(s*160,14,60)+an(s*177,14,60)+an(s*193,11,44)).join('')}
+/* barra reta, com tamanho fixo, na diagonal da gaiola */
+function barbell(c){const deg=Math.atan2(U[1],U[0])*180/Math.PI,q=d=>[c[0]+U[0]*d,c[1]+U[1]*d],an=(d,k)=>{const p=q(d);return `<g transform="translate(${r1(p[0])} ${r1(p[1])}) rotate(${r1(deg)}) scale(${k})"><ellipse rx="15" ry="60" fill="#1c1915" stroke="#0E0D0B" stroke-width="3.4"/><ellipse rx="8" ry="42" fill="none" stroke="#C99A4E" stroke-width="2.7"/></g>`};
+  const L=`M${q(-212).map(r1)}L${q(212).map(r1)}`;
+  return `<path d="${L}" stroke="#0E0D0B" stroke-width="13" stroke-linecap="round"/><path d="${L}" stroke="#C9C4BA" stroke-width="7.6" stroke-linecap="round"/>`+an(-192,.72)+an(-177,.94)+an(-160,.94)+an(160,1.03)+an(177,1.03)+an(194,.78)}
 /* ---------- corpo vivo (dez/2026): o olho vai na frente com uma piscada, a cabeça vem logo atrás e passa um tiquinho do ponto, o corpo vira por último ---------- */
 const MO={};let REL=0,ultQ=0,piscaAte=0;const lim=(v,m)=>Math.max(-m,Math.min(m,v));
 function mola(id,alvo,k,c,s){const p=MO[id]||(MO[id]={x:alvo,v:0}),n=Math.max(1,Math.ceil(s/.006)),h=s/n;for(let i=0;i<n;i++){p.v+=(k*(alvo-p.x)-c*p.v)*h;p.x+=p.v*h}return p.x}
@@ -358,13 +362,14 @@ function rosto(s,q,dt,esf,dir){SUOR.passo(s.sweat,dt);LAB(s,dt);REL+=dt;if(Math.
 function corpoVivo(h,l,py){const sq=1+lim((MO.f?MO.f.v:0)*.009,.045)*l;return `<g transform="rotate(${((MO.c.x*2.4+Math.sin(REL*.9)*.4)*l).toFixed(2)} 150 ${py}) translate(150 ${py}) scale(${(2-sq).toFixed(4)} ${sq.toFixed(4)}) translate(-150 -${py})">${h}</g>`}
 /* ---------- linha do tempo ---------- */
 const NICK=['ADR','chefe','mano','patrão','mestre','parceiro'];let loopN=0;
-/* cinco vezes: desce de leve, segura embaixo, levanta */
-const NREP=5,DESCE=.95,SEGURA=.5,SOBE=.75,PAUSA=.4,SOBEU=2,REP=DESCE+SEGURA+SOBE+PAUSA;
+/* cinco vezes: desce fundo, segura embaixo, levanta */
+const NREP=5,DESCE=1.15,SEGURA=.4,SOBE=.85,PAUSA=.4,SOBEU=2,REP=DESCE+SEGURA+SOBE+PAUSA;
 const T_GRAB=2.6,T_TIRA=3.2,T_NUCA=3.6,T_ANDA=4.35,T_R1=5.35;
 const T_END=T_R1+(NREP-1)*REP+DESCE+.7+SOBEU+.55,TOT=T_END+6.1;
 function st(t){const s={d:0,pega:0,sobe:0,nuca:0,anda:0,bam:0,eyes:'open',brow:'calm',mouth:'smile',bub:'',sweat:0,party:0,reps:0,shake:0,turn:0,blink:false};
   const nk=NICK[loopN%NICK.length];
   if(t<T_GRAB){s.bub=`Bora, ${nk}! Hoje é perna: agachamento.`;s.blink=t>.9&&t<1.02;return s}
+  s.turn=-.65;                                                         /* vira de boa pro lado, já levando as mãos */
   s.pega=eio(cl((t-T_GRAB)/.5));s.mouth='closed';                      /* leva as mãos pra trás e pega a barra */
   if(t<T_TIRA)return s;
   s.sobe=eio(cl((t-T_TIRA)/.4));                                       /* tira dos ganchos */
@@ -382,7 +387,7 @@ function st(t){const s={d:0,pega:0,sobe:0,nuca:0,anda:0,bam:0,eyes:'open',brow:'
         s.d=last?1-(k<.3?eio(k/.3)*.42:k<.62?.42+.06*sm((k-.3)/.32):.48+.52*eio((k-.62)/.38)):1-eio(k);
         s.eyes='squeeze';s.brow='effort';s.mouth='clench';if(last){s.shake=k<.68?1:0;s.bub=k<.55?'Vai… vai…':'Última!'}}
       else{s.reps=i+1;s.mouth='o'}
-      if(i===1&&u<DESCE+se)s.bub='Peito aberto, desce controlando!';
+      if(i===1&&u<DESCE+se)s.bub='Peito aberto e desce bem!';
       if(i===3&&u<DESCE+se)s.bub='Segura embaixo… e levanta!';
       return s}}
   s.reps=NREP;const w=t-T_END;s.mouth='puff';
@@ -390,32 +395,36 @@ function st(t){const s={d:0,pega:0,sobe:0,nuca:0,anda:0,bam:0,eyes:'open',brow:'
   s.nuca=1-eio(cl((w-.95)/.5));if(w<1.45)return s;
   s.sobe=1-eio(cl((w-1.45)/.35));if(w<1.85)return s;
   s.pega=1-eio(cl((w-1.85)/.45));if(w<2.35)return s;
+  s.turn=0;
   /* dia de perna cobra: a perna fica bamba, ele se equilibra e comemora */
   if(w<3.9){s.bam=sm(cl((w-2.35)/.2))*(1-sm(cl((w-3.5)/.4)));s.eyes='wide';s.brow='up';s.mouth='wavy';return s}
   s.eyes='happy';s.brow='up';s.mouth='grin';s.bub='Perna paga!';s.party=1;return s}
 /* ---------- desenho ---------- */
 const Lg=$('L'),bub=$('bub'),bubT=$('bubT'),repEl=$('rep');let lastReps=0,lastBub='',drops=[],paused=false,t0=performance.now(),tPause=0,lastNow=performance.now(),lastDrop=-9;
 function frame(t,dt){
-  const s=st(t);if(s.blink)s.eyes='blink';rosto(s,0,dt,s.brow==='effort'?1:0,0);s.d=mola('d',s.d,520,40,dt);
-  const D=s.d,g=s.pega,ab=sm(s.anda),jx=s.shake?Math.sin(t*55)*1.2:0,jy=s.shake?Math.cos(t*47)*.9:0;
-  /* um passinho pra frente, um pé de cada vez, e os pés abrem um pouco mais que o ombro */
-  const f1=cl(s.anda/.55),f2=cl((s.anda-.45)/.55),a1=eio(f1),a2=eio(f2),PF=11;
-  const Ff=[116-11*a1,400+PF*a1-Math.sin(Math.PI*f1)*9],Fn=[184+11*a2,400+PF*a2-Math.sin(Math.PI*f2)*9];
+  const s=st(t);if(s.blink)s.eyes='blink';rosto(s,s.turn,dt,s.brow==='effort'?1:0,0);s.d=mola('d',s.d,520,40,dt);const vp=mola('vp',s.turn?1:0,190,24,dt);
+  const D=s.d,g=s.pega,ab=sm(s.anda),TH=9*D,jx=s.shake?Math.sin(t*55)*1.2:0,jy=s.shake?Math.cos(t*47)*.9:0;
+  /* um passinho pra frente (pra onde ele olha), um pé de cada vez */
+  const f1=cl(s.anda/.55),f2=cl((s.anda-.45)/.55),a1=eio(f1),a2=eio(f2),P=[-9,11];
+  const Ff=[116+(P[0]-4)*a1,400+(P[1]-5)*a1-Math.sin(Math.PI*f1)*9],Fn=[184+(P[0]+4)*a2,400+(P[1]+3)*a2-Math.sin(Math.PI*f2)*9];
   const bw=s.bam?Math.sin(t*15)*s.bam:0,bal=s.bam?Math.sin(t*5.2)*s.bam:0,eq=s.bam;
-  const idle=(1-g)*(1-eq),inc=bal*4+Math.sin(REL*.9)*.4*idle,bx=jx+bal*5,by=PF*ab+31*D+jy+(eq?2+Math.abs(bw)*2.5:0);
-  const M=(x,y)=>{const a=inc*Math.PI/180,X=x-150,Y=y-418;return[150+X*Math.cos(a)-Y*Math.sin(a)+bx,418+X*Math.sin(a)+Y*Math.cos(a)+by]};
-  /* a barra: parada nos ganchos; sobe e apoia atrás da cabeça; depois vai junto com o corpo, sempre reta */
-  const naNuca=NECK+by,Y=GANCHO-15*s.sobe+(naNuca-GANCHO+15)*s.nuca,BX=150+jx*s.nuca;
+  const idle=(1-g)*(1-eq),inc=-TH+bal*4+Math.sin(REL*.9)*.4*idle;
+  /* o quadril vai pra trás e o peito um pouco pra frente: a barra desce e sobe reta em cima do meio do pé */
+  const bx=P[0]*ab+(333-NECK)*Math.sin(TH*Math.PI/180)+jx+bal*5,by=P[1]*ab+51*D+jy+(eq?2+Math.abs(bw)*2.5:0);
+  const M=(x,y)=>{const a=inc*Math.PI/180,X=x-150,Y=y-333;return[150+X*Math.cos(a)-Y*Math.sin(a)+bx,333+X*Math.sin(a)+Y*Math.cos(a)+by]};
+  const N=M(150,NECK),B=[mix(150,N[0],s.nuca),GANCHO-15*s.sobe+(N[1]-GANCHO+15)*s.nuca];
   const wv=Math.sin(t*1.43)*3*idle,Sf=M(...SHf),Sn=M(...SHn);
-  const lf=M(RESTf[0]-eq*26,RESTf[1]+wv-eq*(58+bal*22)),ln=M(RESTn[0]+eq*26,RESTn[1]+wv-eq*(58-bal*22)),hf=[BX-PEGA,Y],hn=[BX+PEGA,Y];
-  const Hf=mixP(lf,hf,g),Hn=mixP(ln,hn,g),Ef=mixP(M(56-eq*10,264-eq*22),[Math.min(Sf[0],hf[0])-13,(Sf[1]+Y)/2+20],g),En=mixP(M(244+eq*10,264-eq*22),[Math.max(Sn[0],hn[0])+13,(Sn[1]+Y)/2+20],g);
-  const dF=armD(Sf,Ef,Hf),dN=armD(Sn,En,Hn),dob=cl(D*4);
+  const lf=M(RESTf[0]-eq*26,RESTf[1]+wv-eq*(58+bal*22)),ln=M(RESTn[0]+eq*26,RESTn[1]+wv-eq*(58-bal*22)),hf=[B[0]-U[0]*PEGA,B[1]-U[1]*PEGA],hn=[B[0]+U[0]*PEGA,B[1]+U[1]*PEGA];
+  const Hf=mixP(lf,hf,g),Hn=mixP(ln,hn,g),Ef=mixP(M(56-eq*10,264-eq*22),[Math.min(Sf[0],hf[0])-13,(Sf[1]+hf[1])/2+20],g),En=mixP(M(244+eq*10,264-eq*22),[Math.max(Sn[0],hn[0])+13,(Sn[1]+hn[1])/2+20],g);
+  const dF=armD(Sf,Ef,Hf),dN=armD(Sn,En,Hn);
   let o=`<g transform="${TR}"><g transform="translate(0 ${FY})">`;
-  o+=travessa()+coluna(-1)+coluna(1)+`<ellipse cx="150" cy="${r1(420+PF*ab)}" rx="${r1(80+12*ab+6*D)}" ry="9" fill="#000" opacity=".45"/>`;
-  const solta=s.nuca<.3;if(solta)o+=barbell(Y,BX);o+=gancho(-1)+gancho(1);if(!solta)o+=barbell(Y,BX);
-  o+=perna(M(122,328),Ff,-1,dob,bw*7)+pe(Ff,-1)+perna(M(178,328),Fn,1,dob,-bw*7)+pe(Fn,1);
+  o+=travessa()+coluna(-1)+coluna(1)+`<ellipse cx="${r1(150+P[0]*ab+6*D)}" cy="${r1(420+P[1]*ab)}" rx="${r1(80+12*D)}" ry="9" fill="#000" opacity=".45"/>`;
+  const solta=s.nuca<.3;if(solta)o+=barbell(B);o+=gancho(-1)+gancho(1);if(!solta)o+=barbell(B);
+  /* em pé as pernas saem de trás do pote, como no site; agachando, as coxas vêm pra frente do corpo */
+  const dob=sm(cl(D*5)),fr=D>.03,ya=fr?mix(337,302,sm(cl(D*1.25))):328,PE=perna(M(122,ya),M(122,300),Ff,dob,bw*7,fr)+pe(Ff,-1,vp)+perna(M(178,ya),M(178,300),Fn,dob,-bw*7,fr)+pe(Fn,1,vp);
+  if(!fr)o+=PE;
   o+=AO(dF)+AO(dN)+AF(dF)+AF(dN)+HAND(Hf)+HAND(Hn);
-  o+=`<g transform="translate(${bx.toFixed(2)} ${by.toFixed(2)}) rotate(${inc.toFixed(2)} 150 418)">${ian(s,s.turn,'','')}</g></g>`;
+  o+=`<g transform="translate(${bx.toFixed(2)} ${by.toFixed(2)}) rotate(${inc.toFixed(2)} 150 333)">${ian(Object.assign({},s,{inc:s.inc+TH*.5}),s.turn,'','')}</g>`+(fr?PE:'')+'</g>';
   if(s.party){const kk=(t*3)%1;o+=[[-110,-60],[110,-50],[-120,40],[125,30]].map(([dx,dy],i)=>`<use href="#rosca_star" fill="${i%2?'#F3EFE6':'#E6BE78'}" transform="translate(${150+dx} ${128+dy}) scale(${r1(.6+((kk+i*.25)%1)*1.1)}) rotate(${r1(t*90+i*40)})" opacity="${r1(1-((kk+i*.25)%1))}"/>`).join('')}
   o+='</g>';
   Lg.innerHTML=o;
@@ -425,7 +434,7 @@ function frame(t,dt){
   }
 
 const zera=()=>{lastBub='';lastReps=0;drops=[];SUOR.zera();lastDrop=-9;REL=0;ultQ=0;piscaAte=0;for(const k in MO)delete MO[k];loopN++;bub.classList.remove('on')};
-const vazio=()=>[`<g transform="${TR}"><g transform="translate(0 ${FY})">`+travessa()+coluna(-1)+coluna(1)+barbell(GANCHO)+gancho(-1)+gancho(1)+'</g></g>',''];
+const vazio=()=>[`<g transform="${TR}"><g transform="translate(0 ${FY})">`+travessa()+coluna(-1)+coluna(1)+barbell([150,GANCHO])+gancho(-1)+gancho(1)+'</g></g>',''];
 return {draw:frame,vazio,TOT,G,zera};
 };
 MODS.triceps=(R,OV)=>{
