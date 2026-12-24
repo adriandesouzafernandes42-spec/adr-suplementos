@@ -1131,7 +1131,7 @@ function P3(p){const y=34*Math.PI/180*U,q=26*Math.PI/180*U,s=Math.sin(y),c=Math.
   const x1=p[0]*c+p[2]*s,z1=-p[0]*s+p[2]*c,y2=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp,f=DIST/(DIST-z2)*k;return[400+x1*f,400+64*(1-U)-y2*f,f]}
 /* a academia da ADR (a mesma do Diário do Ian): parede de tijolo com mural e janelas, piso, teto e peças soltas.
    Cada pedaço é uma imagem pronta presa no lugar dela da sala: a placa de vídeo só gira, não redesenha */
-const FZ=-620,ALT=1000,XI=-1500,XF=3842,PASTA='academia/',V='?v=2',CARGA=[];
+const FZ=-620,ALT=1000,XI=-1500,XF=3842,PASTA='academia/',V='?v=3',CARGA=[];
 let VB={x:0,y:-130,w:800,h:630},VBF=VB,vbk=0,vbAlvo=0;
 const img=(n,w,h)=>{const i=new Image();i.alt='';i.width=w;i.height=h;i.src=PASTA+n+'.webp'+V;CARGA.push(i.decode().catch(()=>{}));el('fotos').appendChild(i);return i};
 /* plano = canto de cima à esquerda + quanto anda no mundo por px da imagem pra direita (a) e pra baixo (b) */
@@ -1140,10 +1140,29 @@ const PLANOS=[],plano=(n,w,h,o,a,b)=>PLANOS.push({e:img(n,w,h),w,h,o,a,b});
  for(let i=0;i<2;i++)plano('parede'+i,1122,420,[XI+i*L/2,ALT,FZ],[1/.42,0,0],[0,-1/.42,0]);
  plano('canto',680,420,[XF,ALT,FZ],[0,0,1/.42],[0,-1/.42,0]);
  for(let i=0;i<6;i++)plano('piso'+i,643,1224,[XI+i*641/3846*L,0,FZ],[L/3846,0,0],[0,0,1700/1224])}
-/* peças soltas: [imagem, largura, altura, pé (x,y), x no mundo, z, altura do pé, gira com a parede] */
-const PECAS=[['espada',120,210,60,195,-1050,-560],['kettle',110,62,55,50,-850,-540],['jiboia',120,285,60,90,-1060,-600,840],['jiboia',120,285,60,90,-40,-600,840],['espada',120,210,60,195,-45,-560],['estante',200,165,100,150,430,-570,0,1],['palmeira',270,255,135,240,700,-540],['jiboia',120,285,60,90,1010,-600,840],['halteres',200,165,100,150,1130,-570,0,1],['espada',120,210,60,195,1335,-550],
-  ['estante',200,165,100,150,1960,-570,0,1],['palmeira',270,255,135,240,2230,-540],['jiboia',120,285,60,90,2000,-600,840],['halteres',200,165,100,150,2590,-570,0,1],['espada',120,210,60,195,3285,-550],['estante',200,165,100,150,3490,-570,0,1],['palmeira',270,255,135,240,3700,-500]]
-  .map(([n,w,h,px,py,x,z,y=0,g=0])=>({e:img(n,w,h),w,h,px,py,x,y,z,g}));
+/* estante de verdade: armação com fundura, e cada pote e cada halter é uma peça em pé, virada pra câmera (não achata quando ela inclina) */
+{const i=new Image();i.src=PASTA+'pote.webp'+V;CARGA.push(i.decode().catch(()=>{}))}
+const HALT='<rect x="-6" y="-12" width="12" height="6" fill="#C9B9A6" stroke="#0c0605" stroke-width=".7"/>'+[-17,6].map(a=>`<rect x="${a}" y="-18" width="11" height="18" rx="3" fill="#1d1512" stroke="#0c0605"/><path d="M${a+2} -16.6h7" stroke="#F0B56C" stroke-width="1.6" opacity=".9"/><rect x="${a+3.4}" y="-13.5" width="4.4" height="9" rx="1.5" fill="none" stroke="#D9A24E" stroke-width="1.1"/>`).join(''),
+ POTE=`<ellipse cy="-.5" rx="14" ry="2.4" fill="#0C0604" opacity=".55"/><image href="${PASTA}pote.webp${V}" x="-15" y="-34.1" width="30" height="34.1"/>`;
+const ESTANTE=(x,potes)=>{const e=document.createElementNS(NS,'svg'),L=potes?156:170,Z0=-606,Z1=-536,its=[];e.setAttribute('class','vt');e.style.cssText='overflow:visible';
+  e.innerHTML='<path fill="#0C0604" opacity=".3"/><path fill="#0C0604" opacity=".35"/><g></g>'+[0,1,2].map(()=>'<g></g><g></g>').join('')+'<g></g>';
+  const[s1,s2,tras,...m]=e.children,frente=m.pop(),P=[56,132,216];
+  P.forEach((y,i)=>{const n=4,k=[.98,.88,.8][i];for(let j=n-1;j>=0;j--){const t=document.createElementNS(NS,'g');t.innerHTML=i===2&&potes?POTE:HALT;m[i*2+1].appendChild(t);its.push({t,x:x-L+2*L*(j+.5)/n,y,k:i===2&&potes?1:k})}});
+  el('fotos').appendChild(e);return{e,x,L,Z0,Z1,P,its,s1,s2,tras,m,frente}};
+const pt=(x,y,z)=>{const q=H3(x,y,z);return[q[0]/q[2],q[1]/q[2]]},pol=q=>'M'+q.map(p=>r1x(p[0])+' '+r1x(p[1])).join('L')+'Z';
+/* caixa: só as faces viradas pra câmera; a quina da frente pega a luz */
+const caixa=(x0,x1,y0,y1,z0,z1,lw)=>{const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]].map(p=>pt(...p));
+  return[[[3,2,6,7],'#76675A'],[[4,5,1,0],'#17100D'],[[0,4,7,3],'#2E2621'],[[5,1,2,6],'#2E2621'],[[7,6,5,4],'#4D423A']].map(([f,c])=>{const q=f.map(i=>v[i]);let s=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4];s+=a[0]*b[1]-b[0]*a[1]}return s>0?`<path d="${pol(q)}" fill="${c}" stroke="#120A07" stroke-width="${r1x(lw)}" stroke-linejoin="round"/>`:''}).join('')+`<path d="M${r1x(v[7][0])} ${r1x(v[7][1]+lw*.8)}L${r1x(v[6][0])} ${r1x(v[6][1]+lw*.8)}" stroke="#F0B56C" stroke-width="${r1x(lw*.9)}" opacity=".7"/>`};
+const poeEst=(p,LW)=>{const{x,L,Z0,Z1,P}=p,A=H3(x,0,Z1);if(A[2]<200){some(p.e,true);return}const k=2*cB.k/A[2]*cB.e,X=A[0]/A[2],f=X+L*.7*k<0||X-L*.7*k>LW;some(p.e,f);if(f)return;
+  const lw=1.3*k,cx=(a,b,c,d,e,g)=>caixa(a,b,c,d,e,g,lw),w=9;
+  p.s1.setAttribute('d',pol([pt(x-L-26,0,Z0),pt(x+L+26,0,Z0),pt(x+L+22,0,Z1+34),pt(x-L-22,0,Z1+34)]));p.s2.setAttribute('d',pol([pt(x-L-10,0,Z0),pt(x+L+10,0,Z0),pt(x+L+8,0,Z1+14),pt(x-L-8,0,Z1+14)]));
+  const post=z=>cx(x+L-w,x+L+w,0,262,z,z+14)+cx(x-L-w,x-L+w,0,262,z,z+14);
+  p.tras.innerHTML=post(Z0);p.frente.innerHTML=post(Z1-14);P.forEach((y,i)=>{p.m[i*2].innerHTML=cx(x-L,x+L,y-13,y,Z0,Z1-4)});
+  for(const t of p.its){const q=H3(t.x,t.y,(Z0+Z1)/2+8),s=2*cB.k/q[2]*cB.e*t.k;t.t.setAttribute('transform',`translate(${r1x(q[0]/q[2])} ${r1x(q[1]/q[2])}) scale(${n7(s)})`)}};
+/* peças soltas: [imagem, largura, altura, pé (x,y), x no mundo, z, altura do pé]; ou [estante, x no mundo] */
+const PECAS=[['espada',120,210,60,195,-1050,-560],['kettle',110,62,55,50,-850,-540],['jiboia',120,285,60,90,-1060,-600,840],['jiboia',120,285,60,90,-40,-600,840],['espada',120,210,60,195,-45,-560],['estante',430],['palmeira',270,255,135,240,700,-540],['jiboia',120,285,60,90,1010,-600,840],['halteres',1130],['espada',120,210,60,195,1335,-550],
+  ['estante',1960],['palmeira',270,255,135,240,2230,-540],['jiboia',120,285,60,90,2000,-600,840],['halteres',2590],['espada',120,210,60,195,3238,-560],['estante',3512],['palmeira',270,255,135,240,3700,-500]]
+  .map(([n,w,h,px,py,x,z,y=0])=>h?{e:img(n,w,h),w,h,px,py,x,y,z}:ESTANTE(w,n==='estante'));
 /* a mesma câmera do P3, com o chão aparecendo também na vista de frente; devolve [x*w, y*w, w] pra dar perspectiva de verdade */
 let cB=null;const cam0=()=>{const y=34*Math.PI/180*U,q=26*Math.PI/180*U;cB={s:Math.sin(y),c:Math.cos(y),sp:Math.sin(q),cp:Math.cos(q),k:DIST*(K0+(.9-K0)*U),v:(1-U)*206,y0:400-(1-U)*89.5,e:OV.clientWidth/VB.w,x:camX/K0}};
 const H3=(X,Y,Z)=>{const C=cB,a=X-C.x,x1=a*C.c+Z*C.s,z1=-a*C.s+Z*C.c,y2=Y*C.cp-z1*C.sp,w=DIST-(Y*C.sp+z1*C.cp);return[((400-VB.x)*w+x1*C.k)*C.e,((C.y0-VB.y)*w+(C.v-y2)*C.k)*C.e,w]};
@@ -1155,9 +1174,8 @@ function sala(){const ch=camX.toFixed(2)+'|'+U.toFixed(4);if(ch===salaCh)return;
     let f=Q.some(q=>q[2]<60);if(!f){const X=Q.map(q=>q[0]/q[2]),Y=Q.map(q=>q[1]/q[2]);f=Math.max(...X)<0||Math.min(...X)>LW||Math.max(...Y)<0||Math.min(...Y)>LH}
     some(e,f);if(f)continue;const n=1/A[2],d=(P,i,q)=>n7((P[i]-A[i])*n/q);
     e.style.transform=`matrix3d(${d(B,0,w)},${d(B,1,w)},0,${d(B,2,w)},${d(C,0,h)},${d(C,1,h)},0,${d(C,2,h)},0,0,1,0,${n7(A[0]*n)},${n7(A[1]*n)},0,1)`}
-  for(const p of PECAS){const A=H3(p.x,p.y,p.z),f0=A[2]<200;if(f0){some(p.e,true);continue}const x=A[0]/A[2],y=A[1]/A[2],k=2*cB.k/A[2]*cB.e,f=x+p.w*k<0||x-p.w*k>LW;some(p.e,f);if(f)continue;
-    let a=k,b=0;if(p.g&&U>.002){const B=H3(p.x+20,p.y,p.z);a=(B[0]/B[2]-x)/10;b=(B[1]/B[2]-y)/10}
-    p.e.style.transform=`matrix(${n7(a)},${n7(b)},0,${n7(k)},${n7(x-a*p.px)},${n7(y-b*p.px-k*p.py)})`}}
+  for(const p of PECAS){if(p.its){poeEst(p,LW);continue}const A=H3(p.x,p.y,p.z),f0=A[2]<200;if(f0){some(p.e,true);continue}const x=A[0]/A[2],y=A[1]/A[2],k=2*cB.k/A[2]*cB.e,f=x+p.w*k<0||x-p.w*k>LW;some(p.e,f);if(f)continue;
+    p.e.style.transform=`matrix(${n7(k)},0,0,${n7(k)},${n7(x-k*p.px)},${n7(y-k*p.py)})`}}
 /* ---------- Ian andando: mesmo desenho; pé de apoio parado no chão, braço ao contrário da perna ---------- */
 const A=MODS.rosca(g(document.createElementNS(NS,'svg')),OV),{r1}=A,PASSO=50;
 /* L3 = distância entre estações no mundo; CH(p) = ponto do mundo na tela (já no grupo que a câmera arrasta) */
@@ -1380,7 +1398,7 @@ const fita=()=>{const alto=innerWidth<=560?230:130,k=OV.clientWidth/(OV.clientHe
   if(!SITE)VB={x:0,y:-alto,w:800,h:500+alto};else{let a;
     if(k>1.15){const h=650,w=h*k;a={x:400-w/2,y:-135,w,h};VBF={x:375-.225*w,y:-60,w,h}}else{const w=540,h=w/k,u=w/OV.clientWidth;a={x:135,y:Math.min(-150,245-h*.5),w,h};VBF={x:135,y:464+104*u-h,w,h}}
     const q=macio(vbk);VB={x:mix(a.x,VBF.x,q),y:mix(a.y,VBF.y,q),w:a.w,h:a.h}}
-  OV.querySelectorAll('svg').forEach(s=>s.setAttribute('viewBox',`${VB.x} ${VB.y} ${VB.w} ${VB.h}`));salaCh=''};fita();
+  OV.querySelectorAll('svg:not(.vt)').forEach(s=>s.setAttribute('viewBox',`${VB.x} ${VB.y} ${VB.w} ${VB.h}`));salaCh=''};fita();
 let mCh='',mV=[0,0],retP=null;const medida=(b,w)=>{const ch=el('bubT').textContent+w;if(ch!==mCh){mCh=ch;mV=[b.offsetWidth,b.offsetHeight]}return mV};
 new ResizeObserver(()=>{retP=null;mCh='';fita()}).observe(OV);addEventListener('scroll',()=>{retP=null},{passive:true});
 let bY=null,bFala='';
