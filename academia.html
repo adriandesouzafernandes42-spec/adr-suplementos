@@ -1131,7 +1131,7 @@ function P3(p){const y=34*Math.PI/180*U,q=26*Math.PI/180*U,s=Math.sin(y),c=Math.
   const x1=p[0]*c+p[2]*s,z1=-p[0]*s+p[2]*c,y2=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp,f=DIST/(DIST-z2)*k;return[400+x1*f,400+64*(1-U)-y2*f,f]}
 /* a academia da ADR (a mesma do Diário do Ian): parede de tijolo com mural e janelas, piso, teto e peças soltas.
    Cada pedaço é uma imagem pronta presa no lugar dela da sala: a placa de vídeo só gira, não redesenha */
-const FZ=-620,ALT=1000,XI=-1500,XF=3842,PASTA='academia/',V='?v=1',CARGA=[];
+const FZ=-620,ALT=1000,XI=-1500,XF=3842,PASTA='academia/',V='?v=2',CARGA=[];
 let VB={x:0,y:-130,w:800,h:630},VBF=VB,vbk=0,vbAlvo=0;
 const img=(n,w,h)=>{const i=new Image();i.alt='';i.width=w;i.height=h;i.src=PASTA+n+'.webp'+V;CARGA.push(i.decode().catch(()=>{}));el('fotos').appendChild(i);return i};
 /* plano = canto de cima à esquerda + quanto anda no mundo por px da imagem pra direita (a) e pra baixo (b) */
@@ -1141,8 +1141,8 @@ const PLANOS=[],plano=(n,w,h,o,a,b)=>PLANOS.push({e:img(n,w,h),w,h,o,a,b});
  plano('canto',680,420,[XF,ALT,FZ],[0,0,1/.42],[0,-1/.42,0]);
  for(let i=0;i<6;i++)plano('piso'+i,643,1224,[XI+i*641/3846*L,0,FZ],[L/3846,0,0],[0,0,1700/1224])}
 /* peças soltas: [imagem, largura, altura, pé (x,y), x no mundo, z, altura do pé, gira com a parede] */
-const PECAS=[['espada',120,210,60,195,-560,-560],['kettle',110,62,55,50,-400,-540],['jiboia',120,285,60,90,-470,-600,840],['estante',200,165,100,150,430,-570,0,1],['palmeira',270,255,135,240,700,-540],['jiboia',120,285,60,90,1010,-600,840],['halteres',200,165,100,150,1130,-570,0,1],['espada',120,210,60,195,1335,-550],
-  ['estante',200,165,100,150,1960,-570,0,1],['palmeira',270,255,135,240,2230,-540],['jiboia',120,285,60,90,2000,-600,840],['halteres',200,165,100,150,2590,-570,0,1],['espada',120,210,60,195,2830,-550],['estante',200,165,100,150,3420,-570,0,1],['palmeira',270,255,135,240,3700,-500]]
+const PECAS=[['espada',120,210,60,195,-1050,-560],['kettle',110,62,55,50,-850,-540],['jiboia',120,285,60,90,-1060,-600,840],['jiboia',120,285,60,90,-40,-600,840],['espada',120,210,60,195,-45,-560],['estante',200,165,100,150,430,-570,0,1],['palmeira',270,255,135,240,700,-540],['jiboia',120,285,60,90,1010,-600,840],['halteres',200,165,100,150,1130,-570,0,1],['espada',120,210,60,195,1335,-550],
+  ['estante',200,165,100,150,1960,-570,0,1],['palmeira',270,255,135,240,2230,-540],['jiboia',120,285,60,90,2000,-600,840],['halteres',200,165,100,150,2590,-570,0,1],['espada',120,210,60,195,3285,-550],['estante',200,165,100,150,3490,-570,0,1],['palmeira',270,255,135,240,3700,-500]]
   .map(([n,w,h,px,py,x,z,y=0,g=0])=>({e:img(n,w,h),w,h,px,py,x,y,z,g}));
 /* a mesma câmera do P3, com o chão aparecendo também na vista de frente; devolve [x*w, y*w, w] pra dar perspectiva de verdade */
 let cB=null;const cam0=()=>{const y=34*Math.PI/180*U,q=26*Math.PI/180*U;cB={s:Math.sin(y),c:Math.cos(y),sp:Math.sin(q),cp:Math.cos(q),k:DIST*(K0+(.9-K0)*U),v:(1-U)*206,y0:400-(1-U)*89.5,e:OV.clientWidth/VB.w,x:camX/K0}};
